@@ -90,6 +90,8 @@
         <item name="android:statusBarColor">@color/colorBgBlack</item>
         <item name="android:navigationBarColor">@color/colorBgBlack</item>
         <item name="colorControlActivated">@color/colorWhite</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowContentTransitions">true</item>
     </style>
 
     <style name="HomeThemePublish" parent="Theme.AppCompat.DayNight.NoActionBar">
