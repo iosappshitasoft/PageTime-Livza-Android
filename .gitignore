@@ -2,3 +2,7 @@
 # Android generated files
 **/build/
 *.apk
+
+# Local IDE / build cache (do not commit)
+.gradle/
+.idea/
