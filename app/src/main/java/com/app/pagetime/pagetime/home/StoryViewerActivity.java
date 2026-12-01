@@ -3,12 +3,17 @@ package com.app.pagetime.pagetime.home;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.text.TextUtils;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -72,6 +77,9 @@ public class StoryViewerActivity extends AppCompatActivity {
         storyProgress = findViewById(R.id.storyProgress);
         ImageView storyClose = findViewById(R.id.storyClose);
         View storyTouchZone = findViewById(R.id.storyTouchZone);
+        View storyMessageBar = findViewById(R.id.storyMessageBar);
+        final EditText storyMessageInput = findViewById(R.id.storyMessageInput);
+        ImageView storySend = findViewById(R.id.storySend);
 
         storyClose.setOnClickListener(v -> finishAfterTransition());
 
@@ -96,11 +104,33 @@ public class StoryViewerActivity extends AppCompatActivity {
                     .into(storyImage);
         }
 
+        storyMessageBar.setVisibility(View.VISIBLE);
+        storyMessageInput.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                pauseTimer();
+            } else {
+                resumeTimer();
+            }
+        });
+        storyMessageInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEND
+                    || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == KeyEvent.ACTION_DOWN)) {
+                sendStoryMessage(storyMessageInput);
+                return true;
+            }
+            return false;
+        });
+        storySend.setOnClickListener(v -> sendStoryMessage(storyMessageInput));
+
         startTimer(totalDuration);
 
         storyTouchZone.setOnTouchListener((v, event) -> {
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:
+                    if (storyMessageInput.hasFocus()) {
+                        storyMessageInput.clearFocus();
+                    }
                     pauseTimer();
                     return true;
                 case MotionEvent.ACTION_UP:
@@ -109,6 +139,17 @@ public class StoryViewerActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    private void sendStoryMessage(EditText input) {
+        CharSequence text = input.getText();
+        if (text == null || TextUtils.isEmpty(text.toString().trim())) {
+            return;
+        }
+        input.setText("");
+        input.clearFocus();
+        Toast.makeText(this, R.string.short_story_message_sent, Toast.LENGTH_SHORT).show();
+        resumeTimer();
     }
 
     private MaterialContainerTransform buildContainerTransform(boolean entering) {

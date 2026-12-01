@@ -219,6 +219,7 @@
             android:id="@+id/shortLike"
             android:layout_width="24dp"
             android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
             android:contentDescription="@string/short_likes_count"
             android:paddingTop="5dp"
             android:paddingBottom="5dp"
@@ -229,15 +230,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="1dp"
-            android:layout_marginEnd="6dp"
+            android:layout_marginEnd="12dp"
             android:fontFamily="@font/font_regular"
-            android:textColor="@color/short_text"
-            android:textSize="11sp" />
+            android:textColor="@color/short_live"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/shortComment"
             android:layout_width="24dp"
             android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
             android:contentDescription="@string/short_view_comments"
             android:paddingTop="5dp"
             android:paddingBottom="5dp"
@@ -248,15 +252,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="1dp"
-            android:layout_marginEnd="6dp"
+            android:layout_marginEnd="12dp"
             android:fontFamily="@font/font_regular"
-            android:textColor="@color/short_text"
-            android:textSize="11sp" />
+            android:textColor="@color/short_create_accent"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/shortRepost"
             android:layout_width="24dp"
             android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
             android:contentDescription="@string/share"
             android:paddingTop="5dp"
             android:paddingBottom="5dp"
@@ -267,15 +274,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="1dp"
-            android:layout_marginEnd="6dp"
+            android:layout_marginEnd="12dp"
             android:fontFamily="@font/font_regular"
             android:textColor="@color/short_text"
-            android:textSize="11sp" />
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/shortSent"
             android:layout_width="24dp"
             android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
             android:contentDescription="@string/share"
             android:paddingTop="5dp"
             android:paddingBottom="5dp"
@@ -286,9 +296,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="1dp"
+            android:layout_marginEnd="8dp"
             android:fontFamily="@font/font_regular"
-            android:textColor="@color/short_text"
-            android:textSize="11sp" />
+            android:textColor="@color/short_create_purple"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <View
             android:layout_width="0dp"

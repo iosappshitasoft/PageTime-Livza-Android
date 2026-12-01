@@ -98,6 +98,10 @@
     <color name="short_text">#FFFFFF</color>
     <color name="short_text_secondary">#A3A3A3</color>
     <color name="short_live">#FF2D55</color>
+    <color name="short_action_like">#FF2D55</color>
+    <color name="short_action_comment">#00C2D8</color>
+    <color name="short_action_repost">#22C55E</color>
+    <color name="short_action_send">#A855F7</color>
     <color name="short_hashtag">#4DA3FF</color>
     <color name="short_icon_circle">#1C1C1E</color>
     <color name="short_icon_circle_stroke">#0DFFFFFF</color>

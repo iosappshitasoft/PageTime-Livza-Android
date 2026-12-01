@@ -140,6 +140,48 @@
         android:id="@+id/storyTouchZone"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="70dp" />
+        android:layout_marginTop="70dp"
+        android:layout_marginBottom="84dp" />
+
+    <!-- Bottom message reply bar -->
+    <LinearLayout
+        android:id="@+id/storyMessageBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
+
+        <EditText
+            android:id="@+id/storyMessageInput"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_story_message_input"
+            android:fontFamily="@font/font_regular"
+            android:hint="@string/short_story_send_message"
+            android:imeOptions="actionSend"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLines="1"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:textColor="@android:color/white"
+            android:textColorHint="#B3FFFFFF"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/storySend"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_story_send_circle"
+            android:contentDescription="@string/short_story_send_message"
+            android:padding="13dp"
+            android:src="@drawable/ic_short_share" />
+    </LinearLayout>
 
 </FrameLayout>

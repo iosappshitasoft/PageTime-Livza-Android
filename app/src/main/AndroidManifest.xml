@@ -217,7 +217,8 @@
             android:name=".pagetime.home.StoryViewerActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/StoryViewerTheme" />
+            android:theme="@style/StoryViewerTheme"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".pagetime.home.CreateStoryActivity"
             android:exported="false"

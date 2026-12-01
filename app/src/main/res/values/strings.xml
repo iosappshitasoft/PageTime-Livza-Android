@@ -442,6 +442,8 @@
     <string name="short_close_friends_sub">Only your chosen close friends can see this</string>
     <string name="short_only_me">Only Me</string>
     <string name="short_only_me_sub">Only visible to you (Private)</string>
+    <string name="short_story_send_message">Send message...</string>
+    <string name="short_story_message_sent">Message sent</string>
     <string name="short_story_shared">Shared to Your Story</string>
     <string name="short_post_shared">Post shared</string>
     <string name="short_story_sticker_sample">Golden Hour Aesthetic ✨</string>

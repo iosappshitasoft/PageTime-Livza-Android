@@ -129,6 +129,10 @@
     <color name="short_text">#111111</color>
     <color name="short_text_secondary">#6E6E6E</color>
     <color name="short_live">#FF2D55</color>
+    <color name="short_action_like">#FF2D55</color>
+    <color name="short_action_comment">#00C2D8</color>
+    <color name="short_action_repost">#22C55E</color>
+    <color name="short_action_send">#A855F7</color>
     <color name="short_hashtag">#4DA3FF</color>
     <color name="short_icon_circle">#F0F0F0</color>
     <color name="short_icon_circle_stroke">#0D000000</color>

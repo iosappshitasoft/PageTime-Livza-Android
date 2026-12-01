@@ -3,9 +3,12 @@ package com.app.pagetime.pagetime.home;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.ColorDrawable;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
 import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.inputmethod.EditorInfo;
@@ -676,13 +679,67 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     }
 
     private void bindCounts(PostHolder holder, Post post) {
+        bindCounts(holder, post, false);
+    }
+
+    private void bindCounts(PostHolder holder, Post post, boolean animate) {
+        ViewGroup actions = holder.itemView.findViewById(R.id.shortActions);
+        if (animate && actions != null) {
+            AutoTransition transition = new AutoTransition();
+            transition.setDuration(180);
+            TransitionManager.beginDelayedTransition(actions, transition);
+        }
+
+        int likeColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.short_action_like);
+        int commentColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.short_action_comment);
+        int repostColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.short_action_repost);
+        int sendColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.short_action_send);
+        int defaultColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.short_text);
+
         holder.like.setImageResource(post.liked
                 ? R.drawable.ic_short_heart_filled
                 : R.drawable.ic_short_heart);
-        holder.likeCount.setText(formatCompact(post.likes));
-        holder.commentCount.setText(formatCompact(post.comments));
-        holder.repostCount.setText(formatCompact(post.reposts));
-        holder.sentCount.setText(formatCompact(post.sends));
+        holder.like.clearColorFilter();
+        setActionCount(holder.like, holder.likeCount, post.liked, formatCompact(post.likes), likeColor);
+
+        if (post.commentSelected) {
+            holder.comment.setColorFilter(commentColor, PorterDuff.Mode.SRC_IN);
+        } else {
+            holder.comment.setColorFilter(defaultColor, PorterDuff.Mode.SRC_IN);
+        }
+        setActionCount(holder.comment, holder.commentCount, post.commentSelected,
+                formatCompact(post.comments), commentColor);
+
+        if (post.reposted) {
+            holder.repost.setColorFilter(repostColor, PorterDuff.Mode.SRC_IN);
+        } else {
+            holder.repost.setColorFilter(defaultColor, PorterDuff.Mode.SRC_IN);
+        }
+        setActionCount(holder.repost, holder.repostCount, post.reposted,
+                formatCompact(post.reposts), repostColor);
+
+        if (post.sendSelected) {
+            holder.sent.setColorFilter(sendColor, PorterDuff.Mode.SRC_IN);
+        } else {
+            holder.sent.setColorFilter(defaultColor, PorterDuff.Mode.SRC_IN);
+        }
+        setActionCount(holder.sent, holder.sentCount, post.sendSelected,
+                formatCompact(post.sends), sendColor);
+    }
+
+    private void setActionCount(ImageView icon, TextView countView, boolean selected,
+                                String countText, int selectedColor) {
+        ViewGroup.MarginLayoutParams iconLp = (ViewGroup.MarginLayoutParams) icon.getLayoutParams();
+        if (selected) {
+            countView.setText(countText);
+            countView.setTextColor(selectedColor);
+            countView.setVisibility(View.VISIBLE);
+            iconLp.setMarginEnd(dp(icon, 1));
+        } else {
+            countView.setVisibility(View.GONE);
+            iconLp.setMarginEnd(dp(icon, 12));
+        }
+        icon.setLayoutParams(iconLp);
     }
 
     private String formatCompact(int count) {
@@ -690,6 +747,9 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             return trimNumber(count / 1000000f) + "M";
         }
         if (count >= 100000) {
+            return trimNumber(count / 100000f) + "L";
+        }
+        if (count >= 1000) {
             return trimNumber(count / 1000f) + "K";
         }
         return NumberFormat.getIntegerInstance(Locale.US).format(count);
@@ -994,7 +1054,7 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             });
             caption.setText(buildCaption(itemView.getContext(), post.name, post.caption));
             time.setText(post.timeAgo);
-            bindCounts(this, post);
+            bindCounts(this, post, false);
             like.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -1003,7 +1063,7 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                     if (post.likes < 0) {
                         post.likes = 0;
                     }
-                    bindCounts(PostHolder.this, post);
+                    bindCounts(PostHolder.this, post, true);
                     if (post.liked) {
                         animateCenterHeart(centerHeart);
                     }
@@ -1012,29 +1072,54 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             View.OnClickListener commentClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    if (!post.commentSelected) {
+                        post.commentSelected = true;
+                        bindCounts(PostHolder.this, post, true);
+                    }
                     showCommentsBottomSheet(v.getContext(), post, PostHolder.this);
                 }
             };
             comment.setOnClickListener(commentClick);
+            commentCount.setOnClickListener(commentClick);
             comments.setOnClickListener(commentClick);
-            sent.setOnClickListener(new View.OnClickListener() {
+            View.OnClickListener sendClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    if (!post.sendSelected) {
+                        post.sendSelected = true;
+                        bindCounts(PostHolder.this, post, true);
+                    }
                     showShareBottomSheet(v.getContext(), post, PostHolder.this);
                 }
-            });
+            };
+            sent.setOnClickListener(sendClick);
+            sentCount.setOnClickListener(sendClick);
             gift.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     showGiftBottomSheet(v.getContext(), post);
                 }
             });
-            repost.setOnClickListener(new View.OnClickListener() {
+            View.OnClickListener repostClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    post.reposts += 1;
-                    bindCounts(PostHolder.this, post);
-                    Toast.makeText(v.getContext(), "Reposted", Toast.LENGTH_SHORT).show();
+                    post.reposted = !post.reposted;
+                    post.reposts += post.reposted ? 1 : -1;
+                    if (post.reposts < 0) {
+                        post.reposts = 0;
+                    }
+                    bindCounts(PostHolder.this, post, true);
+                    Toast.makeText(v.getContext(),
+                            post.reposted ? "Reposted" : "Removed repost",
+                            Toast.LENGTH_SHORT).show();
+                }
+            };
+            repost.setOnClickListener(repostClick);
+            repostCount.setOnClickListener(repostClick);
+            likeCount.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    like.performClick();
                 }
             });
             final GestureDetector doubleTapDetector = new GestureDetector(itemView.getContext(),
@@ -1044,7 +1129,7 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                             if (!post.liked) {
                                 post.liked = true;
                                 post.likes += 1;
-                                bindCounts(PostHolder.this, post);
+                                bindCounts(PostHolder.this, post, true);
                             }
                             animateCenterHeart(centerHeart);
                             return true;
@@ -1408,6 +1493,9 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         final List<Media> media;
         boolean following;
         boolean liked;
+        boolean commentSelected;
+        boolean reposted;
+        boolean sendSelected;
         int pageIndex;
 
         Post(String name, String avatarUrl, boolean verified, String subtitle, boolean audio,
@@ -1513,11 +1601,12 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 }
                 post.commentList.add(0, new CommentItem("You", null, "Just now", text, 0, false));
                 post.comments += 1;
+                post.commentSelected = true;
                 commentsAdapter.notifyItemInserted(0);
                 recycler.scrollToPosition(0);
                 editComment.setText("");
                 title.setText("Comments (" + post.comments + ")");
-                bindCounts(postHolder, post);
+                bindCounts(postHolder, post, true);
                 postHolder.comments.setVisibility(View.VISIBLE);
                 postHolder.comments.setText(context.getString(R.string.short_view_comments, post.comments));
             }
@@ -1614,7 +1703,8 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 }
                 int count = selected.size();
                 post.sends += count;
-                bindCounts(postHolder, post);
+                post.sendSelected = true;
+                bindCounts(postHolder, post, true);
                 Toast.makeText(context, "Sent to " + count + (count == 1 ? " friend" : " friends"), Toast.LENGTH_SHORT).show();
                 dialog.dismiss();
             }

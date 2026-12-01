@@ -122,9 +122,11 @@ public class ShortVideosFragment extends Fragment {
         }
         View content = LayoutInflater.from(getContext())
                 .inflate(R.layout.popup_short_create_menu, null, false);
+        // Root layout_width is ignored when inflated with a null parent; set width explicitly.
+        int popupWidth = dp(200);
         final PopupWindow popup = new PopupWindow(
                 content,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
+                popupWidth,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 true);
         popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -148,7 +150,8 @@ public class ShortVideosFragment extends Fragment {
             }
         });
 
-        popup.showAsDropDown(anchor, 0, dp(6), Gravity.START);
+        int xOff = anchor.getWidth() - popupWidth;
+        popup.showAsDropDown(anchor, xOff, dp(6), Gravity.START);
     }
 
     private void openCreateStory() {
