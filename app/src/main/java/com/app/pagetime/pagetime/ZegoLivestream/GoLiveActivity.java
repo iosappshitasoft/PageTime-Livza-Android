@@ -12,6 +12,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -22,6 +23,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.app.pagetime.R;
 import com.app.pagetime.helper.NetworkReceiver;
@@ -125,6 +129,39 @@ public class GoLiveActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         btnShare = findViewById(R.id.btnShare);
         btnClose = findViewById(R.id.btnClose);
+
+        View mainView = findViewById(R.id.main);
+        View layoutActions = findViewById(R.id.layoutActions);
+        View layoutWarning = findViewById(R.id.layoutWarning);
+
+        if (mainView != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, windowInsets) -> {
+                Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+
+                if (layoutActions != null) {
+                    ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) layoutActions.getLayoutParams();
+                    int baseMarginBottom = (int) (28 * v.getResources().getDisplayMetrics().density);
+                    lp.bottomMargin = systemBars.bottom + baseMarginBottom;
+                    layoutActions.setLayoutParams(lp);
+                }
+
+                if (btnClose != null) {
+                    ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) btnClose.getLayoutParams();
+                    int baseMarginTop = (int) (16 * v.getResources().getDisplayMetrics().density);
+                    lp.topMargin = systemBars.top + baseMarginTop;
+                    btnClose.setLayoutParams(lp);
+                }
+
+                if (layoutWarning != null) {
+                    ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) layoutWarning.getLayoutParams();
+                    int baseMarginTop = (int) (50 * v.getResources().getDisplayMetrics().density);
+                    lp.topMargin = systemBars.top + baseMarginTop;
+                    layoutWarning.setLayoutParams(lp);
+                }
+
+                return windowInsets;
+            });
+        }
 
         apiInterface = ApiClient.getClient().create(ApiInterface.class);
         initFaceDetector();

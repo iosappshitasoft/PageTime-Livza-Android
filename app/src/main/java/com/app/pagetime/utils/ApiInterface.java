@@ -218,14 +218,18 @@ public interface ApiInterface {
     @POST("livestreams/publishersinglelivelist")
     Call<com.app.pagetime.model.StreamersListResponse> getPublisherSingleLiveList(@Body com.app.pagetime.model.PublisherSingleLiveRequest request);
 
-    @POST("pusher/sendMsg")
+    @POST("sendMsg")
     Call<CommonResponse> sendPusherMsg(@Body Map<String, Object> body);
 
-    @POST("pusher/declinematch")
+    @POST("declinematch")
     Call<CommonResponse> declinematchPusher(@Body Map<String, Object> body);
 
-    @POST("api/livestreams/updatestreamdynamic")
+    @POST("livestreams/updatestreamdynamic")
     Call<CommonResponse> updateStreamDynamic(@Body Map<String, Object> body);
+
+    @FormUrlEncoded
+    @POST("livestreams/initiatebattle")
+    Call<com.app.pagetime.model.InitiateBattleResponse> initiateBattle(@FieldMap Map<String, String> params);
 
     @POST("livestreams/sendTwoxgem")
     Call<CommonResponse> sendTwoxgem(@Body Map<String, Object> body);

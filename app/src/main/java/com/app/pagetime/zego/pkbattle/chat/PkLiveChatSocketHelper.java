@@ -15,6 +15,7 @@ import com.app.pagetime.utils.Constants;
 import com.app.pagetime.zego.pkbattle.gifts.PkLiveGiftUrls;
 import com.github.nkzawa.emitter.Emitter;
 import com.github.nkzawa.socketio.client.Socket;
+import com.google.gson.Gson;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -121,6 +122,22 @@ public class PkLiveChatSocketHelper {
 
         default void onGiftSendFailed(String message) {
         }
+
+        /** Incoming battle invite over socket (_sendMsg type=battle). */
+        default void onBattleInviteReceived(String fromUserId, String senderName, String senderImage, String fromStreamName) {
+        }
+
+        /** Incoming start battle event over socket (_startBattleListener / startBattleListener). */
+        default void onStartBattleReceived(JSONObject data) {
+        }
+
+        /** Incoming battle accept event over socket (acceptListener / _acceptBattle). */
+        default void onAcceptBattleReceived(JSONObject data) {
+        }
+
+        /** Incoming battle decline event over socket (declinematchlistener / _declinematch). */
+        default void onDeclineBattleReceived(JSONObject data) {
+        }
     }
 
     private final String streamName;
@@ -149,6 +166,9 @@ public class PkLiveChatSocketHelper {
     private final Emitter.Listener cohostDeclinedListener;
     private final Emitter.Listener removeAllCohostRequestsListener;
     private final Emitter.Listener micStatusListener;
+    private final Emitter.Listener startBattleListener;
+    private final Emitter.Listener acceptBattleListener;
+    private final Emitter.Listener declineBattleListener;
     private final Emitter.Listener onConnectListener;
 
     public PkLiveChatSocketHelper(Context context, String streamName, boolean isHost, Listener listener) {
@@ -167,19 +187,21 @@ public class PkLiveChatSocketHelper {
                 return;
             }
             JSONObject data = parsePayload(args);
+            Log.e(TAG, "PkLiveChatSocketHelper: "+new Gson().toJson(data));
             if (data == null) {
                 Log.w(TAG, "_msgReceived unparsed args=" + (args == null ? "null" : args.length));
                 return;
             }
+            String type = data.optString(Constants.TAG_TYPE);
             String incomingStream = data.optString(StreamConstants.TAG_STREAM_NAME);
-            if (!TextUtils.isEmpty(this.streamName)
-                    && !TextUtils.isEmpty(incomingStream)
-                    && !TextUtils.equals(this.streamName, incomingStream)) {
-                Log.w(TAG, "_msgReceived skipped stream mismatch local="
-                        + this.streamName + " remote=" + incomingStream);
+            boolean isGiftType = "gift".equalsIgnoreCase(type) || data.has("gift_id") || data.has("earned_gem");
+            boolean isBattleType = "battle".equalsIgnoreCase(type);
+
+            if (!isBattleType && !isGiftType && !TextUtils.isEmpty(this.streamName) && !TextUtils.isEmpty(incomingStream) && !TextUtils.equals(this.streamName, incomingStream)) {
+                Log.w(TAG, "_msgReceived skipped stream mismatch local=" + this.streamName + " remote=" + incomingStream);
                 return;
             }
-            String type = data.optString(Constants.TAG_TYPE);
+
             Log.e(TAG, "_msgReceived: " + data);
             if (TYPE_COMMENT.equalsIgnoreCase(type) || Constants.TAG_TEXT.equalsIgnoreCase(type)) {
                 String username = data.optString(KEY_USERNAME);
@@ -195,6 +217,9 @@ public class PkLiveChatSocketHelper {
                 this.listener.onLikeReceived(
                         data.optString(Constants.TAG_USER_ID),
                         data.optString(StreamConstants.TAG_LIKE_COLOR));
+            } else if ("gift".equalsIgnoreCase(type) || isGiftType) {
+                Log.e(TAG, "msgReceived gift handled: " + data);
+                dispatchGiftReceived(data);
             } else if (TYPE_COHOST_REQUEST.equalsIgnoreCase(type)) {
                 String username = data.optString(Constants.TAG_USER_NAME);
                 if (TextUtils.isEmpty(username)) {
@@ -205,6 +230,16 @@ public class PkLiveChatSocketHelper {
                         username,
                         data.optString(Constants.TAG_USER_IMAGE),
                         data.optString(Constants.TAG_MESSAGE));
+            } else if ("battle".equalsIgnoreCase(type)) {
+                String fromUserId = data.optString(Constants.TAG_USER_ID);
+                String senderName = data.optString(Constants.TAG_USER_NAME);
+                if (TextUtils.isEmpty(senderName)) {
+                    senderName = data.optString(KEY_USERNAME);
+                }
+                String senderImage = data.optString(Constants.TAG_USER_IMAGE);
+                String fromStream = data.optString(StreamConstants.TAG_STREAM_NAME);
+                Log.e(TAG, "msgReceived battle invite from=" + senderName + " id=" + fromUserId + " stream=" + fromStream);
+                this.listener.onBattleInviteReceived(fromUserId, senderName, senderImage, fromStream);
             } else if (TYPE_COHOST_ACCEPTED.equalsIgnoreCase(type)) {
                 this.listener.onCohostAccepted(
                         data.optString(Constants.TAG_USER_ID),
@@ -410,6 +445,39 @@ public class PkLiveChatSocketHelper {
             this.listener.onMicStatusReceived(targetUid, micOpen);
         };
 
+        this.startBattleListener = args -> {
+            if (released || this.listener == null) {
+                return;
+            }
+            JSONObject data = parsePayload(args);
+            if (data == null) {
+                return;
+            }
+            Log.e(TAG, "startBattleListener: " + data);
+            this.listener.onStartBattleReceived(data);
+        };
+
+        this.acceptBattleListener = args -> {
+            if (released || this.listener == null) {
+                return;
+            }
+            JSONObject data = parsePayload(args);
+            if (data == null) {
+                return;
+            }
+            Log.e(TAG, "acceptBattleListener: " + data);
+            this.listener.onAcceptBattleReceived(data);
+        };
+
+        this.declineBattleListener = args -> {
+            if (released || this.listener == null) {
+                return;
+            }
+            JSONObject data = parsePayload(args);
+            Log.e(TAG, "declineBattleListener: " + (data != null ? data : "null"));
+            this.listener.onDeclineBattleReceived(data);
+        };
+
         this.onConnectListener = args -> {
             Log.e(TAG, "EVENT_CONNECT stream=" + this.streamName + " host=" + isHost);
             // Fresh connection — allow a single subscribe/publish again.
@@ -465,6 +533,20 @@ public class PkLiveChatSocketHelper {
         mSocket.on("allCohostRequestsRemoved", removeAllCohostRequestsListener);
         mSocket.on("mic_status", micStatusListener);
         mSocket.on("cohost_mic", micStatusListener);
+        mSocket.on(StreamConstants.TAG_START_BATTLE_LISTENER, startBattleListener);
+        mSocket.on("startBattleListener", startBattleListener);
+        mSocket.on("startBattle", startBattleListener);
+        mSocket.on("_startBattle", startBattleListener);
+        mSocket.on(StreamConstants.TAG_ACCEPT_BATTLE_LISTENER, acceptBattleListener);
+        mSocket.on("acceptListener", acceptBattleListener);
+        mSocket.on("_acceptListener", acceptBattleListener);
+        mSocket.on("acceptBattle", acceptBattleListener);
+        mSocket.on("_acceptBattle", acceptBattleListener);
+        mSocket.on(StreamConstants.TAG_DECLINEMATCH_LISTENER, declineBattleListener);
+        mSocket.on("declinematchlistener", declineBattleListener);
+        mSocket.on("_declinematchlistener", declineBattleListener);
+        mSocket.on("declinematch", declineBattleListener);
+        mSocket.on("_declinematch", declineBattleListener);
     }
 
     private void unregisterCohostSocketListeners() {
@@ -482,6 +564,20 @@ public class PkLiveChatSocketHelper {
         mSocket.off("allCohostRequestsRemoved", removeAllCohostRequestsListener);
         mSocket.off("mic_status", micStatusListener);
         mSocket.off("cohost_mic", micStatusListener);
+        mSocket.off(StreamConstants.TAG_START_BATTLE_LISTENER, startBattleListener);
+        mSocket.off("startBattleListener", startBattleListener);
+        mSocket.off("startBattle", startBattleListener);
+        mSocket.off("_startBattle", startBattleListener);
+        mSocket.off(StreamConstants.TAG_ACCEPT_BATTLE_LISTENER, acceptBattleListener);
+        mSocket.off("acceptListener", acceptBattleListener);
+        mSocket.off("_acceptListener", acceptBattleListener);
+        mSocket.off("acceptBattle", acceptBattleListener);
+        mSocket.off("_acceptBattle", acceptBattleListener);
+        mSocket.off(StreamConstants.TAG_DECLINEMATCH_LISTENER, declineBattleListener);
+        mSocket.off("declinematchlistener", declineBattleListener);
+        mSocket.off("_declinematchlistener", declineBattleListener);
+        mSocket.off("declinematch", declineBattleListener);
+        mSocket.off("_declinematch", declineBattleListener);
     }
 
     private static String resolveToUserId(JSONObject data) {
@@ -1021,6 +1117,10 @@ public class PkLiveChatSocketHelper {
      * @param giftTo publisher id (host) — required for both host and viewer
      */
     public void sendGift(@Nullable Gift gift, @Nullable String giftTo) {
+        sendGift(gift, giftTo, "", "");
+    }
+
+    public void sendGift(@Nullable Gift gift, @Nullable String giftTo, @Nullable String battleId, @Nullable String oppStreamName) {
         if (gift == null || mSocket == null) {
             return;
         }
@@ -1037,7 +1137,6 @@ public class PkLiveChatSocketHelper {
             if (TextUtils.isEmpty(iconUrl)) {
                 iconUrl = safe(gift.getGiftIcon());
             }
-            // Always publisher id — never fall back to sender when giftTo is empty.
             String publisherId = !TextUtils.isEmpty(giftTo) ? giftTo.trim() : "";
             if (TextUtils.isEmpty(publisherId)) {
                 Log.e(TAG, "_sendGift aborted: gift_to (publisher id) empty");
@@ -1046,6 +1145,8 @@ public class PkLiveChatSocketHelper {
 
             JSONObject json = new JSONObject();
             json.put(StreamConstants.TAG_GIFT_TO, publisherId);
+            json.put("receiver_id", publisherId);
+            json.put("host_id", publisherId);
             json.put(StreamConstants.TAG_GIFT_FROM, safe(GetSet.getUserId()));
             json.put(Constants.TAG_GIFT_TITLE, safe(gift.getGiftTitle()));
             json.put(Constants.TAG_GEMS_EARNINGS, gemsEarnings);
@@ -1053,6 +1154,17 @@ public class PkLiveChatSocketHelper {
             json.put(Constants.TAG_GEMS_COUNT, gemsCount);
             json.put(Constants.TAG_GIFT_ICON, iconUrl);
             json.put(StreamConstants.TAG_STREAM_NAME, safe(streamName));
+            json.put("channel_name", "private-" + safe(streamName));
+
+            if (!TextUtils.isEmpty(battleId)) {
+                json.put("battle_id", battleId);
+                json.put("live_type", "1on1");
+            }
+            if (!TextUtils.isEmpty(oppStreamName)) {
+                String oppClean = oppStreamName.startsWith("private-") ? oppStreamName.substring("private-".length()) : oppStreamName;
+                json.put("opponent_channel_name", "private-" + oppClean);
+                json.put("opponent_stream_name", oppClean);
+            }
 
             if (mSocket.connected()) {
                 Log.e(TAG, "_sendGift emit: " + json);
@@ -1078,6 +1190,16 @@ public class PkLiveChatSocketHelper {
                 data.optString(StreamConstants.TAG_GIFT_FROM),
                 data.optString(Constants.TAG_SENDER_ID),
                 data.optString(Constants.TAG_USER_ID));
+
+        String giftTo = firstNonEmpty(
+                data.optString(StreamConstants.TAG_GIFT_TO),
+                data.optString("receiver_id"),
+                data.optString("host_id"),
+                data.optString("publisher_id"));
+        if (TextUtils.isEmpty(giftTo)) {
+            giftTo = from;
+        }
+
         String giftId = safe(gift.getGiftId());
         // Server / dual listeners can echo the same gift several times — keep one UI row.
         String dedupeKey = giftId + "|" + safe(from) + "|"
@@ -1112,7 +1234,7 @@ public class PkLiveChatSocketHelper {
             // Fallback used by some payloads when earned_gem is omitted.
             earnedGem = data.optLong("acct_gifts", -1L);
         }
-        this.listener.onGiftReceived(gift, from, senderName, receiverName, earnedGem);
+        this.listener.onGiftReceived(gift, giftTo, senderName, receiverName, earnedGem);
     }
 
     @Nullable
@@ -1253,23 +1375,115 @@ public class PkLiveChatSocketHelper {
         return value != null ? value : "";
     }
 
-    public void startBattle(@Nullable String opponentChannelName) {
+
+
+    public void startBattle(@Nullable String oppUserId, @Nullable String oppStreamName, @Nullable String battleId, @Nullable String pkId) {
         if (mSocket == null) {
             return;
         }
         try {
             ensureJoined();
             JSONObject json = new JSONObject();
+
+            String socketId = (mSocket != null && mSocket.id() != null) ? mSocket.id() : "12345";
+            json.put("socket_id", socketId);
+
+            String oppStream = !TextUtils.isEmpty(oppStreamName) ? oppStreamName : (!TextUtils.isEmpty(oppUserId) ? oppUserId : "");
+            String oppCleanStream = oppStream;
+            if (oppCleanStream.startsWith("private-")) {
+                oppCleanStream = oppCleanStream.substring("private-".length());
+            }
+
+            json.put("opponent_channel_name", !TextUtils.isEmpty(oppCleanStream) ? "private-" + oppCleanStream : "");
             json.put("hostId", safe(GetSet.getUserId()));
-            json.put("opponent_channel_name", safe(opponentChannelName));
+            json.put("stream_name", safe(streamName));
+            json.put("opponent_stream_name", safe(oppCleanStream));
+            json.put("live_type", "1on1");
+            if (!TextUtils.isEmpty(battleId)) {
+                json.put("battle_id", battleId);
+            }
+            if (!TextUtils.isEmpty(pkId)) {
+                json.put("pk_id", pkId);
+            }
+
             if (mSocket.connected()) {
                 Log.e(TAG, "_startBattle: " + json);
                 mSocket.emit(StreamConstants.TAG_START_BATTLE, json);
+                mSocket.emit("startBattle", json);
             } else {
                 mSocket.connect();
             }
         } catch (Exception e) {
             Log.e(TAG, "startBattle: " + e.getMessage());
+        }
+    }
+
+
+
+    public void acceptBattle(@Nullable String battleId, @Nullable String pkId, @Nullable String oppStreamName) {
+        if (mSocket == null) {
+            return;
+        }
+        try {
+            ensureJoined();
+            JSONObject json = new JSONObject();
+
+            json.put("battle_id", safe(battleId));
+            json.put("live_type", "1on1");
+            json.put("stream_name", safe(streamName));
+
+            String oppCleanStream = !TextUtils.isEmpty(oppStreamName) ? oppStreamName : "";
+            if (oppCleanStream.startsWith("private-")) {
+                oppCleanStream = oppCleanStream.substring("private-".length());
+            }
+
+            json.put("requested_stream_id", safe(oppCleanStream));
+            json.put("channel_name", "private-" + safe(streamName));
+            json.put("opponent_channel_name", !TextUtils.isEmpty(oppCleanStream) ? "private-" + oppCleanStream : "");
+            json.put("opponent_stream_name", safe(oppCleanStream));
+
+            String socketId = (mSocket != null && mSocket.id() != null) ? mSocket.id() : "12345";
+            json.put("socket_id", socketId);
+
+            if (!TextUtils.isEmpty(pkId)) {
+                json.put("pk_id", pkId);
+            }
+
+            if (mSocket.connected()) {
+                Log.e(TAG, "_acceptBattle: " + json);
+                mSocket.emit(StreamConstants.TAG_ACCEPT_BATTLE, json);
+                mSocket.emit("acceptBattle", json);
+            } else {
+                mSocket.connect();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "acceptBattle: " + e.getMessage());
+        }
+    }
+
+    public void declineBattle(@Nullable String battleId) {
+        if (mSocket == null) {
+            return;
+        }
+        try {
+            ensureJoined();
+            JSONObject json = new JSONObject();
+            json.put("live_type", "1on1");
+            if (!TextUtils.isEmpty(battleId)) {
+                json.put("battle_id", battleId);
+            }
+            json.put(Constants.TAG_USER_ID, safe(GetSet.getUserId()));
+            json.put(StreamConstants.TAG_STREAM_NAME, safe(streamName));
+
+            if (mSocket.connected()) {
+                Log.e(TAG, "_declinematch: " + json);
+                mSocket.emit(StreamConstants.TAG_DECLINEMATCH, json);
+                mSocket.emit("declinematch", json);
+            } else {
+                mSocket.connect();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "declineBattle: " + e.getMessage());
         }
     }
 
@@ -1281,11 +1495,18 @@ public class PkLiveChatSocketHelper {
             ensureJoined();
             JSONObject json = new JSONObject();
             json.put(Constants.TAG_TYPE, "battle");
+            String targetId = !TextUtils.isEmpty(toUserId) ? toUserId : toStreamName;
+            if (!TextUtils.isEmpty(targetId)) {
+                json.put(StreamConstants.TAG_TO_USER_ID, safe(targetId));
+                json.put("to_user_id", safe(targetId));
+            }
             if (!TextUtils.isEmpty(toStreamName)) {
                 json.put("channel_name", "private-" + toStreamName);
+                json.put("opponent_channel_name", "private-" + toStreamName);
             }
             json.put(Constants.TAG_USER_ID, safe(GetSet.getUserId()));
-            json.put(Constants.TAG_USER_NAME, safe(GetSet.getUserName()));
+            String myName = !TextUtils.isEmpty(GetSet.getName()) ? GetSet.getName() : GetSet.getUserName();
+            json.put(Constants.TAG_USER_NAME, safe(myName));
             json.put(Constants.TAG_USER_IMAGE, safe(GetSet.getUserImage()));
             json.put(StreamConstants.TAG_STREAM_NAME, safe(streamName));
             if (mSocket.connected()) {
