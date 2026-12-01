@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background Shape -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#714eb7" />
+        </shape>
+    </item>
+
+<!--
+    &lt;!&ndash; Overlay Image (Centered) &ndash;&gt;
+    <item android:drawable="@drawable/ellipse1"
+        android:gravity="bottom|end"
+        />
+
+    &lt;!&ndash; Overlay Image (Centered) &ndash;&gt;
+    <item android:drawable="@drawable/ellipse2"
+        android:gravity="top|start"
+        />
+-->
+
+</layer-list>

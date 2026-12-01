@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:paddingTop="20dp"
+    android:layout_height="match_parent"
+    android:background="@color/pk_background_color">
+
+    <ImageView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:padding="10dp"
+        android:layout_margin="10dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:src="@drawable/camera_close"
+        android:id="@+id/img_close"/>
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="200dp"
+        app:layout_constraintTop_toBottomOf="@id/img_close"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/TextWhiteLight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/live_has_ended"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:singleLine="true"
+            android:layout_margin="5dp"
+            android:background="@android:color/transparent"
+            android:textSize="@dimen/text_size_large"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="60dp"
+            android:layout_height="30dp"
+            android:background="@drawable/pkimgborder_rectangle_black"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:id="@+id/lay_view"
+            android:layout_margin="10dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="14dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="5dp"
+                android:src="@drawable/pk_views" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtViewCountTwo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="5dp"
+                android:layout_marginRight="10dp"
+                android:layout_toEndOf="@+id/iconView"
+                android:text="0"
+                android:textColor="@color/white"
+                android:textSize="14dp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/userProfileImageNew"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:adjustViewBounds="true"
+            android:cropToPadding="false"
+            android:padding="3dp"
+            android:layout_gravity="center"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            android:visibility="visible"
+            app:riv_mutate_background="true"
+            app:riv_border_width="2dp"
+            app:riv_border_color="@color/white"
+            app:riv_oval="true"
+            android:layout_marginTop="10dp"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txt_name"
+            style="@style/TextWhiteLight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sia Ruth"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:background="@android:color/transparent"
+            android:textAlignment="center"
+            android:singleLine="true"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="15dp"
+            android:textSize="@dimen/text_normal"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:background="@drawable/pkimgborder_whiteoutline"
+            style="@style/TextWhiteLight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/browse_live_videos"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:singleLine="true"
+            android:layout_margin="5dp"
+            android:textSize="@dimen/text_normal"
+            android:id="@+id/browse"
+            android:padding="15dp"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

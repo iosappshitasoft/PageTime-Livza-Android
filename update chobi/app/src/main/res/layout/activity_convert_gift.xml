@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBlack">
+
+   <!-- <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">-->
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/activity_toolbar_black">
+
+    <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <include android:id="@+id/toolbar" layout="@layout/activity_toolbar_black" />
+
+              <LinearLayout
+                    android:id="@+id/topLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/toolbar"
+                    android:layout_centerInParent="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:padding="10dp"
+                        android:src="@drawable/dollar_symbol" />
+
+                    <TextView
+                        android:id="@+id/countDisplay"
+                        style="@style/TextWhiteRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:gravity="center"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="@dimen/text_normal" />
+
+                    <TextView
+                        android:id="@+id/txtPkWinningAmount"
+                        style="@style/TextWhiteRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:gravity="center"
+                        android:text="@string/recent_pk_amount"
+                        android:textColor="@color/colorGrey3"
+                        android:textSize="@dimen/_12sdp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/txtGiftsCount"
+                        style="@style/TextWhiteRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="@dimen/text_normal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <RadioGroup
+                            android:id="@+id/optionLay"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="20dp"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <RadioButton
+                                android:id="@+id/btnGems"
+                                style="@style/TextWhiteLight"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:buttonTint="@color/colorWhite"
+                                android:checked="true"
+                                android:gravity="center"
+                                android:text="@string/coins"
+                                android:textSize="@dimen/text_medium" />
+
+                            <RadioButton
+                                android:id="@+id/btnCash"
+                                style="@style/TextWhiteLight"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:buttonTint="@color/colorWhite"
+                                android:checked="false"
+                                android:gravity="center"
+                                android:text="@string/money"
+                                android:textSize="@dimen/text_medium"
+                                android:visibility="visible" />
+
+                        </RadioGroup>
+
+                        <TextView
+                            android:id="@+id/txtWithdrawalLimit"
+                            style="@style/TextWhiteRegular"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:gravity="center"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="@dimen/text_small"
+                            android:visibility="gone" />
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:id="@+id/layout_coin"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:id="@+id/nullText"
+                                style="@style/TextSecondaryLight"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/nullImage"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="20dp"
+                                android:text="@string/enter_custom_amount"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/text_medium" />
+
+                            <androidx.appcompat.widget.LinearLayoutCompat
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center_horizontal"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/txt_coins"
+                                    style="@style/TextSecondaryLight"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/nullImage"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginEnd="8dp"
+                                    android:text="@string/coins"
+                                    android:textColor="@color/white"
+                                    android:textSize="@dimen/text_medium" />
+
+                                <EditText
+                                    android:id="@+id/et_coins"
+                                    style="@style/TextPrimaryLight"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:background="@drawable/rounded_square_white"
+                                    android:gravity="start|center_vertical"
+                                    android:imeOptions="actionDone"
+                                    android:inputType="numberDecimal"
+                                    android:lines="1"
+                                    android:padding="@dimen/_10sdp"
+                                    android:scrollbars="horizontal"
+                                    android:scrollHorizontally="true"
+                                    android:textColor="@color/colorBlack"
+                                    android:textSize="@dimen/text_small"
+                                    android:visibility="visible" />
+
+                                <ImageView
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_marginStart="5dp"
+                                    android:src="@drawable/equal" />
+
+                                <TextView
+                                    android:id="@+id/txt_dollar"
+                                    style="@style/TextSecondaryLight"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/nullImage"
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_marginStart="5dp"
+                                    android:layout_marginEnd="8dp"
+                                    android:text="$"
+                                    android:textColor="@color/colorPrimary"
+                                    android:textSize="@dimen/text_large_medium" />
+
+                                <androidx.appcompat.widget.AppCompatEditText
+                                    android:id="@+id/et_amount_coin"
+                                    style="@style/TextPrimaryLight"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:background="@drawable/rounded_square_white"
+                                    android:gravity="start|center_vertical"
+                                    android:imeOptions="actionDone"
+                                    android:inputType="numberDecimal"
+                                    android:lines="1"
+                                    android:maxWidth="@dimen/_20sdp"
+                                    android:padding="@dimen/_10sdp"
+                                    android:scrollbars="horizontal"
+                                    android:scrollHorizontally="true"
+                                    android:textColor="@color/colorBlack"
+                                    android:textSize="@dimen/text_small"
+                                    android:visibility="visible" />
+
+                            </androidx.appcompat.widget.LinearLayoutCompat>
+
+                            <TextView
+                                android:id="@+id/or"
+                                style="@style/TextSecondaryLight"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/nullImage"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="20dp"
+                                android:gravity="center"
+                                android:text="@string/or_choose"
+                                android:textColor="@color/gray_600"
+                                android:textSize="@dimen/text_medium" />
+
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rv_exchange_list"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="20dp"
+                            android:layout_weight="1.7"
+                            android:orientation="horizontal"
+                            android:text="@string/enter_withdraw_amount"
+                            android:textColor="@color/colorGrey"
+                            android:textSize="@dimen/text_normal"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            tools:itemCount="20"
+                            tools:listitem="@layout/item_coins" />
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:id="@+id/layout_money"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="20dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            tools:visibility="visible"
+                            android:weightSum="2.7">
+
+                            <TextView
+                                style="@style/TextWhiteRegular"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/_10sdp"
+                                android:layout_weight="1.7"
+                                android:text="@string/enter_withdraw_amount"
+                                android:textColor="@color/colorGrey"
+                                android:textSize="@dimen/text_normal" />
+
+                            <EditText
+                                android:id="@+id/et_amount"
+                                style="@style/TextPrimaryLight"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:layout_weight="1"
+                                android:background="@drawable/rounded_square_white"
+                                android:gravity="start|center_vertical"
+                                android:imeOptions="actionDone"
+                                android:inputType="numberDecimal"
+                                android:lines="1"
+                                android:minWidth="@dimen/_120sdp"
+                                android:padding="@dimen/_10sdp"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_medium"
+                                android:visibility="visible" />
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                        <LinearLayout
+                            android:id="@+id/tick_lay"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone"
+                            tools:visibility="visible"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/title1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="5dp"
+                                android:padding="10dp"
+                                android:visibility="gone"
+                                android:text="@string/convert_title1"
+                                android:textColor="@color/colorWhite" />
+
+                            <TextView
+                                android:id="@+id/title2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="5dp"
+                                android:padding="10dp"
+                                android:text="@string/convert_title2"
+                                android:textColor="@color/colorWhite" />
+
+                            <TextView
+                                android:id="@+id/title4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="5dp"
+                                android:padding="10dp"
+                                android:text="@string/convert_title4"
+                                android:textColor="@color/colorWhite" />
+
+                            <TextView
+                                android:id="@+id/title3"
+                                android:visibility="gone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="5dp"
+                                android:padding="10dp"
+                                android:text="@string/convert_title3"
+                                android:textColor="@color/colorWhite" />
+
+
+                            <TextView
+                                android:id="@+id/title5"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="5dp"
+                                android:layout_gravity="center"
+                                android:visibility="gone"
+                                android:padding="10dp"
+                                android:text="@string/convert_title5"
+                                android:textColor="@color/colorWhite" />
+
+                        </LinearLayout>
+
+                        <RadioGroup
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="20dp"
+                            android:layout_marginTop="20dp"
+                            android:visibility="gone"
+                            tools:visibility="visible"
+                            android:weightSum="3"
+                            android:gravity="center"
+                            android:checkedButton="@id/btnPaypal"
+                            android:orientation="horizontal"
+                            android:id="@+id/withdrawMethod">
+
+                            <RadioButton
+                                android:id="@+id/btnPaypal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/paypal"
+                                android:buttonTint="@color/colorWhite"
+                                android:textColor="@color/colorWhite"
+                                android:layout_weight="1"/>
+
+                            <RadioButton
+                                android:id="@+id/btnPayoneer"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/payoneer"
+                                android:buttonTint="@color/colorWhite"
+                                android:textColor="@color/colorWhite"
+                                android:layout_weight="1"/>
+
+                            <RadioButton
+                                android:id="@+id/btnCrypto"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/binance"
+                                android:buttonTint="@color/colorWhite"
+                                android:textColor="@color/colorWhite"
+                                android:layout_weight="1"/>
+
+
+
+                        </RadioGroup>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnWithdraw"
+                            style="@style/TextWhiteRegular"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:backgroundTint="@color/colorPrimary"
+                            android:insetTop="4dp"
+                            android:insetBottom="4dp"
+                            android:letterSpacing="0"
+                            android:lineSpacingExtra="1dp"
+                            android:stateListAnimator="@null"
+                            android:text="@string/convert_gems"
+                            android:textAllCaps="false"
+                            android:textSize="@dimen/text_normal"
+                            android:visibility="invisible"
+                            app:cornerRadius="8dp"
+                            tools:ignore="MissingConstraints" />
+
+                        <TextView
+                            android:id="@+id/txtPkCreditedAmount"
+                            style="@style/TextWhiteRegular"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center"
+                            android:text="@string/pk_winning_amount"
+                            android:textColor="@color/grey"
+                            android:textSize="@dimen/_9sdp" />
+
+                        <!--<com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnWithdraw"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/convert_gems"
+                            android:textColor="@color/colorPrimary"
+                            android:textSize="@dimen/text_medium_large" />-->
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                style="@style/CircularProgress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="5dp"
+                android:layout_marginBottom="0dp" />
+
+            <include
+                android:id="@+id/nullLay"
+                layout="@layout/null_lay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true" />
+
+            <include
+                android:id="@+id/adView"
+                layout="@layout/layout_adview"
+                android:visibility="gone" />
+        </RelativeLayout>
+    </ScrollView>
+<!--    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>-->
+
+</RelativeLayout>

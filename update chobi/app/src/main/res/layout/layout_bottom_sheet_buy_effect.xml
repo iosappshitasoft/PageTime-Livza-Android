@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet_dark"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Top drag handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="#88FFFFFF"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tvSheetTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Rose Gold"
+        android:textColor="@color/colorWhite"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Options -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="24dp">
+
+        <RelativeLayout
+            android:id="@+id/layDay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="12dp">
+            
+            <RadioButton
+                android:id="@+id/rbDay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  Day"
+                android:textColor="@color/colorWhite"
+                android:checked="true"
+                android:buttonTint="@color/selector_radio_button"
+                android:clickable="false"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvDayCoins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:text="99 coins"
+                android:textColor="#AAAAAA"
+                android:textSize="14sp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/layWeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="12dp">
+            
+            <RadioButton
+                android:id="@+id/rbWeek"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  Week"
+                android:textColor="@color/colorWhite"
+                android:buttonTint="@color/selector_radio_button"
+                android:clickable="false"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvWeekCoins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:text="199 coins"
+                android:textColor="#AAAAAA"
+                android:textSize="14sp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/layMonth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="12dp">
+            
+            <RadioButton
+                android:id="@+id/rbMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  Month"
+                android:textColor="@color/colorWhite"
+                android:buttonTint="@color/selector_radio_button"
+                android:clickable="false"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvMonthCoins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:text="399 coins"
+                android:textColor="#AAAAAA"
+                android:textSize="14sp" />
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnBuy"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_rounded_buy_button"
+        android:text="@string/pay"
+        android:textColor="@color/colorWhite"
+        android:textAllCaps="false"
+        android:textSize="16sp" />
+
+</LinearLayout>

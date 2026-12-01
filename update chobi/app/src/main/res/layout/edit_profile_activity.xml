@@ -1,0 +1,988 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_color"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/toolBarLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/primary_gradient"
+        android:paddingHorizontal="@dimen/_10sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:paddingTop="40dp"
+        android:elevation="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_marginBottom="16dp"
+            android:layout_height="wrap_content">
+
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:src="@drawable/back_curved"
+                android:tint="@color/colorWhite"
+                app:tint="@color/colorWhite"
+                tools:ignore="UseAppTint" />
+
+            <TextView
+                android:id="@+id/txtTitle"
+                style="@style/TextBlackRegular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text="@string/edit_profile"
+                android:textColor="@color/colorWhite"
+                android:textSize="@dimen/toolbar_title" />
+
+
+        </FrameLayout>
+
+    </RelativeLayout>
+
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/nestedScrollView"
+        android:layout_above="@id/btnSave"
+        android:layout_below="@+id/toolBarLay">
+
+        <LinearLayout
+            android:id="@+id/contentLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_solid_primary_gradient_btmcurved"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="105dp"
+                    android:layout_height="105dp"
+                    android:layout_marginVertical="32dp">
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:id="@+id/profileImage"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/default_profile_image"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="parent"
+                        app:riv_border_width="0dp"
+                        app:riv_oval="true" />
+
+                    <ImageButton
+                        android:id="@+id/btn_edit_profile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:background="@drawable/circle_white_bg"
+                        android:padding="5dp"
+                        android:src="@drawable/ic_edit_pencil_icon" />
+
+                </RelativeLayout>
+
+
+                <TextView
+                    android:id="@+id/changePhoto"
+                    style="@style/TextSecondaryRegular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/change_photo"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="@dimen/text_normal"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/profileImage" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginVertical="24dp"
+                android:paddingHorizontal="@dimen/_15sdp">
+
+                <TextView
+                    android:id="@+id/warningtext"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/warning_note"
+                    android:textColor="@color/call_red" />
+
+                <TextView
+                    style="@style/TextSecondaryRegular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:text="@string/about_you"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="@dimen/text_medium" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/name"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+                    <!-- <EditText
+                         android:id="@+id/edtName"
+                         style="@style/TextSecondaryRegular"
+                         android:layout_width="match_parent"
+                         android:layout_height="wrap_content"
+                         android:layout_marginTop="@dimen/_5sdp"
+                         android:backgroundTint="#35383F"
+                         android:background="@drawable/ic_corner_drawable"
+                         android:hint=""
+                         android:inputType="textCapWords|textPersonName"
+                         android:imeOptions="actionNext"
+                         android:padding="@dimen/_8sdp"
+                         android:textColor="@color/white"
+                         android:textSize="@dimen/text_medium"
+                         android:textStyle="normal" />-->
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/edtName"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:backgroundTint="#35383F"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint="1233333"
+                        android:ellipsize="none"
+                        android:gravity="center"
+                        android:textDirection="locale"
+                        android:inputType="textCapWords|textPersonName"
+                        android:maxLength="20"
+                        android:padding="10dp"
+                        android:singleLine="true"
+                        android:textAlignment="viewStart"
+                        android:textSize="@dimen/text_normal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:orientation="horizontal"
+                        android:paddingVertical="@dimen/_3sdp">
+
+                        <TextView
+                            android:id="@+id/tv_label_nick_name"
+                            style="@style/TextSecondaryRegular"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start|center_vertical"
+                            android:layout_weight="1"
+                            android:maxLines="1"
+                            android:text="@string/name"
+                            android:textColor="@color/call_red"
+                            android:textSize="@dimen/text_tiny"
+                            android:visibility="invisible" />
+
+                        <TextView
+                            android:id="@+id/tv_label_name_counter"
+                            style="@style/TextSecondaryRegular"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start|center_vertical"
+                            android:text="0/60"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="@dimen/text_small" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/emailLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?selectableItemBackground"
+                    android:orientation="vertical">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/fui_email_hint"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+
+                    <EditText
+                        android:id="@+id/edtEmail"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:backgroundTint="#35383F"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPersonName"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_email_counter"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:textColor="#CCFFFFFF"
+                        android:padding="@dimen/_3sdp"
+                        android:text="0/60"
+                        android:textSize="@dimen/text_small" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVerifyEmail"
+                        style="@style/TextWhiteRegular"
+                        android:layout_width="@dimen/_55sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginVertical="2dp"
+                        android:backgroundTint="@color/colorRed"
+                        android:gravity="center"
+                        android:letterSpacing="0"
+                        android:maxLines="1"
+                        android:text="@string/verify"
+                        android:textAllCaps="false"
+                        android:textSize="@dimen/text_tiny"
+                        android:visibility="gone"
+                        app:cornerRadius="8dp"
+                        app:rippleColor="@color/transparent"
+                        tools:ignore="MissingConstraints" />
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layout_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/mobile_num"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+                    <TextView
+                        android:id="@+id/edtMobileNum"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:drawableEnd="@drawable/ic_arrow_next"
+                        android:drawableTint="@color/black"
+                        android:foreground="?selectableItemBackground"
+                        android:hint=""
+                        android:backgroundTint="#35383F"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_number_counter"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:inputType="phone"
+                        android:padding="@dimen/_3sdp"
+                        android:textColor="#CCFFFFFF"
+                        android:text="0/60"
+                        android:textSize="@dimen/text_small"
+                        android:visibility="invisible" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/paymentLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/payment_id"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+                    <!--  <EditText
+                          android:id="@+id/edtPayPal"
+                          style="@style/TextSecondaryRegular"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="@dimen/_5sdp"
+                          android:background="@drawable/ic_corner_drawable"
+                          android:hint=""
+                          android:imeOptions="actionNext"
+                          android:inputType="textUri"
+                          android:maxLines="1"
+                          android:backgroundTint="#35383F"
+                          android:padding="@dimen/_8sdp"
+                          android:textColor="@color/white"
+                          android:textSize="@dimen/text_medium"
+                          android:textStyle="normal"
+                          android:cursorVisible="false" />
+  -->
+                    <EditText
+                        android:id="@+id/edtPayPal"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:backgroundTint="#35383F"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPersonName"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal"
+                        android:focusable="false"
+                        android:clickable="true"/>
+
+                    <TextView
+                        android:id="@+id/tv_label_payment_counter"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:textColor="#CCFFFFFF"
+                        android:padding="@dimen/_3sdp"
+                        android:text="0/60"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/accountLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#CCFFFFFF"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/account_no"
+                        android:textSize="@dimen/text_normal" />
+
+                    <EditText
+                        android:id="@+id/edtAccountNo"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:backgroundTint="#35383F"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+                    <!--
+                                        <TextView
+                                            android:id="@+id/tv_label_account_number"
+                                            style="@style/TextSecondaryRegular"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="start|center_vertical"
+                                            android:gravity="end"
+                                            android:padding="@dimen/_3sdp"
+                                            android:text="0/60"
+                                            android:textSize="@dimen/text_small" />-->
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ibanLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/iban_number"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+                    <EditText
+                        android:id="@+id/edtIbanNo"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:backgroundTint="#35383F"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+                    <!--
+                                        <TextView
+                                            android:id="@+id/tv_label_iban"
+                                            style="@style/TextSecondaryRegular"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="start|center_vertical"
+                                            android:gravity="end"
+                                            android:padding="@dimen/_3sdp"
+                                            android:text="0/60"
+                                            android:textSize="@dimen/text_small" />-->
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/bankNameLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/bank_name"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+                    <EditText
+                        android:id="@+id/edtBankName"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:imeOptions="actionNext"
+                        android:backgroundTint="#35383F"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+                    <!--
+
+                                        <TextView
+                                            android:id="@+id/tv_label_bankName"
+                                            style="@style/TextSecondaryRegular"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="start|center_vertical"
+                                            android:gravity="end"
+                                            android:padding="@dimen/_3sdp"
+                                            android:text="0/60"
+                                            android:textSize="@dimen/text_small" />
+                    -->
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/bankAddressLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/bank_address"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+                    <EditText
+                        android:id="@+id/edtBankAddress"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:backgroundTint="#35383F"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+                    <!--
+
+                                        <TextView
+                                            android:id="@+id/tv_label_bankName"
+                                            style="@style/TextSecondaryRegular"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="start|center_vertical"
+                                            android:gravity="end"
+                                            android:padding="@dimen/_3sdp"
+                                            android:text="0/60"
+                                            android:textSize="@dimen/text_small" />
+                    -->
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/binanceLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/binance_address"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+                    <EditText
+                        android:id="@+id/edtBinance"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:backgroundTint="#35383F"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+                    <!--
+
+                                        <TextView
+                                            android:id="@+id/tv_label_bankName"
+                                            style="@style/TextSecondaryRegular"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="start|center_vertical"
+                                            android:gravity="end"
+                                            android:padding="@dimen/_3sdp"
+                                            android:text="0/60"
+                                            android:textSize="@dimen/text_small" />
+                    -->
+
+                </LinearLayout>
+
+
+                <TextView
+                    style="@style/TextSecondaryRegular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/bio"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="@dimen/text_medium" />
+
+                <LinearLayout
+                    android:id="@+id/bioLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="?selectableItemBackground"
+                    android:orientation="vertical">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/add_bio"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+
+                    <EditText
+                        android:id="@+id/edtAddBio"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:gravity="top|start"
+                        android:hint=""
+                        android:imeOptions="normal"
+                        android:inputType="textMultiLine"
+                        android:backgroundTint="#35383F"
+                        android:maxLines="6"
+                        android:minLines="2"
+                        android:padding="@dimen/_8sdp"
+                        android:scrollIndicators="end"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_bio_counter"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:padding="@dimen/_3sdp"
+                        android:textColor="#CCFFFFFF"
+                        android:text="0/60"
+                        android:textSize="@dimen/text_small" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/bioLinkLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="?selectableItemBackground"
+                    android:orientation="vertical">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/add_bio_link"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+
+                    <EditText
+                        android:id="@+id/edtAddBioLink"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColorHint="@color/white20"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:gravity="top|start"
+                        android:hint="https://www.google.com/"
+                        android:imeOptions="normal"
+                        android:inputType="textWebEditText"
+                        android:backgroundTint="#35383F"
+                        android:maxLines="6"
+                        android:minLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:scrollIndicators="end"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_bio_link_counter"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:padding="@dimen/_3sdp"
+                        android:textColor="#CCFFFFFF"
+                        android:text="0/60"
+                        android:textSize="@dimen/text_small" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/TextSecondaryRegular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/social"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="@dimen/text_medium" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/instagram"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+
+                    <EditText
+                        android:id="@+id/edtInsta"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:textColorHint="@color/white20"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint="https://instagram.com/profile"
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:backgroundTint="#35383F"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_insta_counter"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+
+                        android:textColor="#CCFFFFFF"
+                        android:padding="@dimen/_3sdp"
+                        android:text="0/120"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/facebook"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+
+                    <EditText
+                        android:id="@+id/edtFacebook"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint="https://facebook.com/profile"
+                        android:textColorHint="@color/white20"
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:backgroundTint="#35383F"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_facebook_counter"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:padding="@dimen/_3sdp"
+                        android:textColor="#CCFFFFFF"
+                        android:text="0/120"
+                        android:textSize="@dimen/text_small" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/snapchat"
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/text_normal" />
+
+
+                    <EditText
+                        android:id="@+id/edtSnapchat"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint="https://snapchat.com/profile"
+                        android:textColorHint="@color/white20"
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:backgroundTint="#35383F"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_snapchat_counter"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:padding="@dimen/_3sdp"
+                        android:textColor="#CCFFFFFF"
+                        android:text="0/120"
+                        android:textSize="@dimen/text_small" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+            <include
+                layout="@layout/layout_adview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center"
+                android:visibility="gone" />
+
+
+        </LinearLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSave"
+        style="@style/Widget.Material3.Button.UnelevatedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_marginVertical="@dimen/_10sdp"
+        android:textAllCaps="false"
+        android:backgroundTint="@color/colorPrimary"
+        android:text="@string/save"
+        android:textSize="18sp"
+        android:layout_alignParentBottom="true"
+        android:textStyle="bold"
+        app:cornerRadius="32dp"
+        android:paddingVertical="10dp"
+        app:elevation="0dp" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+</RelativeLayout>

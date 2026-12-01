@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingTop="8dp"
+    android:paddingHorizontal="24dp"
+    android:paddingBottom="36dp"
+    android:background="@drawable/bottom_sheet_background"
+    android:backgroundTint="@color/surface_color">
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        app:dividerThickness="4dp"
+        app:dividerColor="#35383F"
+        android:id="@+id/div"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/login"
+        android:singleLine="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/div"
+        android:textSize="20sp"
+        android:textColor="@color/colorPrimary"
+        android:textStyle="bold"
+        android:paddingVertical="24dp"
+        android:lineHeight="22sp"
+        android:layout_centerHorizontal="true"
+        android:gravity="center"
+        android:id="@+id/titleTV"/>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:dividerThickness="1dp"
+        android:id="@+id/div1"
+        app:layout_constraintTop_toBottomOf="@id/titleTV"
+        app:dividerColor="#35383F"
+        android:layout_centerHorizontal="true"/>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintBottom_toTopOf="@id/btnSignup"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/div1">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/continue_with_whatsapp"
+            app:icon="@drawable/logowhatsapp"
+            app:iconSize="24dp"
+            app:iconGravity="textStart"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:letterSpacing="0.01"
+            android:paddingVertical="16dp"
+            android:layout_marginTop="24dp"
+            app:iconPadding="16dp"
+            app:cornerRadius="18dp"
+            app:backgroundTint="@color/surface_color"
+            app:strokeWidth="1dp"
+            app:strokeColor="#35383F"
+            android:id="@+id/btnWhatsApp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/continue_with_mobile"
+            app:icon="@drawable/new_call"
+            app:iconSize="24dp"
+            android:visibility="gone"
+            app:iconGravity="textStart"
+            app:iconPadding="16dp"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:letterSpacing="0.01"
+            android:paddingVertical="16dp"
+            android:layout_marginTop="24dp"
+            app:cornerRadius="18dp"
+            app:backgroundTint="@color/surface_color"
+            app:strokeWidth="1dp"
+            app:strokeColor="#35383F"
+            android:id="@+id/btnMobile"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:padding="10dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:dividerThickness="1dp"
+                android:layout_weight="1"
+                app:dividerColor="#35383F"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/or_continue_with"
+                android:layout_marginHorizontal="16dp"
+                android:textColor="@color/white"
+                android:textSize="16sp"/>
+
+
+            <com.google.android.material.divider.MaterialDivider
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                app:dividerThickness="1dp"
+                app:dividerColor="#35383F"/>
+
+
+        </LinearLayout>
+
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Widget.Material3.Button.IconButton"
+            app:icon="@drawable/new_google"
+            app:iconTint="@null"
+            app:iconSize="24dp"
+            app:iconGravity="textStart"
+            android:paddingVertical="16dp"
+            android:paddingHorizontal="32dp"
+            app:rippleColor="#40FF4D67"
+            android:layout_gravity="center"
+            android:layout_marginTop="24dp"
+            app:cornerRadius="18dp"
+            app:backgroundTint="@color/surface_color"
+            app:strokeWidth="1dp"
+            app:strokeColor="#35383F"
+            android:id="@+id/btnGoogle"/>
+
+    </LinearLayout>
+
+
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/new_here_sign_up"
+        android:textSize="16sp"
+        android:layout_marginVertical="24dp"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:letterSpacing="0.01"
+        android:paddingVertical="18dp"
+        android:shadowColor="#40FF4D67"
+        android:visibility="gone"
+        android:shadowDx="4"
+        android:shadowDy="8"
+        android:shadowRadius="24"
+        app:cornerRadius="100dp"
+        app:backgroundTint="@color/colorPrimary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/termsTV"
+        android:id="@+id/btnSignup"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:text="@string/by_registering_you_agree_to_our_terms_of_service_and_privacy_policy_for_the_chobi"
+        android:paddingHorizontal="40dp"
+        android:letterSpacing="0.02"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:id="@+id/termsTV"
+        android:textSize="11sp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

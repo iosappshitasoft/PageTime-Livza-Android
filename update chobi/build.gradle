@@ -1,0 +1,73 @@
+
+// Top-level build file where you can add configuration options ui to all sub-projects/modules.
+
+buildscript {
+    ext.kotlin_version = '2.0.21'
+
+    repositories {
+        google()
+//        jcenter()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url 'https://jitpack.io' }
+        maven { url "https://jcenter.bintray.com" }
+//        maven { url "https://android-sdk.payfort.com" }
+        maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
+//        google()
+//        jcenter()
+        mavenCentral()
+        maven { url "https://maven.aliyun.com/repository/jcenter" } // Alternative jcenter mirror
+
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.5.0'
+       // classpath 'com.android.tools.build:gradle:7.3.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath 'com.google.gms:google-services:4.3.14'
+//        classpath 'com.jakewharton:butterknife-gradle-plugin:10.2.3'
+     /*   classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
+        classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:1.8.5'*/
+        classpath 'gradle.plugin.com.onesignal:onesignal-gradle-plugin:0.14.0'
+       // classpath 'io.realm:realm-gradle-plugin:7.0.0'
+        /*classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.4.10'*/
+        /*classpath 'org.jetbrains.kotlin:kotlin-android-extensions:1.1.51'*/
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.2'
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+//        mavenCentral()
+//        jcenter()
+        maven {
+            url "https://maven.google.com"
+        }
+        maven { url "https://jitpack.io" }
+        maven { url 'https://storage.zego.im/maven'}
+//        maven { url "https://android-sdk.payfort.com" }
+        maven { url "https://jcenter.bintray.com" }
+        maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
+//        google()
+//        google()
+        jcenter()
+        mavenCentral()
+        maven { url "https://maven.aliyun.com/repository/jcenter" } // Alternative jcenter mirror
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+ext {
+    compileSdkVersion = 34
+    buildToolsVersion = '22.0.1'
+    targetSdkVersion = 34
+    minSdkVersion = 16
+    versionCode = 29
+    versionName = "0.3.2"
+    kotlin_version = '2.0.21'
+}

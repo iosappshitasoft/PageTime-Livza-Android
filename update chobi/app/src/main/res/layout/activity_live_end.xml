@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="#f0f0f0"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/full_lay"
+        android:background="#f0f0f0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+    <include
+        android:id="@+id/stream_toolbar"
+        layout="@layout/activity_live_straming_toolbar"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/stream_toolbar"
+        android:fitsSystemWindows="true"
+        android:overScrollMode="never">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        tools:ignore="MissingConstraints">
+
+
+    <RelativeLayout
+        android:id="@+id/heading_lay"
+        android:orientation="vertical"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:ignore="MissingConstraints">
+        <TextView
+            android:id="@+id/ended_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ended_txt"
+            android:textSize="18dp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:layout_weight="0" />
+        <TextView
+            android:id="@+id/stream_seconds"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginTop="5dp"
+            android:textColor="@color/black"
+            android:layout_below="@+id/ended_text"
+            android:layout_weight="0" />
+
+        <RelativeLayout
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_width="wrap_content"
+            android:background="@drawable/bg_secondary_outline"
+            android:layout_marginTop="10dp"
+            android:padding="5dp"
+            android:id="@+id/headerLinearLay">
+
+            <ImageView
+                android:id="@+id/counter_image"
+                android:src="@drawable/level1"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"></ImageView>
+
+            <TextView
+                android:id="@+id/counter_txt"
+                android:text="@string/live_counter"
+                android:paddingLeft="4dp"
+                android:layout_toRightOf="@id/counter_image"
+                android:layout_centerVertical="true"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"></TextView>
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_header"
+            android:layout_width="match_parent"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginTop="20dp"
+            android:layout_height="60dp"
+            android:background="@null"
+            android:layout_below="@+id/heading_lay"
+            android:elevation="50dp"
+            app:cardBackgroundColor="@null">
+
+    <RelativeLayout
+        android:id="@+id/goodwork_lay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:layout_gravity="center"
+        android:layout_below="@+id/heading_lay"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/work_imagge"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/blue_gift" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_toEndOf="@+id/work_imagge"
+            android:layout_toStartOf="@+id/gift_arrow"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:singleLine="true"
+            android:text="@string/ended_gift"
+            android:textColor="@color/black"
+            android:textSize="@dimen/text_normal"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/gift_arrow"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="5dp"
+            android:background="@null"
+            android:visibility="gone"
+            android:src="@drawable/arrow_right"
+            android:tint="@color/black" />
+
+    </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/counters_lay1"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_below="@id/card_header"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:background="@null"
+        android:elevation="50dp"
+        app:cardBackgroundColor="@null">
+
+
+        <LinearLayout
+            android:id="@+id/lay_one"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/goodwork_lay"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="0dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="15dp"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+
+            <LinearLayout
+
+                android:id="@+id/followingLay"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+
+
+                            <TextView
+                                style="@style/TextSecondaryLightDim"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:gravity="start"
+                                android:text="@string/ended_viewers"
+                                android:textSize="@dimen/text_medium" />
+
+                            <TextView
+                                android:id="@+id/viewes_count"
+                                style="@style/TextSecondaryRegular"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:layout_marginTop="5dp"
+                                android:hint="2"
+                                android:textStyle="bold"
+                                android:textColor="@color/call_green"
+                                android:textColorHint="@color/call_green"
+                                android:textSize="@dimen/text_medium_large" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/divider"
+                            android:layout_width="1dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="#DEDEDE"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:id="@+id/fansLay"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="5dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/TextSecondaryLightDim"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:gravity="start"
+                                android:text="@string/ended_diamonds"
+                                android:textSize="@dimen/text_medium" />
+
+                            <TextView
+                                android:id="@+id/diamonds_count"
+                                style="@style/TextSecondaryRegular"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:hint="0"
+                                android:layout_marginTop="5dp"
+                                android:textStyle="bold"
+                                android:textColorHint="@color/colorSecondaryText"
+                                android:textSize="@dimen/text_medium_large" />
+
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="#DEDEDE"
+                            android:visibility="gone" />
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/displayCountLay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/lay_one"
+                        android:layout_marginTop="90dp"
+                        android:layout_marginBottom="0dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginEnd="15dp"
+                        android:orientation="horizontal"
+                        android:weightSum="3">
+
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical">
+
+
+                            <TextView
+                                style="@style/TextSecondaryLightDim"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:gravity="start"
+                                android:text="@string/ended_newfollowers"
+                                android:textSize="@dimen/text_medium" />
+
+                            <TextView
+                                android:id="@+id/followers_count"
+                                style="@style/TextSecondaryRegular"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:hint="0"
+                                android:layout_marginTop="5dp"
+                                android:textStyle="bold"
+                                android:textColorHint="@color/colorSecondaryText"
+                                android:textSize="@dimen/text_medium_large" />
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="#DEDEDE"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="5dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/TextSecondaryLightDim"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:gravity="start"
+                                android:text="@string/ended_gift_txt"
+                                android:textSize="@dimen/text_medium" />
+
+                            <TextView
+                                android:id="@+id/gifters_count"
+                                style="@style/TextSecondaryRegular"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:hint="0"
+                                android:layout_marginTop="5dp"
+                                android:textStyle="bold"
+                                android:textColorHint="@color/colorSecondaryText"
+                                android:textSize="@dimen/text_medium_large" />
+
+
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="#DEDEDE"
+                            android:visibility="gone" />
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/team_lay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/counters_lay1"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@null"
+                    android:visibility="gone"
+                    android:elevation="50dp"
+                    app:cardBackgroundColor="@null">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_below="@+id/heading_lay"
+                        android:gravity="center_vertical"
+                        android:padding="10dp">
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingTop="5dp"
+                            android:gravity="start"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="Team"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_medium"
+                            android:textStyle="bold" />
+
+
+                        <ImageView
+                            android:id="@+id/catArrow"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="10dp"
+                            android:background="@null"
+                            android:src="@drawable/arrow"
+                            android:tint="@color/black" />
+
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/topviewers_lay"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_below="@+id/team_lay"
+                    android:background="@null"
+                    android:elevation="50dp"
+                    app:cardBackgroundColor="@null">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_below="@+id/heading_lay"
+                        android:gravity="center_vertical">
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingTop="5dp"
+                            android:gravity="start"
+                            android:paddingBottom="5dp"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="20dp"
+                            android:singleLine="true"
+                            android:text="@string/ended_topviewers"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_medium"
+                            android:textStyle="bold" />
+
+                        <RelativeLayout
+                            android:layout_width="100dp"
+                            android:layout_height="wrap_content"
+                            android:layoutDirection="ltr"
+                            android:layout_toStartOf="@+id/viewers_back"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="-20dp"
+                            android:id="@+id/liveStreaming">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/liveRv"
+                                android:layout_width="match_parent"
+                                android:orientation="horizontal"
+                                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                android:layout_height="wrap_content"
+                                tools:listitem="@layout/live_end_viewers_rv"
+                                android:layout_centerInParent="true" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:id="@+id/liveStreamingLay"/>
+
+                        </RelativeLayout>
+
+
+                        <ImageView
+                            android:id="@+id/viewers_back"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="5dp"
+                            android:layout_marginStart="10dp"
+                            android:background="@null"
+                            android:src="@drawable/arrow_right"
+                            android:tint="@color/black" />
+
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/creator_lay"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_height="60dp"
+                    android:layout_below="@+id/topviewers_lay"
+                    android:background="@null"
+                    android:elevation="50dp"
+                    app:cardBackgroundColor="@null">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="292dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="start"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp"
+                            android:layout_marginStart="20dp"
+                            android:singleLine="true"
+                            android:text="@string/ended_creator"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_medium"
+                            android:textStyle="bold" />
+
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="5dp"
+                            android:background="@null"
+                            android:src="@drawable/arrow_right"
+                            android:tint="@color/black" />
+
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/recording_lay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_below="@+id/creator_lay"
+                    android:background="@null"
+                    android:elevation="50dp"
+                    app:cardBackgroundColor="@null">
+                    <RelativeLayout
+                        android:id="@+id/recording_relativeLay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="2dp"
+                        android:gravity="center_vertical"
+                        android:padding="15dp">
+
+                        <TextView
+                            android:id="@+id/ffff"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="start"
+                            android:paddingBottom="5dp"
+                            android:singleLine="true"
+                            android:text="@string/ended_rec"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_medium"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/long_txt"
+                            android:layout_below="@+id/ffff"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingTop="5dp"
+                            android:gravity="start"
+                            android:paddingBottom="5dp"
+                            android:lines="2"
+                            android:singleLine="false"
+                            android:layout_toStartOf="@+id/recording_arrow"
+                            android:text="@string/ended_rec_len"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_normal" />
+
+
+                        <ImageView
+                            android:id="@+id/recording_arrow"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="10dp"
+                            android:background="@null"
+                            android:src="@drawable/arrow_right"
+                            android:tint="@color/black" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_below="@+id/long_txt"
+                            android:layout_marginTop="10dp"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:weightSum="3">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="start">
+
+                                    <FrameLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content">
+
+                                        <!-- Square shaped ImageView -->
+                                        <com.google.android.material.imageview.ShapeableImageView
+                                            android:id="@+id/recordVideo_image"
+                                            android:layout_width="50dp"
+                                            android:layout_height="50dp"
+                                            android:scaleType="centerCrop"
+                                            app:shapeAppearanceOverlay="@style/RoundedCorner"
+                                            android:src="@drawable/default_profile_image" /> <!-- Replace @drawable/your_image with your image resource -->
+
+                                        <!-- Play icon, centered in the FrameLayout -->
+                                        <ImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:layout_gravity="center"
+                                            android:src="@drawable/ic_play_white" /> <!-- Replace @drawable/ic_play with your play icon resource -->
+                                    </FrameLayout>
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="2"
+                                    android:gravity="center"
+                                    android:layout_marginStart="10dp"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/recordVideo_name"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/black"
+                                        android:text="Replay" />
+
+                                    <TextView
+                                        android:id="@+id/recordVideo_time"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:text="0.59" />
+
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+        </RelativeLayout>
+
+
+    </androidx.cardview.widget.CardView>
+
+    </RelativeLayout>
+
+    </ScrollView>
+
+    </RelativeLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/primary_decor"
+        android:layout_centerInParent="true" />
+
+</RelativeLayout>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_alignParentStart="true"
+    android:layout_gravity="start"
+    android:layout_marginVertical="2dp"
+    android:layout_marginHorizontal="12dp"
+    android:clipToPadding="true">
+
+    <!--  android:background="@drawable/rounded_square_black_alpha"-->
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <RelativeLayout
+            android:layout_width="42dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="42dp">
+
+            <FrameLayout
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_gravity="center_horizontal">
+
+                <!-- SVGA animation (ring / glow / crown background) -->
+                <com.opensource.svgaplayer.SVGAImageView
+                    android:id="@+id/svgaCommenter"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop" />
+
+                <!-- Commenter profile image -->
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/img_commenter"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    app:riv_oval="true"
+                    app:riv_border_color="@color/white"
+                    app:riv_border_width="0dp"
+                    app:riv_mutate_background="true" />
+
+            </FrameLayout>
+            <RelativeLayout
+                android:layout_width="42dp"
+                android:layout_centerInParent="true"
+                android:layout_height="42dp"
+                android:id="@+id/img_lay"/>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:orientation="vertical"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="12dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/textviewhost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:layout_marginRight="5dp"
+                    android:text="Host"
+                    android:textColor="@color/white"
+                    android:textSize="10dp"
+                    android:visibility="gone" />
+
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="20dp"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:id="@+id/levelLay"
+                    android:gravity="center"
+                    android:paddingStart="2dp"
+                    android:visibility="gone"
+                    android:layout_gravity="center"
+                    android:paddingEnd="2dp"
+                    android:layout_marginRight="5dp"
+                    android:background="@drawable/bg_primary_timer">
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:src="@drawable/level1"
+                        android:id="@+id/levelIV"/>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/textLevel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Lv.1"
+                        android:layout_gravity="center"
+                        android:paddingStart="2dp"
+                        android:textColor="@color/white"
+                        android:textSize="10dp"
+                        android:gravity="center"/>
+
+
+                </LinearLayout>
+
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtUserName"
+                    style="@style/TextSecondaryLightNew"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="2dp"
+                    android:text="username"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/text_small" />
+
+
+
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:gravity="start|center_vertical"
+                android:text="message"
+                android:textColor="@color/white"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/text_small" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+
+</RelativeLayout>

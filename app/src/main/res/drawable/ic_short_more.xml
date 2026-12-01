@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Two unequal horizontal lines (top longer), matching screenshot menu -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M4,8h16v2H4z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M4,14h10v2H4z" />
+</vector>

@@ -1,0 +1,164 @@
+{
+  "status": "true",
+  "message": "Short home feed",
+  "banners": [
+    {
+      "banner_id": "banner_1",
+      "title": "Pillow Presents I Know You",
+      "subtitle": "THURSDAYS | 5PM ET",
+      "image": "https://picsum.photos/id/1011/1200/400",
+      "link": "https://pagetime.app/promo/pillow"
+    },
+    {
+      "banner_id": "banner_2",
+      "title": "Live Night Session",
+      "subtitle": "FRIDAYS | 8PM ET",
+      "image": "https://picsum.photos/id/1015/1200/400",
+      "link": "https://pagetime.app/promo/live-night"
+    },
+    {
+      "banner_id": "banner_3",
+      "title": "Creator Spotlight",
+      "subtitle": "THIS WEEK",
+      "image": "https://picsum.photos/id/1025/1200/400",
+      "link": "https://pagetime.app/promo/creators"
+    },
+    {
+      "banner_id": "banner_4",
+      "title": "Weekend Gems Drop",
+      "subtitle": "SATURDAY | 6PM ET",
+      "image": "https://picsum.photos/id/1036/1200/400",
+      "link": "https://pagetime.app/promo/gems"
+    },
+    {
+      "banner_id": "banner_5",
+      "title": "PageTime Festival",
+      "subtitle": "COMING SOON",
+      "image": "https://picsum.photos/id/1043/1200/400",
+      "link": "https://pagetime.app/promo/festival"
+    }
+  ],
+  "stories": [
+    {
+      "user_id": "me",
+      "name": "Your Story",
+      "avatar": "https://randomuser.me/api/portraits/women/44.jpg",
+      "is_own": true,
+      "is_live": false
+    },
+    {
+      "user_id": "u_alex_neo",
+      "name": "alex_neo",
+      "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
+      "is_own": false,
+      "is_live": true
+    },
+    {
+      "user_id": "u_sarah",
+      "name": "sarah",
+      "avatar": "https://randomuser.me/api/portraits/women/65.jpg",
+      "is_own": false,
+      "is_live": true
+    },
+    {
+      "user_id": "u_david",
+      "name": "david_k",
+      "avatar": "https://randomuser.me/api/portraits/men/22.jpg",
+      "is_own": false,
+      "is_live": false
+    }
+  ],
+  "posts": [
+    {
+      "post_id": "post_sarah_1",
+      "user_id": "u_sarah_j",
+      "name": "sarah.j",
+      "avatar": "https://randomuser.me/api/portraits/women/44.jpg",
+      "verified": true,
+      "is_following": false,
+      "location": "Tokyo, Japan",
+      "audio": "",
+      "caption": "Lost in the neon glow of Shinjuku tonight. The energy here is unmatched #tokyo #neon #cyberpunk",
+      "time_ago": "2 HOURS AGO",
+      "created_at": "2026-11-30T06:30:00Z",
+      "like_count": 12432,
+      "message_count": 148,
+      "repost_count": 860,
+      "sent_count": 2401,
+      "liked_by_me": false,
+      "gift_enabled": true,
+      "tagged_users": [
+        {
+          "user_id": "u_alex_neo",
+          "name": "alex_neo"
+        }
+      ],
+      "media": [
+        { "type": "image", "url": "https://picsum.photos/id/1015/900/1200", "thumbnail": "" },
+        { "type": "image", "url": "https://picsum.photos/id/1036/900/1200", "thumbnail": "" },
+        { "type": "image", "url": "https://picsum.photos/id/106/900/1200", "thumbnail": "" },
+        { "type": "image", "url": "https://picsum.photos/id/164/900/1200", "thumbnail": "" },
+        { "type": "image", "url": "https://picsum.photos/id/180/900/1200", "thumbnail": "" }
+      ]
+    },
+    {
+      "post_id": "post_brothers_1",
+      "user_id": "u_idiot_brothers",
+      "name": "idiot__brothers",
+      "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
+      "verified": true,
+      "is_following": false,
+      "location": "",
+      "audio": "idiot__brothers · Original audio",
+      "caption": "Tag Ur Frnd #brothers #original",
+      "time_ago": "2 HOURS AGO",
+      "created_at": "2026-11-30T06:10:00Z",
+      "like_count": 328000,
+      "message_count": 3644,
+      "repost_count": 3104,
+      "sent_count": 118000,
+      "liked_by_me": false,
+      "gift_enabled": true,
+      "tagged_users": [
+        {
+          "user_id": "u_rajesh",
+          "name": "rajesh_veena_24"
+        }
+      ],
+      "media": [
+        { "type": "image", "url": "https://picsum.photos/id/1074/900/1200", "thumbnail": "" },
+        {
+          "type": "video",
+          "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+          "thumbnail": "https://picsum.photos/id/1074/900/1200"
+        },
+        { "type": "image", "url": "https://picsum.photos/id/106/900/1200", "thumbnail": "" },
+        { "type": "image", "url": "https://picsum.photos/id/164/900/1200", "thumbnail": "" },
+        { "type": "image", "url": "https://picsum.photos/id/180/900/1200", "thumbnail": "" }
+      ]
+    },
+    {
+      "post_id": "post_alex_1",
+      "user_id": "u_alex_design",
+      "name": "alex_design",
+      "avatar": "https://randomuser.me/api/portraits/men/22.jpg",
+      "verified": false,
+      "is_following": false,
+      "location": "Studio",
+      "audio": "",
+      "caption": "Weekend studio session #design #pagetime",
+      "time_ago": "4 DAYS AGO",
+      "created_at": "2026-11-26T09:00:00Z",
+      "like_count": 902,
+      "message_count": 26,
+      "repost_count": 14,
+      "sent_count": 88,
+      "liked_by_me": false,
+      "gift_enabled": true,
+      "tagged_users": [],
+      "media": [
+        { "type": "image", "url": "https://picsum.photos/id/160/900/1200", "thumbnail": "" }
+      ]
+    }
+  ]
+}

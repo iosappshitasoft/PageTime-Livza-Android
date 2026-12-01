@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemLay"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:padding="15dp">
+
+    <FrameLayout
+        android:id="@+id/hashTagLay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true">
+
+        <ImageView
+            android:id="@+id/hashtagImage"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:background="@drawable/circle_hashtag" />
+
+        <TextView
+            style="@style/TextPrimaryLight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/hash_symbol"
+            android:textSize="@dimen/text_large_medium"
+            android:textColor="@color/colorPrimary" />
+
+    </FrameLayout>
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_toEndOf="@+id/hashTagLay">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtHashTagName"
+            style="@style/TextPrimaryLight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginBottom="4dp"
+            android:layout_toStartOf="@+id/optionLay"
+            android:hint="@string/hashtag"
+            android:maxLines="2"
+            android:layout_marginEnd="10dp"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/text_medium" />
+
+        <FrameLayout
+            android:id="@+id/optionLay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtHasTagCount"
+                style="@style/TextSecondaryLight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:hint="@string/views"
+                android:maxLines="1"
+                android:textAlignment="viewEnd"
+                android:textSize="@dimen/text_medium" />
+
+            <CheckBox
+                android:id="@+id/btnSelect"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="end"
+                android:background="@drawable/hashtag_selector"
+                android:button="@null"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

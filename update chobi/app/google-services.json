@@ -1,0 +1,95 @@
+{
+  "project_info": {
+    "project_number": "983012117175",
+    "firebase_url": "https://chobi-01-default-rtdb.firebaseio.com",
+    "project_id": "chobi-01",
+    "storage_bucket": "chobi-01.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:983012117175:android:37d88c44ddff16f1455b32",
+        "android_client_info": {
+          "package_name": "com.cashgate.chobi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "983012117175-13v5kuqcgam8ignuvsi6ohksg2iuojkl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cashgate.chobi",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "983012117175-60ug6t0a69h724mqpr16r32k9t4kvfsc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cashgate.chobi",
+            "certificate_hash": "36d3a4bf64b91942fee584bdae493621aae71839"
+          }
+        },
+        {
+          "client_id": "983012117175-9shhnjafsqqh1u51jo18koi0i0ti2e13.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cashgate.chobi",
+            "certificate_hash": "80cf7b0ddc1c3f018cac7a6467f539d0e7688ecf"
+          }
+        },
+        {
+          "client_id": "983012117175-gkdbs4v1a741fklc4pu56lp8f3gupf3v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cashgate.chobi",
+            "certificate_hash": "90eb6da3811756734a742dd2cef9108e981a2911"
+          }
+        },
+        {
+          "client_id": "983012117175-mqd7lsm5cu5579t3q1gvtn7c015atn6o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cashgate.chobi",
+            "certificate_hash": "395a92de80e7f4345f4fe7ca9b2f7004af5e5397"
+          }
+        },
+        {
+          "client_id": "983012117175-t4s7kvvjbogst2sr5c1qef7madl4srkm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cashgate.chobi",
+            "certificate_hash": "43f227bb126dcbde8b91e0be050c693438a50fb2"
+          }
+        },
+        {
+          "client_id": "983012117175-3na8t2n7981qkt51bmhgjhl1nkhtklja.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDxcZY-LLZarOD5rq5iYNjd5rtA6V4luA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "104649965656011129477",
+              "client_type": 3
+            },
+            {
+              "client_id": "983012117175-0c9j6hoipr9flcu4h92a3b7c81qb8e4c.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.cashgate.chobi"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

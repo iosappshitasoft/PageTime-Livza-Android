@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="@color/new_pk_bg"
+    android:layout_height="match_parent">
+
+  <ImageView
+      android:id="@+id/imageBackground"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:alpha="0.1"
+      android:scaleType="fitXY"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent" />
+
+  <LinearLayout
+      android:id="@+id/layout_viewers"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center"
+      android:gravity="center"
+      android:orientation="vertical"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="34dp"
+        android:orientation="vertical">
+
+      <include
+          android:id="@+id/header"
+          layout="@layout/pk_mls_header" />
+
+      <RelativeLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+          <LinearLayout
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_gravity="start|center_vertical"
+              android:layout_marginEnd="12dp"
+              android:gravity="end"
+              android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/host_hide"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="horizontal"
+                android:visibility="visible">
+
+              <androidx.appcompat.widget.AppCompatTextView
+                  android:id="@+id/txtViewer_A_count"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_centerVertical="true"
+                  android:background="@drawable/bg_secondary_curved"
+                  android:backgroundTint="#000000"
+                  android:drawableStart="@drawable/pk_views"
+                  android:drawablePadding="4dp"
+                  android:paddingHorizontal="8dp"
+                  android:paddingVertical="6dp"
+                  android:text="00"
+                  android:textColor="@color/white"
+                  android:visibility="gone" />
+
+              <LinearLayout
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="center"
+                  android:layout_marginStart="6dp"
+                  android:background="@drawable/curved_accent"
+                  android:backgroundTint="#9935383F"
+                  android:gravity="center_vertical"
+                  android:paddingHorizontal="16dp"
+                  android:paddingVertical="6dp"
+                  android:visibility="visible">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/textLevell"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:drawableStart="@drawable/new_hourly_rank"
+                    android:drawablePadding="8dp"
+                    android:gravity="center"
+                    android:text="@string/hourly_ranking"
+                    android:textColor="@color/pk_secondary_color"
+                    android:textSize="12dp"
+                    android:textStyle="bold" />
+              </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/hourlyRankDummy"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/galaxyGiftLay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_gravity="end"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/curved_accent"
+                android:backgroundTint="@color/colorPrimary"
+                android:layoutDirection="locale"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+              <com.makeramen.roundedimageview.RoundedImageView
+                  android:id="@+id/galaxyGiftImg"
+                  android:layout_width="25dp"
+                  android:layout_height="25dp"
+                  android:background="@android:color/transparent"
+                  android:scaleType="centerCrop"
+                  android:src="@drawable/app_logo_white"
+                  app:riv_border_color="@color/colorWhite"
+                  app:riv_border_width="1dp"
+                  app:riv_corner_radius="15dp" />
+
+              <TextView
+                  android:id="@+id/galaxyGiftTxt"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:paddingStart="10dp"
+                  android:paddingTop="5dp"
+                  android:paddingEnd="10dp"
+                  android:paddingBottom="5dp"
+                  android:singleLine="true"
+                  android:textColor="@color/colorWhite"
+                  android:textDirection="locale"
+                  android:textSize="10dp" />
+            </LinearLayout>
+            <!-- android:background="@drawable/rounded_square_black" -->
+          </LinearLayout>
+        </LinearLayout>
+      </RelativeLayout>
+    </LinearLayout>
+  </LinearLayout>
+
+
+  <TextureView
+      android:id="@+id/textureView"
+      android:layout_width="match_parent"
+      android:layout_height="200dp"
+      android:layout_alignParentLeft="true"
+      android:layout_marginLeft="12dp"
+      android:layout_marginRight="12dp"
+      app:layout_constraintTop_toBottomOf="@id/layout_viewers"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      android:layout_alignParentBottom="true" />
+
+
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:orientation="vertical"
+      android:paddingEnd="10dp"
+      app:layout_constraintBottom_toTopOf="@+id/newBar"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/textureView">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/live_message_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:fadingEdge="vertical"
+        android:fadingEdgeLength="32dp"
+        android:paddingEnd="10dp"
+        android:requiresFadingEdge="vertical" />
+
+    <FrameLayout
+        android:id="@+id/userJoin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone">
+
+      <include
+          android:id="@+id/itemLayJoined"
+          layout="@layout/mls_item_user_join" />
+    </FrameLayout>
+
+  </LinearLayout>
+
+  <RelativeLayout
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:background="@android:color/transparent"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/layout_viewers">
+
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="-30dp"
+        android:visibility="gone" />
+  </RelativeLayout>
+
+  <com.opensource.svgaplayer.SVGAImageView
+      android:id="@+id/svgaImage"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:layout_marginBottom="60dp"
+      app:autoPlay="true" />
+
+
+  <LinearLayout
+      android:id="@+id/newBar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      app:layout_constraintBottom_toBottomOf="parent">
+
+    <include
+        android:id="@id/live_bottom_menu_bar"
+        layout="@layout/audio_bottom_view_menu_bar_content" />
+    <!--     <include layout="@layout/bottom_menu_bar_content"/> -->
+  </LinearLayout>
+
+  <TextView
+      android:id="@+id/bubbleView"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="40dp"
+      android:background="@drawable/bg_mls_curved_white"
+      android:backgroundTint="#3F51B5"
+      android:drawableEnd="@drawable/arrow_down"
+      android:drawablePadding="2dp"
+      android:paddingStart="10dp"
+      android:paddingTop="5dp"
+      android:paddingEnd="10dp"
+      android:paddingBottom="5dp"
+      android:text="New Message"
+      android:textColor="@color/colorWhite"
+      android:textDirection="locale"
+      android:textSize="@dimen/text_small"
+      android:textStyle="bold"
+      android:visibility="gone"
+      app:layout_constraintBottom_toTopOf="@id/newBar"
+      app:layout_constraintStart_toStartOf="parent" />
+
+  <com.cashgate.chobi.Zego.pkbattle.components.audioroom.BottomMenuBar
+      android:id="@+id/ZegoBottomMenuBar"
+      android:layout_width="match_parent"
+      android:visibility="gone"
+      android:layout_height="wrap_content"
+      app:layout_constraintBottom_toBottomOf="parent" />
+
+  <View
+      android:id="@+id/overlayView"
+      android:layout_width="match_parent"
+      android:layout_height="300dp"
+      android:layout_alignParentBottom="true"
+      android:layout_marginTop="120dp"
+      android:layout_marginBottom="85dp"
+      android:background="@android:color/transparent"
+      android:visibility="gone"
+      app:layout_constraintBottom_toBottomOf="parent" />
+
+
+  <FrameLayout
+      android:id="@+id/endingLayoutContainer"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      android:visibility="gone">
+
+    <include
+        android:id="@+id/endingLayout"
+        layout="@layout/pklayout_liveend2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+  </FrameLayout>
+
+  <FrameLayout
+      android:id="@+id/giftPlayerLay"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      android:layout_alignParentBottom="true"
+      android:visibility="gone"/>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextureView
+            android:id="@+id/texture_view_single"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:orientation="horizontal"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:layout_marginTop="90dp">
+
+            <TextView
+                android:layout_width="60dp"
+                android:layout_height="30dp"
+                android:text="@string/text_host"
+                android:padding="5dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:textSize="12dp"
+                android:textColor="@color/white"
+                android:background="@drawable/mls_bg_gray"/>
+
+            <View
+                android:layout_width="235dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+            <ToggleButton
+                android:id="@+id/idSwitch_11_single"
+                android:layout_width="25dp"
+                android:padding="5dp"
+                android:checked="false"
+                android:layout_gravity="center"
+                android:visibility="visible"
+                android:layout_height="25dp"
+                android:layout_marginRight="2dp"
+                android:textOn="" android:textOff=""
+                android:background="@drawable/mls_stuffle">
+            </ToggleButton>
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="end"
+                android:padding="5dp"
+                android:layout_marginTop="5dp"
+                android:src="@drawable/mls_mic_on"
+                android:id="@+id/img_11_mic_on_single"/>
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="end"
+                android:padding="5dp"
+                android:layout_marginTop="5dp"
+                android:src="@drawable/mls_img_mic_off"
+                android:layout_marginRight="3dp"
+                android:id="@+id/img_11_mic_off_single"
+                android:visibility="gone"/>
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="end"
+                android:padding="5dp"
+                android:layout_marginTop="5dp"
+                android:src="@drawable/mls_video_on"
+                android:id="@+id/img_11_video_on_single"
+                android:visibility="visible"/>
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="end"
+                android:padding="5dp"
+                android:layout_marginTop="5dp"
+                android:src="@drawable/mls_img_video_off"
+                android:id="@+id/img_11_video_off_single"
+                android:visibility="gone"/>
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="end"
+                android:padding="5dp"
+                android:layout_marginTop="5dp"
+                android:src="@drawable/mls_switch"
+                android:id="@+id/img_11_camera_front_single"
+                android:visibility="visible"/>
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="end"
+                android:padding="5dp"
+                android:layout_marginTop="5dp"
+                android:src="@drawable/mls_switch"
+                android:id="@+id/img_11_camera_back_single"
+                android:visibility="gone"/>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="bottom"
+            android:layout_alignParentBottom="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:padding="5dp"
+                    android:src="@drawable/diamond"/>
+
+                <TextView
+                    android:id="@+id/tv_diamond_11_single"
+                    android:fontFamily="@font/font_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="0"
+                    android:layout_weight="1"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:textAlignment="textStart"
+                    android:textColor="@color/colorYellow"
+                    android:textSize="@dimen/text_small" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <com.cashgate.chobi.addon.livestream.external.heartlayout.HeartLayout
+            android:id="@+id/heartLay_single"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </RelativeLayout>
+
+</RelativeLayout>

@@ -1,0 +1,65 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+
+    <!-- Avatar + SVGA animation -->
+    <FrameLayout
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_margin="@dimen/_4sdp"
+        android:layout_marginEnd="12dp">
+
+        <!-- SVGA Animation (Background / Effect) -->
+        <com.opensource.svgaplayer.SVGAImageView
+            android:id="@+id/svgaImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <!-- User Image (Foreground) -->
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/userImage"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:src="@drawable/login_logo"
+            android:background="@color/surface_color"
+            android:scaleType="centerCrop"
+            app:riv_oval="true"
+            app:riv_border_width="0dp"
+            app:riv_mutate_background="true" />
+
+    </FrameLayout>
+
+    <!-- Username -->
+    <TextView
+        android:id="@+id/userName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="UserName"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="12dp"
+        android:textSize="14sp"
+        android:textColor="@color/white"
+        android:textStyle="bold" />
+
+    <!-- Invite Button -->
+    <TextView
+        android:id="@+id/btnInvite"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/invite"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:background="@drawable/curved_accent"
+        android:backgroundTint="@color/colorPrimary"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="6dp"
+        android:foreground="?selectableItemBackground" />
+
+</LinearLayout>

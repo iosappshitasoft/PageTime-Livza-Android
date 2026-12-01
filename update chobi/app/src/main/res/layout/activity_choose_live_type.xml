@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBlack"
+    android:layoutDirection="locale"
+    android:fitsSystemWindows="true"
+    android:theme="@style/AppThemeGal">
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/fragment_home_viewpager"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:background="@color/colorBlack"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tabLayout" />
+
+    <ImageView
+        android:id="@+id/choose_live_back"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_back_arrow"
+        app:layout_constraintBottom_toBottomOf="@id/tabLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tabLayout"
+        app:tint="@color/colorWhite" />
+
+    <LinearLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_layout_height"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginTop="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+      <LinearLayout
+          android:id="@+id/tab_column_live"
+          android:layout_width="wrap_content"
+          android:layout_marginStart="40dp"
+          android:layout_height="wrap_content"
+          android:clickable="true"
+          android:focusable="true"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/btnlive"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/font_regular"
+            android:text="@string/live"
+            android:textAllCaps="false"
+            android:textColor="@color/colorPrimary"
+            android:textSize="@dimen/text_medium_large" />
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_marginTop="12dp"
+            android:id="@+id/forYouDiv"
+            android:layout_height="wrap_content"
+            app:dividerThickness="4dp"
+            app:dividerColor="@color/colorPrimary"/>
+      </LinearLayout>
+
+      <LinearLayout
+          android:id="@+id/tab_column_audio"
+          android:layout_width="wrap_content"
+          android:layout_marginStart="34dp"
+          android:visibility="visible"
+          android:layout_height="wrap_content"
+          android:clickable="true"
+          android:focusable="true"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/btnAudio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/font_regular"
+            android:text="@string/audio"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_medium_large" />
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_marginTop="12dp"
+            android:id="@+id/Audio"
+            android:layout_height="wrap_content"
+            app:dividerThickness="2dp"
+            app:dividerColor="@color/white"/>
+      </LinearLayout>
+
+
+      <LinearLayout
+          android:id="@+id/tab_column_game"
+          android:layout_width="wrap_content"
+          android:layout_marginStart="34dp"
+          android:visibility="visible"
+          android:layout_height="wrap_content"
+          android:clickable="true"
+          android:focusable="true"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/btnGame"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/font_regular"
+            android:text="@string/entertainment"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_medium_large" />
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_marginTop="12dp"
+            android:id="@+id/Game"
+            android:layout_height="wrap_content"
+            app:dividerThickness="2dp"
+            app:dividerColor="@color/white"/>
+      </LinearLayout>
+
+
+    </LinearLayout>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+</RelativeLayout>

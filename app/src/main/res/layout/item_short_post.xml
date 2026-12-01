@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="18dp">
+
+    <LinearLayout
+        android:id="@+id/shortHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <FrameLayout
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_story_ring_own"
+            android:padding="1.5dp">
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:id="@+id/shortAvatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_story_avatar_clip"
+                android:contentDescription="@string/profile"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_short_avatar_placeholder"
+                app:riv_corner_radius="11dp"
+                app:riv_mutate_background="true" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/shortName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/font_regular"
+                    android:maxLines="1"
+                    android:textColor="@color/short_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/shortVerified"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="4dp"
+                    android:contentDescription="@string/short_pagetime"
+                    android:src="@drawable/ic_short_verified" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/shortSubtitleRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/shortAudioIcon"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginEnd="4dp"
+                    android:contentDescription="@string/short_original_audio"
+                    android:src="@drawable/ic_short_music"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/shortSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/font_regular"
+                    android:maxLines="1"
+                    android:textColor="@color/short_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/shortFollow"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:background="@drawable/bg_short_follow"
+            android:fontFamily="@font/font_regular"
+            android:gravity="center"
+            android:minWidth="72dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/short_follow"
+            android:textColor="#000000"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/shortMore"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/settings"
+            android:padding="6dp"
+            android:src="@drawable/ic_short_more" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/shortMedia"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/black"
+        app:layout_constraintDimensionRatio="4:5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shortHeader">
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/shortImagePager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/shortCenterHeart"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_short_heart_filled"
+            android:tint="#FF2D55"
+            android:alpha="0"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/shortPlay"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_short_play_circle"
+            android:contentDescription="@string/video"
+            android:padding="16dp"
+            android:src="@drawable/ic_play_white"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/shortMute"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="10dp"
+            android:layout_marginBottom="28dp"
+            android:background="@drawable/bg_short_play_circle"
+            android:contentDescription="@string/video"
+            android:padding="7dp"
+            android:src="@drawable/ic_short_volume_off"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/shortDots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/shortPageBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_short_page_badge"
+            android:fontFamily="@font/font_regular"
+            android:paddingStart="8dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="3dp"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/shortActions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shortMedia">
+
+        <ImageView
+            android:id="@+id/shortLike"
+            android:layout_width="24dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/short_likes_count"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:src="@drawable/ic_short_heart" />
+
+        <TextView
+            android:id="@+id/shortLikeCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="1dp"
+            android:layout_marginEnd="6dp"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/short_text"
+            android:textSize="11sp" />
+
+        <ImageView
+            android:id="@+id/shortComment"
+            android:layout_width="24dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/short_view_comments"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:src="@drawable/ic_short_comment" />
+
+        <TextView
+            android:id="@+id/shortCommentCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="1dp"
+            android:layout_marginEnd="6dp"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/short_text"
+            android:textSize="11sp" />
+
+        <ImageView
+            android:id="@+id/shortRepost"
+            android:layout_width="24dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/share"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:src="@drawable/ic_short_repost" />
+
+        <TextView
+            android:id="@+id/shortRepostCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="1dp"
+            android:layout_marginEnd="6dp"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/short_text"
+            android:textSize="11sp" />
+
+        <ImageView
+            android:id="@+id/shortSent"
+            android:layout_width="24dp"
+            android:layout_height="32dp"
+            android:contentDescription="@string/share"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:src="@drawable/ic_short_share" />
+
+        <TextView
+            android:id="@+id/shortSentCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="1dp"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/short_text"
+            android:textSize="11sp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/shortGift"
+            android:layout_width="wrap_content"
+            android:layout_height="26dp"
+            android:background="@drawable/bg_short_gift_pill"
+            android:contentDescription="@string/send_gift_desc"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="9dp"
+            android:paddingEnd="10dp">
+
+            <ImageView
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_short_gift" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/font_regular"
+                android:includeFontPadding="false"
+                android:text="@string/short_gift"
+                android:textColor="@android:color/white"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/shortTag"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="2dp"
+            android:contentDescription="@string/short_pagetime"
+            android:padding="5dp"
+            android:src="@drawable/ic_short_tag" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/shortCaption"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="12dp"
+        android:fontFamily="@font/font_regular"
+        android:lineSpacingExtra="1dp"
+        android:textColor="@color/short_text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shortActions" />
+
+    <TextView
+        android:id="@+id/shortComments"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginEnd="12dp"
+        android:fontFamily="@font/font_regular"
+        android:textColor="@color/short_text_secondary"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shortCaption" />
+
+    <TextView
+        android:id="@+id/shortTime"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="12dp"
+        android:fontFamily="@font/font_regular"
+        android:letterSpacing="0.04"
+        android:textAllCaps="true"
+        android:textColor="@color/short_text_secondary"
+        android:textSize="10sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shortComments" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

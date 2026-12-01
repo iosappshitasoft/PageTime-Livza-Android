@@ -1,0 +1,131 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/headerBottom"
+    android:layout_width="match_parent"
+    android:background="@color/surface_color"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp">
+
+                <TextView
+                    android:id="@+id/commentCount"
+                    style="@style/TextBlackRegular"
+                    android:textColor="@color/white"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:text=""
+                    android:textSize="@dimen/text_normal" />
+
+                <ImageView
+                    android:id="@+id/btnClose"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:tint="@color/white"
+                    android:layout_marginEnd="15dp"
+                    android:background="@android:color/transparent"
+                    android:padding="6dp"
+                    android:src="@drawable/cancel_grey" />
+
+            </RelativeLayout>
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/mSwipeVideoComment"
+                android:layout_width="match_parent"
+                android:layout_height="420dp"
+                android:layout_marginBottom="10dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/commentRec"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:visibility="gone"
+                        tools:listitem="@layout/item_video_comment" />
+
+                    <LinearLayout
+                        android:id="@+id/noCommentLay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center_horizontal"
+                            android:src="@drawable/no_comment" />
+
+                        <TextView
+                            android:id="@+id/noCommands"
+                            style="@style/TextSecondaryRegular"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginBottom="0dp"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="@string/no_comments" />
+
+                    </LinearLayout>
+
+
+                </RelativeLayout>
+
+
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/sendCommentLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#80D5D5D5" />
+
+            <TextView
+                android:id="@+id/addComment"
+                style="@style/TextSecondaryLight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:hint="@string/add_comment"
+                android:textColorHint="@color/white"
+                android:textColor="@color/white"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="10dp"
+                android:textSize="@dimen/text_normal" />
+
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

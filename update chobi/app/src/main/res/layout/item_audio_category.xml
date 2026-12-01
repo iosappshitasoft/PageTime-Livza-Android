@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutDirection="locale"
+    android:layout_margin="10dp"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/txtCategory"
+        style="@style/TextBlackRegular"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:textDirection="locale"
+        android:layout_alignParentStart="@+id/btnSelect"
+        android:padding="5dp"
+        android:text="@string/audio"
+        android:textSize="@dimen/text_medium" />
+
+    <com.google.android.material.radiobutton.MaterialRadioButton
+        android:id="@+id/btnSelect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:minWidth="10dp"
+        android:textDirection="locale"
+        android:layoutDirection="locale"
+        android:textAlignment="viewStart"
+        android:minHeight="10dp"
+        android:theme="@style/radioButton"
+        app:useMaterialThemeColors="false" />
+
+</RelativeLayout>

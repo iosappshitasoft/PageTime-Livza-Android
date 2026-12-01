@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/colorWhite"
+    android:id="@+id/parentLay"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:fitsSystemWindows="false"
+        android:background="@drawable/curved_bottom"
+        android:backgroundTint="@color/colorPrimary"
+        android:stateListAnimator="@null">
+
+       <com.google.android.material.appbar.CollapsingToolbarLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+          android:clipChildren="false"
+          app:contentScrim="@color/colorBlack"
+          app:layout_scrollFlags="scroll|exitUntilCollapsed"
+          app:titleEnabled="false"
+          app:title="@string/edit_profile"
+          app:collapsedTitleTextColor="@color/white"
+          app:collapsedTitleGravity="center">
+
+          <androidx.constraintlayout.widget.ConstraintLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content">
+
+             <RelativeLayout
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:padding="20dp"
+                 android:id="@+id/toolBarLay"
+                 app:layout_constraintStart_toStartOf="parent"
+                 app:layout_constraintEnd_toEndOf="parent"
+                 app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:id="@+id/btnBack"
+                    android:src="@drawable/back_curved"
+                    android:tint="@color/colorWhite"
+                   android:background="?selectableItemBackgroundBorderless"
+                    app:tint="@color/colorWhite" />
+
+                 <TextView
+                     style="@style/TextBlackRegular"
+                     android:layout_width="match_parent"
+                     android:layout_height="wrap_content"
+                     android:layout_centerInParent="true"
+                     android:layout_gravity="center"
+                     android:gravity="center"
+                     android:id="@+id/txtTitle"
+                     android:text="@string/edit_profile"
+                     android:textColor="@color/colorWhite"
+                     android:textSize="@dimen/toolbar_title" />
+
+             </RelativeLayout>
+
+              <com.makeramen.roundedimageview.RoundedImageView
+                  android:layout_width="100dp"
+                  android:layout_height="100dp"
+                  android:src="@mipmap/ic_launcher"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:riv_border_width="0dp"
+                  android:scaleType="centerCrop"
+                  app:riv_oval="true"
+                  app:layout_constraintTop_toBottomOf="@id/toolBarLay"
+                  android:layout_marginTop="20dp"
+                  android:id="@+id/profileImage"
+                  />
+
+              <TextView
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="@string/change_photo"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintTop_toBottomOf="@id/profileImage"
+                  android:layout_marginTop="10dp"
+                  android:textColor="@color/colorWhite"
+                  style="@style/TextSecondaryRegular"
+                  android:id="@+id/changePhoto"
+                  android:textSize="@dimen/text_normal"
+                  android:paddingBottom="30dp"/>
+
+
+          </androidx.constraintlayout.widget.ConstraintLayout>
+
+           <androidx.appcompat.widget.Toolbar
+               android:id="@+id/toolbar"
+               android:layout_width="match_parent"
+               android:layout_height="?attr/actionBarSize"
+               android:visibility="gone"
+               app:layout_collapseMode="pin" >
+
+               <RelativeLayout
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   android:visibility="gone"
+                   app:layout_constraintStart_toStartOf="parent"
+                   app:layout_constraintEnd_toEndOf="parent"
+                   app:layout_constraintTop_toTopOf="parent">
+
+                   <ImageView
+                       android:layout_width="40dp"
+                       android:layout_height="match_parent"
+                       android:id="@+id/back"
+                       android:src="@drawable/back_curved"
+                       android:tint="@color/colorWhite"
+                       android:background="?selectableItemBackgroundBorderless"
+                       app:tint="@color/colorWhite" />
+
+                   <TextView
+                       style="@style/TextBlackRegular"
+                       android:layout_width="match_parent"
+                       android:layout_height="wrap_content"
+                       android:layout_centerInParent="true"
+                       android:layout_gravity="center"
+                       android:gravity="center"
+                       android:text="@string/edit_profile"
+                       android:textColor="@color/colorWhite"
+                       android:textSize="@dimen/toolbar_title" />
+
+               </RelativeLayout>
+
+           </androidx.appcompat.widget.Toolbar>
+
+       </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+
+        >
+
+      <!--  <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefreshLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">-->
+
+            <LinearLayout
+                android:id="@+id/contentLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+
+                android:padding="20dp"
+                >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/about_you"
+                    android:textColor="@color/colorBlack"
+                    style="@style/TextSecondaryRegular"
+                    android:layout_gravity="start|center_vertical"
+                    android:textSize="@dimen/text_medium" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/name"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_gravity="start|center_vertical"
+                        android:textSize="@dimen/text_normal" />
+
+                    <TextView
+                        android:id="@+id/edtName"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?selectableItemBackground"
+                        android:gravity="end|center"
+                        android:maxLength="20"
+                        android:drawablePadding="10dp"
+                        android:maxLines="1"
+                        android:textStyle="normal"
+                        android:textColor="@color/colorBlack"
+                        android:drawableEnd="@drawable/next"
+                        android:text="@string/watch_video"
+                        android:textAlignment="viewEnd"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:id="@+id/emailLay"
+                    android:background="?selectableItemBackground"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fui_email_hint"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_gravity="start|center_vertical"
+                        android:textSize="@dimen/text_normal" />
+
+                    <TextView
+                        android:id="@+id/edtEmail"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="@null"
+                        android:gravity="end|center"
+                        android:maxLines="1"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:textStyle="normal"
+                        android:textColor="@color/colorBlack"
+                        android:text="@string/watch_video"
+                        android:textAlignment="viewEnd"
+                        android:textSize="@dimen/text_small" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVerifyEmail"
+                        style="@style/TextWhiteRegular"
+                        android:layout_width="@dimen/_55sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:backgroundTint="@color/colorRed"
+                        android:insetTop="4dp"
+                        android:insetBottom="4dp"
+                        android:letterSpacing="0"
+                        android:maxLines="1"
+                        android:text="@string/verify"
+                        android:textAllCaps="false"
+                        android:visibility="gone"
+                        android:textSize="@dimen/text_tiny"
+                        app:cornerRadius="8dp"
+                        app:rippleColor="@color/transparent"
+                        tools:ignore="MissingConstraints" />
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/next"
+                        android:layout_gravity="top|end"
+                        />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:background="?selectableItemBackground"
+                    android:id="@+id/layout_phone"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mobile_num"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_gravity="start|center_vertical"
+                        android:textSize="@dimen/text_normal" />
+
+                    <TextView
+                        android:id="@+id/edtMobileNum"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="@null"
+                        android:gravity="end|center"
+                        android:maxLength="20"
+                        android:drawablePadding="10dp"
+                        android:maxLines="1"
+                        android:textStyle="normal"
+                        android:textColor="@color/colorBlack"
+                        android:drawableEnd="@drawable/next"
+                        android:text="@string/watch_video"
+                        android:textAlignment="viewEnd"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:id="@+id/paymentLay"
+                    android:paddingBottom="10dp"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/payment_id"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_gravity="start|center_vertical"
+                        android:textSize="@dimen/text_normal" />
+
+                    <TextView
+                        android:id="@+id/edtPayPal"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?selectableItemBackground"
+                        android:gravity="end|center"
+                        android:maxLength="20"
+                        android:drawablePadding="10dp"
+                        android:maxLines="1"
+                        android:textStyle="normal"
+                        android:textColor="@color/colorBlack"
+                        android:drawableEnd="@drawable/next"
+                        android:text="@string/watch_video"
+                        android:textAlignment="viewEnd"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/accountLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/account_no"
+                        android:textSize="@dimen/text_normal" />
+
+                    <EditText
+                        android:id="@+id/edtAccountNo"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/colorBlack"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_account_number"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:padding="@dimen/_3sdp"
+                        android:text="0/60"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ibanLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/iban_number"
+                        android:textSize="@dimen/text_normal" />
+
+                    <EditText
+                        android:id="@+id/edtIbanNo"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/colorBlack"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_iban"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:padding="@dimen/_3sdp"
+                        android:text="0/60"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/bankNameLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+
+                    <TextView
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:text="@string/bank_name"
+                        android:textSize="@dimen/text_normal" />
+
+                    <EditText
+                        android:id="@+id/edtBankName"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:background="@drawable/ic_corner_drawable"
+                        android:hint=""
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:padding="@dimen/_8sdp"
+                        android:textColor="@color/colorBlack"
+                        android:textSize="@dimen/text_medium"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/tv_label_bankName"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:gravity="end"
+                        android:padding="@dimen/_3sdp"
+                        android:text="0/60"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/bio"
+                    android:textColor="@color/colorBlack"
+                    style="@style/TextSecondaryRegular"
+                    android:layout_gravity="start|center_vertical"
+                    android:textSize="@dimen/text_medium" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:id="@+id/bioLay"
+                    android:background="?selectableItemBackground"
+                    android:layout_marginTop="20dp">
+                    <TextView
+                        android:id="@+id/edtBio"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:maxLength="60"
+                        android:maxLines="4"
+                        android:inputType="textMultiLine"
+                        android:textStyle="normal"
+                        android:textColor="@color/colorBlack"
+                        android:text="@string/watch_video"
+                        android:textAlignment="viewStart"
+                        android:layout_marginEnd="10dp"
+                        android:textSize="@dimen/text_small" />
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/next"
+                        android:layout_gravity="top|end"
+                        />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/social"
+                    android:textColor="@color/colorBlack"
+                    style="@style/TextSecondaryRegular"
+                    android:layout_gravity="start|center_vertical"
+                    android:textSize="@dimen/text_medium" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:layout_marginTop="5dp"
+                    android:paddingBottom="10dp"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/instagram"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_gravity="start|center_vertical"
+                        android:textSize="@dimen/text_normal" />
+
+                    <TextView
+                        android:id="@+id/edtInsta"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?selectableItemBackground"
+                        android:gravity="end|center"
+                        android:maxLength="20"
+                        android:drawablePadding="10dp"
+                        android:maxLines="1"
+                        android:textStyle="normal"
+                        android:textColor="@color/colorBlack"
+                        android:drawableEnd="@drawable/next"
+                        android:text="@string/watch_video"
+                        android:textAlignment="viewEnd"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/facebook"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_gravity="start|center_vertical"
+                        android:textSize="@dimen/text_normal" />
+
+                    <TextView
+                        android:id="@+id/edtFacebook"
+                        style="@style/TextSecondaryRegular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?selectableItemBackground"
+                        android:gravity="end|center"
+                        android:maxLength="20"
+                        android:drawablePadding="10dp"
+                        android:maxLines="1"
+                        android:textStyle="normal"
+                        android:textColor="@color/colorBlack"
+                        android:drawableEnd="@drawable/next"
+                        android:text="@string/watch_video"
+                        android:textAlignment="viewEnd"
+                        android:textSize="@dimen/text_small" />
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+<!--        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>-->
+
+    </androidx.core.widget.NestedScrollView>
+
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:theme="@style/CircularProgress"
+        android:visibility="gone" />
+
+
+    <include layout="@layout/layout_adview"
+        android:layout_gravity="bottom|center"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/save"
+        android:layout_gravity="bottom|center"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        app:cornerRadius="8dp"
+        app:elevation="0dp"
+        android:id="@+id/btnSave"
+        style="@style/TextWhiteRegular"
+        android:textSize="@dimen/text_normal"/>
+
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

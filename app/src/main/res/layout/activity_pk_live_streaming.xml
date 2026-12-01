@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/pkLiveRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBgBlack"
+    tools:context=".zego.pkbattle.activity.PkLiveStreamingActivity">
+
+    <!-- Full-screen Zego host video (hostView) — single live -->
+    <com.app.pagetime.zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+        android:id="@+id/hostView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Multi-live grid: between header and comments — never overlaps layoutMessages. -->
+    <FrameLayout
+        android:id="@+id/multiLiveContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="8dp"
+        android:background="@color/colorBgBlack"
+        android:elevation="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/layoutMessages"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader" />
+
+    <!-- Covers TextureView until NO_MIRROR preview is ready (alpha alone does not hide Surface). -->
+    <View
+        android:id="@+id/viewHostPreviewCover"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/colorBgBlack"
+        android:clickable="false"
+        android:focusable="false"
+        android:elevation="1dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/hostView"
+        app:layout_constraintEnd_toEndOf="@id/hostView"
+        app:layout_constraintStart_toStartOf="@id/hostView"
+        app:layout_constraintTop_toTopOf="@id/hostView" />
+
+    <!-- Visible color wash for selected effect (above video, below UI) -->
+    <View
+        android:id="@+id/viewEffectsOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/hostView"
+        app:layout_constraintEnd_toEndOf="@id/hostView"
+        app:layout_constraintStart_toStartOf="@id/hostView"
+        app:layout_constraintTop_toTopOf="@id/hostView" />
+
+    <!-- Transparent gift overlay — stream stays visible under alpha MP4. -->
+    <FrameLayout
+        android:id="@+id/giftPlayerLay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        android:clickable="false"
+        android:elevation="18dp"
+        android:focusable="false"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgGiftAnimFallback"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_gravity="center"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            tools:ignore="ContentDescription" />
+    </FrameLayout>
+
+    <!-- Top header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Host capsule -->
+        <LinearLayout
+            android:id="@+id/layoutHostInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_pk_live_host_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="12dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.app.pagetime.external.LivzaGradientBorderView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                app:livzaBorderOval="true"
+                app:livzaBorderStrokeWidth="2.5dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/imgHostAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/ic_launcher"
+                    app:riv_oval="true"
+                    tools:ignore="ContentDescription" />
+            </com.app.pagetime.external.LivzaGradientBorderView>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtHostName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/font_regular"
+                    android:maxWidth="120dp"
+                    android:maxLines="1"
+                    android:textColor="@color/colorPlaceHolder"
+                    android:textSize="14sp"
+                    tools:text="Sufiyan_live" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:src="@drawable/ic_pk_live_star"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:id="@+id/txtHostRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:fontFamily="@font/font_light"
+                        android:text="0"
+                        android:textColor="@color/white"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Diamond / heart stats under host -->
+        <LinearLayout
+            android:id="@+id/layoutHostStats"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="@id/layoutHostInfo"
+            app:layout_constraintTop_toBottomOf="@id/layoutHostInfo">
+
+            <ImageView
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:src="@drawable/ic_pk_live_diamond"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/txtDiamondCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/font_regular"
+                android:text="0"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+
+            <ImageView
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:layout_marginStart="12dp"
+                android:src="@drawable/ic_pk_live_heart"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/txtHeartCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/font_regular"
+                android:text="0"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Close -->
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_ready_live_close"
+            android:contentDescription="@string/deny"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_ready_live_close"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Viewer count pill -->
+        <LinearLayout
+            android:id="@+id/layoutViewerCount"
+            android:layout_width="54dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_pk_live_host_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="10dp"
+            app:layout_constraintBottom_toBottomOf="@id/btnClose"
+            app:layout_constraintEnd_toStartOf="@id/btnClose"
+            app:layout_constraintTop_toTopOf="@id/btnClose">
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/ic_pk_live_eye"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/txtViewerCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/font_regular"
+                android:textStyle="bold"
+                android:text="0"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Viewer avatars with Livza gradient outline (same as item_home_livza) -->
+        <LinearLayout
+            android:id="@+id/layoutViewerAvatars"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginEnd="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="@id/layoutViewerCount"
+            app:layout_constraintEnd_toStartOf="@id/layoutViewerCount"
+            app:layout_constraintTop_toTopOf="@id/layoutViewerCount">
+
+            <com.app.pagetime.external.LivzaGradientBorderView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                app:livzaBorderOval="true"
+                app:livzaBorderStrokeWidth="1.5dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/imgViewerAvatar1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/user_white"
+                    app:riv_oval="true"
+                    tools:ignore="ContentDescription" />
+            </com.app.pagetime.external.LivzaGradientBorderView>
+
+            <com.app.pagetime.external.LivzaGradientBorderView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="-10dp"
+                app:livzaBorderOval="true"
+                app:livzaBorderStrokeWidth="1.5dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/imgViewerAvatar2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/user_white"
+                    app:riv_oval="true"
+                    tools:ignore="ContentDescription" />
+            </com.app.pagetime.external.LivzaGradientBorderView>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Bottom action bar -->
+    <LinearLayout
+        android:id="@+id/layoutBottomActions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/btnStream"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_pk_live_action_circle">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/font_regular"
+                    android:text="vs"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="italic" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/font_regular"
+                android:text="@string/pk_live_action_stream"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnGuests"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_pk_live_action_circle">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="14dp"
+                    android:src="@drawable/ic_pk_live_guests"
+                    tools:ignore="ContentDescription" />
+
+                <View
+                    android:id="@+id/viewGuestBadge"
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="14dp"
+                    android:background="@drawable/bg_pk_guest_badge"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/font_regular"
+                android:text="@string/pk_live_action_guests"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnEffects"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_pk_live_action_circle"
+                android:padding="14dp"
+                android:src="@drawable/ic_pk_live_effects"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/font_regular"
+                android:text="@string/pk_live_action_effects"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnMore"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/imgMoreAction"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_pk_live_action_circle"
+                android:padding="14dp"
+                android:src="@drawable/ic_pk_live_more"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/font_regular"
+                android:text="@string/pk_live_action_more"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Guest join request tip — above comments, centered above +GUESTS -->
+    <LinearLayout
+        android:id="@+id/layoutGuestJoinTip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:elevation="15dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomActions"
+        app:layout_constraintEnd_toEndOf="@id/btnGuests"
+        app:layout_constraintStart_toStartOf="@id/btnGuests"
+        android:paddingStart="20dp"
+        tools:visibility="gone">
+
+        <TextView
+            android:id="@+id/txtGuestJoinTip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pk_guest_join_tip"
+            android:fontFamily="@font/font_regular"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="8dp"
+            android:text="@string/pk_live_guest_join_tip"
+            android:textColor="#202FAE"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="-1dp"
+            android:src="@drawable/bg_pk_guest_join_tip_arrow"
+            android:tint="#08D9DB"
+            tools:ignore="ContentDescription" />
+    </LinearLayout>
+
+    <!-- Comments behind guest-join tip (elevation 10 < tip 15) -->
+    <com.app.pagetime.zego.pkbattle.messages.PkFadingMessagesRecyclerView
+        android:id="@+id/layoutMessages"
+        android:layout_width="0dp"
+        android:layout_height="230dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="8dp"
+        android:clipToPadding="false"
+        android:elevation="10dp"
+        android:fadingEdgeLength="28dp"
+        android:overScrollMode="never"
+        android:paddingTop="4dp"
+        android:requiresFadingEdge="vertical"
+        android:scrollbars="none"
+        android:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomActions"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Color effects popup (above EFFECTS button) -->
+    <include
+        android:id="@+id/layoutEffectsPopup"
+        layout="@layout/layout_pk_effects_popup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:elevation="14dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomActions"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- More menu panel (above MORE button, on top of comments) -->
+    <include
+        android:id="@+id/layoutMoreMenu"
+        layout="@layout/layout_pk_more_menu"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:elevation="16dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomActions"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:theme="@style/CircularProgress"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+    <!-- Floating hearts (same as PublishActivity heartLay) -->
+    <com.app.pagetime.external.heartlayout.HeartLayout
+        android:id="@+id/heartLay"
+        android:layout_width="100dp"
+        android:layout_height="220dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:layoutDirection="ltr"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomActions"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Like Lottie overlay (same as Chobi likeLay / likeLottie) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/likeLay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/likeLottie"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clickable="false"
+            android:focusable="false"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:lottie_autoPlay="false"
+            app:lottie_fileName="hearts.json"
+            app:lottie_loop="false" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

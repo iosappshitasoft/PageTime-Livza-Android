@@ -1,0 +1,1780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/rootView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_button"
+        android:paddingVertical="24dp"
+        android:paddingHorizontal="16dp"
+        android:backgroundTint="@color/surface_color"
+        android:focusable="true"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="38dp"
+            android:layout_height="4dp"
+            android:background="@drawable/curved_accent"
+            android:alpha="0.3"
+            android:layout_gravity="center"/>
+
+        <LinearLayout
+            android:id="@+id/titleBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+
+            <ImageView
+                android:id="@+id/backIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/back_arrow"
+                android:visibility="gone"
+                android:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/control_menu"
+                android:textSize="18sp"
+                android:paddingVertical="16dp"
+                android:textColor="@color/white"
+                style="@style/TextBlackRegular"
+                android:layout_gravity="center"/>
+
+        </LinearLayout>
+
+
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            app:dividerThickness="2dp"
+            app:dividerColor="#35383F"
+            android:layout_marginBottom="16dp"/>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:id="@+id/menuMuteAudioLay">
+
+            <ImageView
+                android:id="@+id/bottom_mic"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/pkimg_mic_on" />
+
+            <TextView
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/bottom_mic"
+                android:padding="10dp"
+                android:text="@string/mute_audio"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+            <Switch
+                android:id="@+id/switchAudio"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+            <ProgressBar
+                android:id="@+id/progressAudio"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginStart="1dp"
+                android:indeterminateTint="@color/colorPrimary"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/menuMuteVideoLay">
+
+            <ImageView
+                android:id="@+id/bottom_camera"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_alignParentStart="true"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/pkimg_camera_on" />
+
+            <TextView
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/bottom_camera"
+                android:padding="10dp"
+                android:text="@string/mute_video"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+            <Switch
+                android:id="@+id/switchVideo"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressVideo"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:indeterminateTint="@color/colorPrimary"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:id="@+id/menuFilpCameraLay">
+
+            <ImageView
+                android:id="@+id/iv_flip"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_alignParentStart="true"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/bottom_flip"
+                app:tint="@color/white" />
+
+            <TextView
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@+id/iv_flip"
+                android:padding="10dp"
+                android:text="@string/txt_flip_camera"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchFlipCamera"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressFlipCamera"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/zegofilterlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_filter_view"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/filternew"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_filter_view"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_filter_view"
+                android:padding="10dp"
+                android:text="@string/apply_filter"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/zegoViocelay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_voice_view"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/voice_changer"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_voice_view"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_voice_view"
+                android:padding="10dp"
+                android:text="@string/voice_filters"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/additionalSettingsLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_additionalsetting"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/profile_setting"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_additional_settings"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_additionalsetting"
+                android:padding="10dp"
+                android:text="@string/settings"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/lay_switch_multilive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_multi"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/bottom_multi_enable"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_multi_switch"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@id/iv_multi"
+                android:padding="10dp"
+                android:text="@string/disable_multi"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchMulti"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressMulti"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/lay_switch_pklive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_pk"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/bottom_match"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_pk_switch"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@id/iv_pk"
+                android:padding="10dp"
+                android:text="@string/disable_pk"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchPK"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressPK"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/lay_chat_live"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_chat"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/chat_disble"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_chat_switch"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_chat"
+                android:padding="10dp"
+                android:text="@string/chat_off"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchChat"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressChat"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_rank"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_ranking"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_iv_rank"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_rank"
+                android:padding="10dp"
+                android:text="@string/hide_my_ranking"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchHideRank"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideRank"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_level"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_hidemylevel"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_level"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_level"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hidemylevel"
+                android:padding="10dp"
+                android:text="@string/hide_my_level"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchHideMyLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideMyLevel"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank_hour_daily_weekly"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_hide_my_rank_hour_daily_weekly"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_hourly"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_rank_hour_daily_weekly"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hide_my_rank_hour_daily_weekly"
+                android:padding="10dp"
+                android:text="@string/hide_my_creators_ranking"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switch_hide_my_rank_hour_daily_weekly"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideMyHourDailyWeekly"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank_hour"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_hide_my_rank_hour"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_hourly"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_rank_hour"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hide_my_rank_hour"
+                android:padding="10dp"
+                android:text="@string/hide_my_rank_hourly"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchHideMyHour"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideMyHour"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank_daily"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_hide_my_rank_daily"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_daily"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_rank_daily"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hide_my_rank_daily"
+                android:padding="10dp"
+                android:text="@string/hide_my_rank_day"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchHideMyRankDaily"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideMyRankDaily"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank_week"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_hide_my_rank_week"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_montly"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_rank_week"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hide_my_rank_week"
+                android:padding="10dp"
+                android:text="@string/hide_my_rank_weekly"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchhideMyRankWeek"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progresshideMyRankWeek"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/blockUserLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_block_user_lay"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/blocked"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_block_user"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_block_user_lay"
+                android:padding="10dp"
+                android:text="@string/txt_block_users"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/moderatorUserLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_moderator_user_lay"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/imageimage_moderator"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_moderator_user"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_moderator_user_lay"
+                android:padding="10dp"
+                android:text="@string/modulators_users"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/filterLay"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+
+            <TextView
+                android:id="@+id/filterTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="2dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:scaleType="fitXY"
+                android:text="@string/filter"
+                android:textColor="@color/colorWhite"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>
+
+    <!--
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/rootView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_button"
+        android:paddingVertical="24dp"
+        android:paddingHorizontal="16dp"
+        android:backgroundTint="@color/surface_color"
+        android:focusable="true"
+        android:orientation="vertical">
+        
+        <View
+            android:layout_width="38dp"
+            android:layout_height="4dp"
+            android:background="@drawable/curved_accent"
+            android:alpha="0.3"
+            android:layout_gravity="center"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/control_menu"
+            android:textSize="18sp"
+            android:paddingVertical="16dp"
+            android:textColor="@color/white"
+            style="@style/TextBlackRegular"
+            android:layout_gravity="center"/>
+
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            app:dividerThickness="2dp"
+            app:dividerColor="#35383F"
+            android:layout_marginBottom="16dp"/>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/bottom_mic"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/pkimg_mic_on" />
+
+            <TextView
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/bottom_mic"
+                android:padding="10dp"
+                android:text="@string/mute_audio"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+            <Switch
+                android:id="@+id/switchAudio"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+            <ProgressBar
+                android:id="@+id/progressAudio"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginStart="1dp"
+                android:indeterminateTint="@color/colorPrimary"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/bottom_camera"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_alignParentStart="true"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/pkimg_camera_on" />
+
+            <TextView
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/bottom_camera"
+                android:padding="10dp"
+                android:text="@string/mute_video"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+            <Switch
+                android:id="@+id/switchVideo"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressVideo"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:indeterminateTint="@color/colorPrimary"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_flip"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_alignParentStart="true"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/bottom_flip"
+                app:tint="@color/white" />
+
+            <TextView
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@+id/iv_flip"
+                android:padding="10dp"
+                android:text="@string/txt_flip_camera"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchFlipCamera"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressFlipCamera"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/lay_switch_multilive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_multi"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/bottom_multi_enable"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_multi_switch"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@id/iv_multi"
+                android:padding="10dp"
+                android:text="@string/disable_multi"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchMulti"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressMulti"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/lay_switch_pklive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_pk"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/bottom_match"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_pk_switch"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@id/iv_pk"
+                android:padding="10dp"
+                android:text="@string/disable_pk"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchPK"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressPK"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/lay_chat_live"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_chat"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/chat_disble"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_chat_switch"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_chat"
+                android:padding="10dp"
+                android:text="@string/chat_off"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchChat"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressChat"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_rank"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_ranking"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_iv_rank"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_rank"
+                android:padding="10dp"
+                android:text="@string/hide_my_ranking"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchHideRank"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideRank"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_level"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_hidemylevel"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_level"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_level"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hidemylevel"
+                android:padding="10dp"
+                android:text="@string/hide_my_level"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchHideMyLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideMyLevel"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank_hour_daily_weekly"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_hide_my_rank_hour_daily_weekly"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_hourly"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_rank_hour_daily_weekly"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hide_my_rank_hour_daily_weekly"
+                android:padding="10dp"
+                android:text="@string/hide_my_creators_ranking"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switch_hide_my_rank_hour_daily_weekly"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideMyHourDailyWeekly"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank_hour"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_hide_my_rank_hour"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_hourly"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_rank_hour"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hide_my_rank_hour"
+                android:padding="10dp"
+                android:text="@string/hide_my_rank_hourly"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchHideMyHour"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideMyHour"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank_daily"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_hide_my_rank_daily"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_daily"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_rank_daily"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hide_my_rank_daily"
+                android:padding="10dp"
+                android:text="@string/hide_my_rank_day"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchHideMyRankDaily"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progressHideMyRankDaily"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/hide_my_rank_week"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_hide_my_rank_week"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/img_montly"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_hide_my_rank_week"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_hide_my_rank_week"
+                android:padding="10dp"
+                android:text="@string/hide_my_rank_weekly"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+
+            <Switch
+                android:id="@+id/switchhideMyRankWeek"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@null"
+                android:button="@drawable/ic_toggle_button_selection"
+                android:thumb="@null"
+                app:track="@null" />
+
+
+            <ProgressBar
+                android:id="@+id/progresshideMyRankWeek"
+                style="@style/CircularProgress"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="1dp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:visibility="gone" />
+
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/zegofilterlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_filter_view"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/filternew"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_filter_view"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_filter_view"
+                android:padding="10dp"
+                android:text="@string/apply_filter"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/zegoViocelay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_voice_view"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/voice_changer"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_voice_view"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_voice_view"
+                android:padding="10dp"
+                android:text="@string/voice_filters"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/blockUserLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_block_user_lay"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/blocked"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_block_user"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_block_user_lay"
+                android:padding="10dp"
+                android:text="@string/txt_block_users"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/moderatorUserLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_moderator_user_lay"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/imageimage_moderator"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_moderator_user"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_moderator_user_lay"
+                android:padding="10dp"
+                android:text="@string/modulators_users"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/additionalSettingsLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/iv_additionalsetting"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/profile_setting"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/text_additional_settings"
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_toEndOf="@+id/iv_additionalsetting"
+                android:padding="10dp"
+                android:text="@string/settings"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_normal" />
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/filterLay"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+
+            <TextView
+                android:id="@+id/filterTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="2dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:scaleType="fitXY"
+                android:text="@string/filter"
+                android:textColor="@color/colorWhite"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>-->

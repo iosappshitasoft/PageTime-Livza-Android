@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingTop="8dp"
+    android:paddingHorizontal="16dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:background="@color/surface_color">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:id="@+id/toolbar"
+        android:layout_marginTop="20dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/rounded_back_white"
+            android:background="?selectableItemBackgroundBorderless"
+            android:id="@+id/btnBack"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/withdraw"
+            android:textColor="@color/white"
+            android:textAlignment="center"
+            android:textSize="18sp"
+            android:id="@+id/txtTitle"
+            android:textStyle="bold"/>
+
+        <ImageButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/rounded_back_white"
+            android:background="?selectableItemBackgroundBorderless"
+            android:visibility="invisible"/>
+
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/mainLay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/toolbar"
+        android:paddingTop="24dp"
+        android:orientation="vertical">
+
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hide_my_ranking"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_normal"
+            android:thumb="@drawable/thumb_selector"
+            app:track="@drawable/track_selector"
+            android:padding="10dp"
+            android:id="@+id/hide_my_rank" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hide_my_level"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_normal"
+            android:thumb="@drawable/thumb_selector"
+            app:track="@drawable/track_selector"
+            android:padding="10dp"
+            android:id="@+id/hide_my_level" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hide_my_creators_ranking"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_normal"
+            android:thumb="@drawable/thumb_selector"
+            app:track="@drawable/track_selector"
+            android:padding="10dp"
+            android:id="@+id/hide_my_rank_hour_daily_weekly" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hide_my_rank_hourly"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_normal"
+            android:thumb="@drawable/thumb_selector"
+            app:track="@drawable/track_selector"
+            android:padding="10dp"
+            android:visibility="gone"
+            android:id="@+id/hide_my_rank_hour" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hide_my_rank_day"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_normal"
+            android:visibility="gone"
+            android:thumb="@drawable/thumb_selector"
+            app:track="@drawable/track_selector"
+            android:padding="10dp"
+            android:id="@+id/hide_my_rank_daily" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hide_my_rank_weekly"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_normal"
+            android:visibility="gone"
+            android:thumb="@drawable/thumb_selector"
+            app:track="@drawable/track_selector"
+            android:padding="10dp"
+            android:id="@+id/hide_my_rank_week" />
+
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hide_my_rank_monthly"
+            android:fontFamily="@font/font_regular"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_normal"
+            android:thumb="@drawable/thumb_selector"
+            app:track="@drawable/track_selector"
+            android:padding="10dp"
+            android:id="@+id/hide_my_rank_month"
+            android:visibility="gone"/>
+
+        <LinearLayout
+            android:id="@+id/postCommandLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="15dp"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="horizontal"
+            android:weightSum="1">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/TextBlackRegular"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight=".7"
+                android:gravity="start"
+                android:padding="10dp"
+                android:textColor="@color/white"
+                android:text="@string/who_can_post_comments"
+                android:textSize="@dimen/text_normal" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/resultPostCommand"
+                style="@style/TextSecondaryRegular"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight=".3"
+                android:gravity="end"
+                android:textColor="@color/white"
+                android:padding="10dp"
+                android:text="@string/Everyone"
+                android:textSize="@dimen/text_normal" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/messageLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="horizontal"
+            android:weightSum="1">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/TextBlackRegular"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight=".7"
+                android:gravity="start"
+                android:padding="10dp"
+                android:textColor="@color/white"
+                android:text="@string/who_can_send_message"
+                android:textSize="@dimen/text_normal" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/resultPostMessage"
+                style="@style/TextSecondaryRegular"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:layout_weight=".3"
+                android:gravity="end"
+                android:padding="10dp"
+                android:text="@string/Everyone"
+                android:textSize="@dimen/text_normal" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/blockLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/TextBlackRegular"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight=".7"
+                android:gravity="center_vertical"
+                android:drawableEnd="@drawable/arrow_right"
+                android:padding="10dp"
+                android:textColor="@color/white"
+                android:text="@string/block_lists"
+                android:textSize="@dimen/text_normal" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+
+    <ProgressBar
+        android:id="@+id/mProgressbar"
+        style="@style/CircularProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+</RelativeLayout>

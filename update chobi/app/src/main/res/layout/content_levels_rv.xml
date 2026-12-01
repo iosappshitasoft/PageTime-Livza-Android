@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cardCornerRadius="15dp"
+    app:cardElevation="0dp"
+    app:cardUseCompatPadding="true"
+    app:cardBackgroundColor="#1AFFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lv.1"
+            style="@style/TextWhiteBold"
+            android:id="@+id/levelTV"/>
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:text="Badge"
+            style="@style/TextWhiteBold"
+            android:id="@+id/title"/>
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:background="@drawable/bg_secondary_curved"
+            android:paddingTop="5dp"
+            android:paddingEnd="10dp"
+            android:backgroundTint="#FCC861"
+            android:paddingStart="10dp"
+            android:paddingBottom="5dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/locked"
+                android:backgroundTint="#FCC861"
+                android:background="@drawable/curved_yellow"
+                android:id="@+id/is_goal_lock"
+                android:visibility="gone"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:layout_centerInParent="true"
+                android:id="@+id/myLevel"
+                android:layout_marginStart="2dp"
+                android:layout_toEndOf="@id/myLevelDiamond"
+                android:textColor="@color/colorBlack"
+                style="@style/TextWhiteBold"/>
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_centerVertical="true"
+                android:layout_height="18dp"
+                android:src="@drawable/level_tb"
+                android:id="@+id/myLevelDiamond"/>
+
+        </RelativeLayout>
+
+
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/locked"
+        android:backgroundTint="#33FFFFFF"
+        android:background="@drawable/curved_yellow"
+        android:id="@+id/is_goal_opend"/>
+
+</com.google.android.material.card.MaterialCardView>

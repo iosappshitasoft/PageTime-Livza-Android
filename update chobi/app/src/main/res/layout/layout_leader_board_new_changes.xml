@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:id="@+id/topLay"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="170dp"
+        android:layoutDirection="ltr"
+        android:layout_marginStart="25dp"
+        android:layout_marginEnd="25dp"
+        android:weightSum="3"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_weight="1"
+            android:layoutDirection="ltr"
+            android:id="@+id/top2Lay"
+            android:layout_marginTop="15dp"
+            android:layout_width="112dp"
+            android:background="@drawable/rectangle_first_position"
+            android:layout_height="170dp">
+
+            <ImageView
+                android:layout_width="71dp"
+                android:layout_height="160dp"
+                android:layout_marginTop="-35dp"
+                android:src="@drawable/ranking_2"
+                android:layout_alignParentEnd="true"/>
+
+            <com.opensource.svgaplayer.SVGAImageView
+                android:id="@+id/top2Svga"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="15dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/top2CardView"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_marginTop="30dp"
+                android:layout_centerHorizontal="true"
+                app:cardBackgroundColor="@color/colorWhite"
+                app:cardCornerRadius="35dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/colorWhite"
+                app:strokeWidth="2dp">
+
+                <!-- ONLY ONE child allowed -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <!-- User image -->
+                    <ImageView
+                        android:id="@+id/top2IV"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:layout_margin="@dimen/_3sdp"
+                        android:src="@drawable/filter_sample_image" />
+
+                    <!-- Crown / badge -->
+                    <ImageView
+                        android:id="@+id/top2Crown"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="5dp"
+                        android:visibility="gone"
+                        android:src="@drawable/lb_gold_big" />
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:scaleType="fitXY"
+                android:id="@+id/top2isLive"
+                android:layout_marginTop="30dp"
+                android:layout_centerHorizontal="true"
+                android:visibility="visible"
+                android:src="@drawable/live_frame_new"/>
+
+            <TextView
+                android:layout_below="@id/top2CardView"
+                android:id="@+id/top2username"
+                android:layout_width="100dp"
+                android:layout_height="20dp"
+                android:gravity="center"
+                android:text="🥷꧁★🇮🇶ali🇮🇶★꧂"
+                android:singleLine="true"
+                android:layout_marginTop="10dp"
+                android:maxLength="10"
+                android:layout_centerHorizontal="true"
+                android:textColor="@color/colorGreyscaleText"
+                android:fontFamily="@font/font_light"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/top2count"
+                android:layout_below="@id/top2username"
+                android:layout_centerHorizontal="true"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="000k"
+                android:textColor="@color/colorCount"
+                android:fontFamily="@font/font_light"
+                android:textSize="14dp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layoutDirection="ltr"
+            android:layout_weight="1"
+            android:id="@+id/top1Lay"
+            android:layout_width="112dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/rectangle_first_position"
+            android:layout_height="170dp">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="152dp"
+                android:layout_marginTop="-25dp"
+                android:src="@drawable/ranking_1"
+                android:layout_alignParentEnd="true"/>
+
+            <com.opensource.svgaplayer.SVGAImageView
+                android:id="@+id/svgaImage"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:scaleType="centerCrop" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/top1CardView"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginTop="30dp"
+                android:layout_centerHorizontal="true"
+                app:cardBackgroundColor="@color/colorWhite"
+                app:cardCornerRadius="38dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/colorWhite"
+                app:strokeWidth="2dp">
+
+                <!-- Single child -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <!-- Profile image -->
+                    <ImageView
+                        android:id="@+id/top1IV"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="@dimen/_2sdp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/filter_sample_image" />
+
+                    <!-- Crown / badge -->
+                    <ImageView
+                        android:id="@+id/crownIV"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="5dp"
+                        android:visibility="gone"
+                        android:src="@drawable/lb_gold_big" />
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <ImageView
+                android:layout_width="78dp"
+                android:layout_height="78dp"
+                android:scaleType="fitXY"
+                android:layout_marginTop="30dp"
+                android:layout_centerHorizontal="true"
+                android:id="@+id/top1isLive"
+                android:visibility="visible"
+                android:src="@drawable/live_frame_new"/>
+
+            <TextView
+                android:id="@+id/top1username"
+                android:maxLength="10"
+                android:singleLine="true"
+                android:layout_marginTop="15dp"
+                android:layout_below="@id/top1CardView"
+                android:layout_width="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_height="wrap_content"
+                android:text="userName"
+                android:textColor="@color/colorGreyscaleText"
+                android:fontFamily="@font/font_light"
+                android:textSize="14dp" />
+
+            <TextView
+                android:id="@+id/top1count"
+                android:layout_below="@id/top1username"
+                android:layout_width="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="000k"
+                android:textColor="@color/colorCount"
+                android:fontFamily="@font/font_light"
+                android:textSize="14dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layoutDirection="ltr"
+            android:layout_weight="1"
+            android:layout_marginTop="15dp"
+            android:id="@+id/top3Lay"
+            android:layout_width="112dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/rectangle_first_position"
+            android:layout_height="170dp">
+
+            <ImageView
+                android:layout_width="71dp"
+                android:layout_height="145dp"
+                android:layout_marginTop="-28dp"
+                android:src="@drawable/ranking_3"
+                android:layout_alignParentEnd="true"/>
+
+            <com.opensource.svgaplayer.SVGAImageView
+                android:id="@+id/top3Svga"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="15dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/top3CardView"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_marginTop="30dp"
+                android:layout_centerHorizontal="true"
+                app:cardBackgroundColor="@color/colorWhite"
+                app:cardCornerRadius="35dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/colorWhite"
+                app:strokeWidth="2dp">
+
+                <!-- SINGLE child -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <!-- Profile image -->
+                    <ImageView
+                        android:id="@+id/top3IV"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:layout_margin="@dimen/_3sdp"
+                        android:src="@drawable/filter_sample_image" />
+
+                    <!-- Crown / badge -->
+                    <ImageView
+                        android:id="@+id/top3Crown"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="5dp"
+                        android:visibility="gone"
+                        android:src="@drawable/lb_gold_big" />
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:scaleType="fitXY"
+                android:layout_marginTop="30dp"
+                android:layout_centerHorizontal="true"
+                android:id="@+id/top3isLive"
+                android:visibility="visible"
+                android:src="@drawable/live_frame_new"/>
+
+
+            <TextView
+                android:layout_below="@id/top3CardView"
+                android:layout_centerInParent="true"
+                android:layout_marginTop="10dp"
+                android:id="@+id/top3username"
+                android:gravity="center"
+                android:text="userName"
+                android:layout_width="100dp"
+                android:layout_height="20dp"
+
+                android:maxLength="10"
+                android:textColor="@color/colorGreyscaleText"
+                android:fontFamily="@font/font_light"
+                android:textSize="14dp" />
+
+            <TextView
+                android:id="@+id/top3count"
+                android:layout_below="@id/top3username"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="000k"
+                android:layout_centerHorizontal="true"
+                android:textColor="@color/colorCount"
+                android:fontFamily="@font/font_light"
+                android:textSize="14dp" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+
+
+</LinearLayout>
+

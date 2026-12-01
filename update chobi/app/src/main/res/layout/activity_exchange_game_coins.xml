@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="25dp"
+    android:layout_marginTop="8dp"
+    android:paddingHorizontal="16dp"
+    android:background="@color/surface_color"
+    tools:context=".chobi.purchase.ExchangeCoinsActivity">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        android:id="@+id/toolbarLay"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/rounded_back_white"
+            android:layoutDirection="locale"
+            android:background="?selectableItemBackgroundBorderless"
+            android:id="@+id/backBtn"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/exchange"
+            android:textColor="@color/white"
+            android:textAlignment="center"
+            android:textSize="18sp"
+            android:id="@+id/title"
+            android:textStyle="bold"/>
+
+        <ImageButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/rounded_back_white"
+            android:background="?selectableItemBackgroundBorderless"
+            android:visibility="invisible"/>
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarLay"
+        app:cardCornerRadius="25dp"
+        app:cardElevation="0dp"
+        android:id="@+id/mcv"
+        app:cardBackgroundColor="#FCC861"
+        android:layout_marginTop="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+
+            <TextView
+                android:id="@+id/amountTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:text="00"
+                android:textColor="@color/colorBlack"
+                android:textDirection="locale"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/available_balance_to_exchange_for_coins"
+                android:textSize="13sp"
+                android:textColor="@color/colorBlack"
+                android:layout_marginBottom="40dp"
+                android:layout_marginTop="4dp"/>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:backgroundTint="@color/surface_color"
+                    android:background="@drawable/top_curved_10dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/exchange_earnings_for_coins"
+                    android:textSize="15sp"
+                    android:textColor="@color/white"
+                    android:layout_marginTop="7dp"
+                    android:paddingVertical="20dp"
+                    android:textAlignment="center"
+                    android:backgroundTint="#8B60C2"
+                    android:background="@drawable/top_curved_10dp"/>
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/available_s_s_coins"
+        android:textColor="#E6FFFFFF"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mcv"
+        android:layout_marginTop="10dp"
+        android:id="@+id/availableCoinsTV"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/availableCoinsTV"
+        android:layout_marginTop="34dp"
+        tools:listitem="@layout/item_coins"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        android:orientation="horizontal"
+        android:fadingEdge="horizontal"
+        android:layoutDirection="locale"
+        android:id="@+id/recyclerView"
+        android:fadingEdgeLength="32dp"
+        android:requiresFadingEdge="horizontal"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/by_continuing_you_agree_to_the_virtual_item_policy_this_exchange_is_not_eligible_for_a_refund"
+        android:textColor="#E6FFFFFF"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toTopOf="@id/linearbottomlay"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="20dp"
+        android:id="@+id/termsTV"/>
+
+    <LinearLayout
+        android:id="@+id/linearbottomlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCustom"
+            android:layout_weight="1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0"
+            android:lineSpacingExtra="1dp"
+            android:stateListAnimator="@null"
+            android:text="@string/custom"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="normal"
+            android:textColor="@color/call_red"
+            android:paddingVertical="16dp"
+            android:backgroundTint="@android:color/transparent"
+            app:strokeColor="@color/call_red"
+            app:strokeWidth="1dp"
+            app:cornerRadius="10dp"/>
+
+
+        <View
+            android:layout_width="20dp"
+            android:layout_height="@dimen/_50sdp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnExchange"
+            android:layout_weight="1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0"
+            android:lineSpacingExtra="1dp"
+            android:stateListAnimator="@null"
+            android:text="@string/exchange"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            app:cornerRadius="10dp"
+            android:textStyle="bold"
+            android:paddingVertical="16dp"/>
+
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

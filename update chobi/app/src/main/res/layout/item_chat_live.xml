@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/parentLay"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="?selectableItemBackground"
+    android:clickable="true"
+    android:gravity="center"
+    android:layout_marginEnd="16dp">
+
+   <!-- <RelativeLayout
+        android:id="@+id/relative1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        &lt;!&ndash; RoundedImageView 1 &ndash;&gt;
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/profileImage"
+            android:layout_width="65dp"
+            android:layout_height="65dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            android:layout_marginLeft="1dp"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            app:riv_corner_radius="65dp"
+            app:riv_mutate_background="true" />
+
+        &lt;!&ndash; RoundedImageView 2 &ndash;&gt;
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop"
+            android:src="@drawable/add"
+            app:riv_corner_radius="65dp"
+            app:riv_border_color="@android:color/transparent"
+            app:riv_mutate_background="true" />
+
+    </RelativeLayout>
+
+    &lt;!&ndash; Guideline inside the relative1 at the bottom with a 20dp gap &ndash;&gt;
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toTopOf="@id/relative1"
+        app:layout_constraintBottom_toBottomOf="@id/relative1"
+        app:layout_constraintGuide_percent="0.65" />
+
+    &lt;!&ndash; TextView below the guideline &ndash;&gt;
+    <TextView
+        android:id="@+id/txtLive"
+        style="@style/TextWhiteRegular"
+        android:layout_width="35dp"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:gravity="center"
+        android:maxLines="1"
+        android:padding="1dp"
+        android:text="LIVE"
+        android:textSize="@dimen/text_tiny"
+        app:layout_constraintTop_toBottomOf="@id/guideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="@drawable/bg_red"/>
+
+    <TextView
+        android:id="@+id/txtName"
+        style="@style/TextBlackRegular"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Your second text"
+        android:paddingTop="3dp"
+        android:textSize="@dimen/text_small"
+        app:layout_constraintTop_toBottomOf="@id/txtLive"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />-->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layoutDirection="ltr">
+
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:id="@+id/profileImage"
+                android:layout_width="65dp"
+                android:layout_height="65dp"
+                android:layout_centerInParent="true"
+                android:elevation="0dp"
+                android:scaleType="centerCrop"
+                android:src="@mipmap/ic_launcher"
+                app:riv_border_width="0dp"
+                app:riv_corner_radius="30dp" />
+
+            <ImageView
+                android:layout_width="70dp"
+                android:id="@+id/isLive"
+                android:scaleType="fitXY"
+                android:visibility="visible"
+                android:layout_height="70dp"
+                android:layout_centerInParent="true"
+                android:src="@drawable/live_frame_new"/>
+
+
+        </RelativeLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="User Name"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:layout_marginTop="4dp"
+            android:layout_marginStart="10dp"
+            android:textSize="@dimen/text_normal"
+            android:textDirection="locale"
+            android:textColor="@color/white"
+            android:layout_gravity="center"
+            android:id="@+id/txtLive"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your second text"
+            android:textSize="@dimen/text_small"
+            android:id="@+id/txtName"
+            android:singleLine="true"
+            android:layout_marginTop="4dp"
+            style="@style/TextWhiteRegular"/>
+
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

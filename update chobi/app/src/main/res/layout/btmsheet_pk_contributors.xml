@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@drawable/top_curved_10dp"
+    android:minHeight="450dp"
+    android:backgroundTint="@color/surface_color">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:src="@drawable/pk_contributors_bg"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/hostDetailsLay"
+        android:id="@+id/bg"/>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/bg"
+        android:id="@+id/progressBar"
+        android:indeterminate="true"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/hostDetailsLay"
+        android:paddingTop="8dp"
+        android:paddingBottom="30dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            app:dividerThickness="4dp"
+            android:alpha="0.4"
+            app:dividerColor="@color/white"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textStyle="bold"
+                android:text="@string/contributors_ranking"
+                android:textSize="24sp"
+                android:textColor="@color/white"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.02"
+                android:background="@drawable/curved_accent"
+                android:drawableStart="@drawable/refresh"
+                android:drawablePadding="4dp"
+                android:paddingHorizontal="6dp"
+                android:layout_gravity="center"
+                android:backgroundTint="#33FC8FA0"
+                android:id="@+id/BtnRefresh"
+                android:paddingVertical="4dp"
+                android:text="@string/refresh"
+                android:textSize="12sp"
+                android:textColor="@color/white"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            android:layout_marginTop="24dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginEnd="20dp"
+                android:gravity="center_horizontal"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Team A"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/pk_team_selection_bg"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp"
+                    android:id="@+id/teamATxt"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="24dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:id="@+id/host1Lay"
+                        android:background="@drawable/pk_team_selection_bg"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:orientation="vertical">
+
+
+
+                        <FrameLayout
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center_horizontal">
+
+                            <!-- SVGA animation (ring / glow / crown background) -->
+                            <com.opensource.svgaplayer.SVGAImageView
+                                android:id="@+id/svgaHost1"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="gone"
+                                android:scaleType="centerCrop" />
+
+                            <!-- Commenter profile image -->
+                            <com.makeramen.roundedimageview.RoundedImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/filter_sample_image"
+                                app:riv_oval="true"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"
+                                app:riv_border_width="1dp"
+                                app:riv_border_color="@color/white"
+                                android:id="@+id/hostImg1"/>
+
+                        </FrameLayout>
+
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Host 1"
+                            android:textSize="14sp"
+                            android:textColor="@color/white"
+                            android:singleLine="true"
+                            android:id="@+id/hostName1"
+                            android:layout_marginTop="4dp"/>
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="12sp"
+                            android:textColor="@color/white"
+                            android:singleLine="true"
+                            android:id="@+id/host1Gift"
+                            android:layout_marginTop="6dp"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="2dp"
+                            android:textStyle="bold"
+                            android:backgroundTint="#6750A3"
+                            android:background="@drawable/curved_accent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:id="@+id/host2Lay"
+                        android:background="@drawable/pk_team_selection_bg"
+                        android:gravity="center"
+                        android:layout_marginStart="8dp"
+                        android:paddingVertical="8dp"
+                        android:orientation="vertical">
+
+
+                        <FrameLayout
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center_horizontal">
+
+                            <!-- SVGA animation (ring / glow / crown background) -->
+                            <com.opensource.svgaplayer.SVGAImageView
+                                android:id="@+id/svgaHost2"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="gone"
+                                android:scaleType="centerCrop" />
+
+                            <!-- Commenter profile image -->
+                            <com.makeramen.roundedimageview.RoundedImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/filter_sample_image"
+                                app:riv_oval="true"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"
+                                app:riv_border_width="1dp"
+                                app:riv_border_color="@color/white"
+                                android:id="@+id/hostImg2"/>
+
+                        </FrameLayout>
+
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Host 2"
+                            android:textSize="14sp"
+                            android:textColor="@color/white"
+                            android:singleLine="true"
+                            android:id="@+id/hostName2"
+                            android:layout_marginTop="4dp"/>
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="12sp"
+                            android:textColor="@color/white"
+                            android:singleLine="true"
+                            android:id="@+id/host2Gift"
+                            android:layout_marginTop="6dp"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="2dp"
+                            android:textStyle="bold"
+                            android:backgroundTint="#6750A3"
+                            android:background="@drawable/curved_accent"/>
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="20dp"
+                android:gravity="center_horizontal"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Team B"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/pk_team_selection_bg"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp"
+                    android:id="@+id/teamBTxt"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="24dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:id="@+id/host3Lay"
+                        android:background="@drawable/pk_team_selection_bg"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:orientation="vertical">
+
+
+
+                        <FrameLayout
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center_horizontal">
+
+                            <!-- SVGA animation (ring / glow / crown background) -->
+                            <com.opensource.svgaplayer.SVGAImageView
+                                android:id="@+id/svgaHost3"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="gone"
+                                android:scaleType="centerCrop" />
+
+                            <!-- Commenter profile image -->
+                            <com.makeramen.roundedimageview.RoundedImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/filter_sample_image"
+                                app:riv_oval="true"
+                                android:scaleType="centerCrop"
+                                app:riv_border_width="1dp"
+                                android:layout_gravity="center"
+                                app:riv_border_color="@color/white"
+                                android:id="@+id/hostImg3"/>
+
+                        </FrameLayout>
+
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Host 1"
+                            android:textSize="14sp"
+                            android:textColor="@color/white"
+                            android:singleLine="true"
+                            android:id="@+id/hostName3"
+                            android:layout_marginTop="4dp"/>
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="12sp"
+                            android:textColor="@color/white"
+                            android:singleLine="true"
+                            android:id="@+id/host3Gift"
+                            android:layout_marginTop="6dp"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="2dp"
+                            android:textStyle="bold"
+                            android:backgroundTint="#6750A3"
+                            android:background="@drawable/curved_accent"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:id="@+id/host4Lay"
+                        android:background="@drawable/pk_team_selection_bg"
+                        android:gravity="center"
+                        android:layout_marginStart="8dp"
+                        android:paddingVertical="8dp"
+                        android:orientation="vertical">
+
+
+                        <FrameLayout
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center_horizontal">
+
+                            <!-- SVGA animation (ring / glow / crown background) -->
+                            <com.opensource.svgaplayer.SVGAImageView
+                                android:id="@+id/svgaHost4"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="gone"
+                                android:scaleType="centerCrop" />
+
+                            <!-- Commenter profile image -->
+                            <com.makeramen.roundedimageview.RoundedImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/filter_sample_image"
+                                app:riv_oval="true"
+                                android:scaleType="centerCrop"
+                                android:layout_gravity="center"
+                                app:riv_border_width="1dp"
+                                app:riv_border_color="@color/white"
+                                android:id="@+id/hostImg4"/>
+
+                        </FrameLayout>
+
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Host 2"
+                            android:textSize="14sp"
+                            android:textColor="@color/white"
+                            android:singleLine="true"
+                            android:id="@+id/hostName4"
+                            android:layout_marginTop="4dp"/>
+
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="12sp"
+                            android:textColor="@color/white"
+                            android:singleLine="true"
+                            android:id="@+id/host4Gift"
+                            android:layout_marginTop="6dp"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="2dp"
+                            android:textStyle="bold"
+                            android:backgroundTint="#6750A3"
+                            android:background="@drawable/curved_accent"/>
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:listitem="@layout/content_lb_items"
+        android:id="@+id/recyclerView"
+        tools:itemCount="4"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        android:orientation="vertical"
+        android:paddingVertical="24dp"
+        android:fadingEdge="vertical"
+        android:fadingEdgeLength="24dp"
+        android:requiresFadingEdge="vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/hostDetailsLay"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/nullLay"
+        android:text="@string/no_contributors_found_yet"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/hostDetailsLay"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:drawableTop="@drawable/new_user"
+        android:drawablePadding="8dp"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

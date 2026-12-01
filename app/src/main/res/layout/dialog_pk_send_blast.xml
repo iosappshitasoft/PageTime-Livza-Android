@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="36dp"
+    android:paddingEnd="36dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="313dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_pk_send_blast_dialog"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp">
+
+        <ImageView
+            android:id="@+id/imgSendBlastIcon"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center_horizontal"
+            android:src="@drawable/ic_pk_more_blast" />
+
+        <TextView
+            android:id="@+id/txtSendBlastTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/font_regular"
+            android:layout_marginTop="-10dp"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/pk_send_blast_title"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtSendBlastTitlesecodary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/font_regular"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/pk_send_blast_title_secandary"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtSendBlastSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/font_regular"
+            android:gravity="center"
+            android:text="@string/pk_send_blast_subtitle"
+            android:textColor="#B3FFFFFF"
+            android:textSize="14sp" />
+
+        <View
+            android:id="@+id/viewLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="25dp"
+            android:background="#0DFFFFFF" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/bg_pk_leaderboard_event"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp">
+
+            <EditText
+                android:id="@+id/edtSendBlastMessage"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/font_regular"
+                android:hint="@string/pk_send_blast_hint"
+                android:imeOptions="actionSend"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="2"
+                android:textColor="#B3FFFFFF"
+                android:textColorHint="#B3FFFFFF"
+                android:textSize="14sp"
+                tools:ignore="Autofill" />
+
+            <ImageView
+                android:id="@+id/btnSendBlast"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_pk_send_blast_send"
+                tools:ignore="ContentDescription" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

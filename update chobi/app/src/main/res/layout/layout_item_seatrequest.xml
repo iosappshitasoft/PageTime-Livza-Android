@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:layout_marginLeft="5dp"
+      android:layout_marginRight="5dp"
+      android:layout_marginBottom="5dp">
+
+
+
+    <FrameLayout
+        android:layout_width="62dp"
+        android:layout_height="62dp"
+        android:layout_gravity="center_horizontal">
+
+      <!-- SVGA animation (ring / glow / crown background) -->
+      <com.opensource.svgaplayer.SVGAImageView
+          android:id="@+id/svgaCommenter"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:visibility="gone"
+          android:scaleType="centerCrop" />
+
+      <com.makeramen.roundedimageview.RoundedImageView
+          android:id="@+id/live_member_item_icon"
+          android:layout_width="55dp"
+          android:layout_height="52dp"
+          android:layout_gravity="center"
+          android:adjustViewBounds="true"
+          android:cropToPadding="false"
+          android:padding="6dp"
+          android:scaleType="centerCrop"
+          android:src="@mipmap/ic_launcher"
+          android:visibility="visible"
+          app:riv_border_color="@color/white"
+          app:riv_border_width="2dp"
+          app:riv_mutate_background="true"
+          app:riv_oval="true" />
+
+    </FrameLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:layout_weight="1">
+      <TextView
+          android:id="@+id/live_member_item_name"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text=""
+          android:gravity="start"
+          android:textColor="@color/pk_secondary_color"
+          android:textSize="10dp"
+          android:padding="3dp"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/live_member_item_disagree"
+        android:layout_width="70dp"
+        android:layout_height="wrap_content"
+        android:text="Cancel"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="5dp"
+        android:textSize="10dp"
+        android:background="@drawable/pkimgborder_orangeoutline"
+        android:textColor="@color/colorPrimary"/>
+
+    <androidx.viewpager.widget.ViewPager
+        android:layout_width="10dp"
+        android:layout_height="match_parent"/>
+    <TextView
+        android:id="@+id/live_member_item_agree"
+        android:layout_width="70dp"
+        android:layout_height="wrap_content"
+        android:text="Accept"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="5dp"
+        android:textSize="10dp"
+        android:background="@drawable/bg_primary_curved"
+        android:textColor="@color/white"/>
+  </LinearLayout>
+</LinearLayout>
+    <!--
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto"
+      android:layout_width="match_parent"
+      android:layout_height="70dp">
+
+      <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/live_member_item_icon"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+          app:riv_corner_radius="25dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+      <TextView
+          android:id="@+id/live_member_item_name"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="10dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:singleLine="true"
+          android:textAlignment="viewStart"
+          android:textColor="@android:color/white"
+          android:textSize="12sp"
+          app:layout_constraintBottom_toBottomOf="parent"
+          app:layout_constraintEnd_toStartOf="@+id/live_member_item_disagree"
+          app:layout_constraintStart_toEndOf="@id/live_member_item_icon"
+          app:layout_constraintTop_toTopOf="parent" />
+
+      <TextView
+        android:id="@+id/live_member_item_agree"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_mls_curved"
+          android:backgroundTint="@color/colorPrimary"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="Accept"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+      <TextView
+        android:id="@+id/live_member_item_disagree"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_mls_curved"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="Deny"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/live_member_item_agree"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>-->

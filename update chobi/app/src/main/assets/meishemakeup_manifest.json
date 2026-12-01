@@ -1,0 +1,201 @@
+[
+  {
+    "folder": "makeup/lips/gypsy_lipstick",
+    "label": "Gypsy Lipstick"
+  },
+  {
+    "folder": "makeup/lips/smoky_lipstick",
+    "label": "Smoky Lipstick"
+  },
+  {
+    "folder": "makeup/lips/flaming_lipstick",
+    "label": "Flaming lipstick"
+  },
+  {
+    "folder": "makeup/lips/big_eye_lipstick",
+    "label": "Big Eye Lipstick"
+  },
+  {
+    "folder": "makeup/lips/tintable_lipstick_01",
+    "label": "Tintable Lipstick 01"
+  },
+  {
+    "folder": "makeup/lips/tintable_lipstick_02",
+    "label": "Tintable Lipstick 02"
+  },
+
+  {
+    "folder": "makeup/eye/eyeshadow/gypsy_eyeshadow",
+    "label": "Gypsy Eyeshadow"
+  },
+
+  {
+    "folder": "makeup/eye/eyeshadow/smoky_eyeshadow",
+    "label": "Smoky Eyeshadow"
+  },
+
+  {
+    "folder": "makeup/eye/eyeshadow/flaming_eyeshadow",
+    "label": "Flaming Eyeshadow"
+  },
+
+  {
+    "folder": "makeup/eye/eyeshadow/big_eye_eyeshadow",
+    "label": "Big Eye Eyeshadow"
+  },
+
+  {
+    "folder": "makeup/eye/eyeshadow/tintable_eyeshadow_01",
+    "label": "Tintable Eyeshadow 01"
+  },
+
+  {
+    "folder": "makeup/eye/eyeshadow/tintable_eyeshadow_02",
+    "label": "Tintable Eyeshadow 02"
+  },
+
+  {
+    "folder": "makeup/eye/eyebrow/gypsy_eyebrow",
+    "label": "Gypsy Eyebrow"
+  },
+
+  {
+    "folder": "makeup/eye/eyebrow/smoky_eyebrow",
+    "label": "Smoky Eyebrow"
+  },
+
+  {
+    "folder": "makeup/eye/eyebrow/flaming_eyebrow",
+    "label": "Flaming Eyebrow"
+  },
+
+  {
+    "folder": "makeup/eye/eyebrow/big_eye_eyebrow",
+    "label": "Big Eye Eyebrow"
+  },
+
+  {
+    "folder": "makeup/eye/eyebrow/tintable_eyebrow_01",
+    "label": "Tintable Eyebrow 01"
+  },
+
+  {
+    "folder": "makeup/eye/eyebrow/tintable_eyebrow_02",
+    "label": "Tintable Eyebrow 02"
+  },
+
+  {
+    "folder": "makeup/eye/eyelash/gypsy_eyelash",
+    "label": "Gypsy Eyelash"
+  },
+
+  {
+    "folder": "makeup/eye/eyelash/smoky_eyelash",
+    "label": "Smoky Eyelash"
+  },
+
+  {
+    "folder": "makeup/eye/eyelash/flaming_eyelash",
+    "label": "Flaming Eyelash"
+  },
+
+  {
+    "folder": "makeup/eye/eyelash/big_eye_eyelash",
+    "label": "Big Eye Eyelash"
+  },
+
+  {
+    "folder": "makeup/eye/eyelash/tintable _eyelash_01",
+    "label": "Tintable Eyelash 01"
+  },
+
+  {
+    "folder": "makeup/eye/eyelash/tintable _eyelash_02",
+    "label": "Tintable Eyelash 02"
+  },
+
+  {
+    "folder": "makeup/eye/eyelinear/gypsy_eyeliner",
+    "label": "Gypsy Eyeliner"
+  },
+
+  {
+    "folder": "makeup/eye/eyelinear/smoky_eyeliner",
+    "label": "Smoky Eyeliner"
+  },
+
+  {
+    "folder": "makeup/eye/eyelinear/flaming_eyeliner",
+    "label": "Flaming Eyeliner"
+  },
+
+  {
+    "folder": "makeup/eye/eyelinear/bigeye_eyeliner",
+    "label": "Big Eye Eyeliner"
+  },
+
+  {
+    "folder": "makeup/blusher/gypsy_brush",
+    "label": "Gypsy Brush"
+  },
+
+  {
+    "folder": "makeup/blusher/smoky_brush",
+    "label": "Smoky Brush"
+  },
+
+  {
+    "folder": "makeup/blusher/flaming_brush",
+    "label": "Flaming Brush"
+  },
+
+  {
+    "folder": "makeup/blusher/big_eye_brush",
+    "label": "Big Eye Brush"
+  },
+
+  {
+    "folder": "makeup/blusher/tintable_blush_01",
+    "label": "Tintable Blush 01"
+  },
+
+  {
+    "folder": "makeup/blusher/tintable_blush_02",
+    "label": "Tintable Blush 02"
+  },
+
+  {
+    "folder": "makeup/brighten/gypsy_highlight",
+    "label": "Gypsy Highlight"
+  },
+
+  {
+    "folder": "makeup/brighten/flaming_highlight",
+    "label": "Flaming Highlight"
+  },
+
+  {
+    "folder": "makeup/brighten/big_eye_highlight",
+    "label": "Big Eye Highlight"
+  },
+
+  {
+    "folder": "makeup/shadow/smoky_shadow",
+    "label": "Smoky Shadow"
+  },
+
+  {
+    "folder": "makeup/shadow/flaming_shadow",
+    "label": "Flaming Shadow"
+  },
+
+  {
+    "folder": "makeup/shadow/big_eye_shadow",
+    "label": "Big Eye Shadow"
+  },
+
+  {
+    "folder": "makeup/eyeball/gypsy_pupil",
+    "label": "Gypsy Pupil"
+  }
+]

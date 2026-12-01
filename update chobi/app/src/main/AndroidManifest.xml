@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="utf-8"?><manifest xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools"
+package="com.cashgate.chobi"> <!-- Use SDK -->
+<uses-sdk
+    android:minSdkVersion="24"
+    android:targetSdkVersion="34"
+    tools:overrideLibrary="com.arthenica.mobileffmpeg" />
+<!-- Supported Devices -->
+<supports-screens
+    android:anyDensity="true"
+    android:largeScreens="true"
+    android:normalScreens="true"
+    android:smallScreens="true"
+    android:xlargeScreens="true" /> <!-- META DATA -->
+<meta-data
+    android:name="com.facebook.sdk.ApplicationId"
+    android:value="@string/facebook_app_id" /> <!-- QUERIES -->
+<queries>
+    <intent>
+        <action android:name="android.intent.action.PICK" />
+
+        <data android:mimeType="image/jpeg" />
+    </intent>
+    <intent>
+        <action android:name="android.media.action.IMAGE_CAPTURE" />
+    </intent>
+</queries> <!-- Hardware Features -->
+<uses-feature
+    android:name="android.hardware.camera"
+    android:required="false" />
+<uses-feature
+    android:name="android.hardware.camera.autofocus"
+    android:required="false" />
+<uses-feature
+    android:name="android.hardware.fingerprint"
+    android:required="false" />
+<uses-feature
+    android:glEsVersion="0x00020000"
+    android:required="false" /> <!-- User Permissions -->
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission
+    android:name="android.permission.WAKE_LOCK"
+    tools:node="replace" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.BLUETOOTH" />
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+<uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+<uses-permission
+    android:name="android.permission.BLUETOOTH_SCAN"
+    android:usesPermissionFlags="neverForLocation"
+    tools:targetApi="TIRAMISU" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.USE_BIOMETRIC" />
+<uses-permission android:name="android.permission.VIBRATE" />
+<uses-permission
+    android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+    tools:ignore="ScopedStorage" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" /> <!--// screen share permission Android+14-->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+<uses-permission android:name="com.android.vending.BILLING" />
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+<uses-permission android:name="android.permission.USE_FINGERPRINT" />
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+<uses-permission
+    android:name="libOpenCL.so"
+    android:required="false" />
+
+<application
+    android:name=".chobi.App"
+    android:allowBackup="false"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:enableOnBackInvokedCallback="true"
+    android:extractNativeLibs="true"
+    android:fullBackupContent="false"
+    android:hardwareAccelerated="true"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:largeHeap="true"
+    android:requestLegacyExternalStorage="true"
+    android:roundIcon="@mipmap/ic_launcher"
+    android:supportsRtl="true"
+    android:theme="@style/AppTheme"
+    android:usesCleartextTraffic="true"
+    tools:replace="android:supportsRtl, android:allowBackup, android:usesCleartextTraffic"
+    tools:targetApi="tiramisu">
+    <activity
+        android:name=".chobi.purchase.NewPaymentOptionScreen"
+        android:exported="false" />
+    <activity
+        android:name=".Zego.liveaudioroom.AudioSwipeLiveActivity"
+        android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:resizeableActivity="true"
+        android:supportsPictureInPicture="true" />
+
+    <activity
+        android:name=".Zego.Screenshare.ScreenShareSwipeLiveActivity"
+        android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:resizeableActivity="true"
+        android:supportsPictureInPicture="true" />
+
+    <activity
+        android:name=".Zego.pkbattle.activity.SwipeLiveActivity"
+        android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:keepScreenOn="true"
+        android:resizeableActivity="true"
+        android:supportsPictureInPicture="true"
+        android:windowSoftInputMode="adjustNothing" />
+    <activity
+        android:name=".Zego.liveaudioroom.LiveAudioRoomActivity"
+        android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:keepScreenOn="true"
+        android:resizeableActivity="true"
+        android:supportsPictureInPicture="true"
+        android:windowSoftInputMode="adjustNothing" />
+    <activity
+        android:name=".chobi.ChatFragment"
+        android:exported="false"
+        android:theme="@style/HomeThemeGal1" />
+    <activity
+        android:name=".chobi.purchase.AddPayoutMethodActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.purchase.ManagePaymentMethodActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.purchase.WithdrawalActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.purchase.ExchangeCoinsActivity"
+        android:exported="false"
+        android:theme="@style/AppTheme" />
+    <activity
+        android:name=".chobi.purchase.ExchangeGameCoinsActivity"
+        android:exported="false"
+        android:theme="@style/AppTheme" />
+    <activity
+        android:name=".chobi.purchase.WalletGameActivity"
+        android:exported="false"
+        android:theme="@style/AppTheme" />
+
+    <activity
+        android:name="com.cashgate.chobi.chobi.purchase.WalletPkRewardActivity"
+        android:exported="false"
+        android:theme="@style/AppTheme" />
+
+    <activity
+        android:name="com.cashgate.chobi.Zego.EndLiveSummaryActivity"
+        android:exported="false"
+        android:theme="@style/AppTheme"
+        />
+
+    <activity
+        android:name=".chobi.purchase.RewardsActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.purchase.WalletActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.purchase.RewardsGameActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.audioimage.ImageAndAudioMixerActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.joysdk.JoyGameWebFragment"
+        android:exported="false" />
+    <activity
+        android:name=".Zego.pkbattle.activity.StartLiveActivity"
+        android:configChanges="orientation|keyboardHidden|screenSize"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeThemePublish" />
+    <activity
+        android:name=".chobi.StoryBoardActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.Top_users"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeTheme"
+        android:windowSoftInputMode="stateHidden|adjustNothing" />
+    <activity
+        android:name=".chobi.WebViewActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.profile.LevelMainActivity"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.profile.ActivityEditFields"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.InstagramAuthActivity"
+        android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+        android:excludeFromRecents="true"
+        android:launchMode="singleTask" />
+    <activity
+        android:name=".chobi.joysdk.JoyGameWebActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.profile.FavouritesActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.TransactionHistoryActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.SingleVideoActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.MultipleVideoActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <!--
+ <activity
+            android:name=".Zego.LiveStreaming.MLSActivityNew"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        -->
+    <activity
+        android:name=".chobi.Video.DynamicPrivacyActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/PlayerTheme"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.Video.VideoPreviewActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/Theme.MaterialComponents.NoActionBar" />
+    <activity
+        android:name=".audiotrimmer.ActivityEditor"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/TrimmerTheme" />
+    <activity
+        android:name=".chobi.Video.PostVideoActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="adjustNothing" />
+    <activity
+        android:name=".chobi.Video.UploadSoundActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="adjustNothing" />
+    <activity
+        android:name=".chobi.search.AllCountriesActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.UsersListActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.SplashActivity"
+        android:exported="true"
+        android:screenOrientation="portrait"
+        android:theme="@style/SplashTheme">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+        <!--            <intent-filter android:autoVerify="true">-->
+        <!--                <action android:name="android.intent.action.VIEW" />-->
+
+        <!--                <category android:name="android.intent.category.DEFAULT" />-->
+        <!--                <category android:name="android.intent.category.BROWSABLE" />-->
+
+        <!--                <data android:scheme="https" />-->
+        <!--                <data android:host="@string/dynamic_link_filter" />-->
+        <!--                <data android:pathPattern=".*" />-->
+        <!--            </intent-filter>-->
+        <!--            <intent-filter android:autoVerify="true">-->
+        <!--                <action android:name="android.intent.action.VIEW" />-->
+
+        <!--                <category android:name="android.intent.category.DEFAULT" />-->
+        <!--                <category android:name="android.intent.category.BROWSABLE" />-->
+
+        <!--                <data android:scheme="https" />-->
+        <!--                <data android:host="@string/dynamic_link_filter" />-->
+        <!--                <data android:pathPattern=".*" />-->
+        <!--            </intent-filter>-->
+        <!--            <intent-filter android:autoVerify="true">-->
+        <!--                <action android:name="android.intent.action.VIEW" />-->
+
+        <!--                <category android:name="android.intent.category.DEFAULT" />-->
+        <!--                <category android:name="android.intent.category.BROWSABLE" />-->
+
+        <!--                <data android:scheme="http" />-->
+        <!--                <data android:host="@string/dynamic_link_filter" />-->
+        <!--                <data android:pathPattern=".*" />-->
+        <!--&lt;!&ndash;            </intent-filter>&ndash;&gt;-->
+        <!--            <intent-filter android:autoVerify="true">-->
+        <!--                <action android:name="android.intent.action.VIEW" />-->
+
+        <!--                <category android:name="android.intent.category.DEFAULT" />-->
+        <!--                <category android:name="android.intent.category.BROWSABLE" />-->
+
+        <!--                <data android:scheme="http" />-->
+        <!--                <data android:host="@string/dynamic_link_filter" />-->
+        <!--                <data android:pathPattern=".*" />-->
+        <!--            </intent-filter>-->
+        <!--            <intent-filter android:autoVerify="true">-->
+        <!--                <action android:name="android.intent.action.VIEW" />-->
+
+        <!--                <category android:name="android.intent.category.DEFAULT" />-->
+        <!--                <category android:name="android.intent.category.BROWSABLE" />-->
+
+        <!--                <data android:scheme="http" />-->
+        <!--                <data android:host="chobi.live" />-->
+        <!--                <data android:pathPattern="/shareprofile/" />-->
+        <!--            </intent-filter>-->
+        <!--            <intent-filter android:autoVerify="true">-->
+        <!--                <action android:name="android.intent.action.VIEW" />-->
+
+        <!--                <category android:name="android.intent.category.DEFAULT" />-->
+        <!--                <category android:name="android.intent.category.BROWSABLE" />-->
+
+        <!--                <data android:scheme="http" />-->
+        <!--                <data android:host="chobi.live" />-->
+        <!--                <data android:pathPattern="/video/" />-->
+        <!--            </intent-filter>-->
+        <!--            <intent-filter android:autoVerify="true">-->
+        <!--                <action android:name="android.intent.action.VIEW" />-->
+
+        <!--                <category android:name="android.intent.category.DEFAULT" />-->
+        <!--                <category android:name="android.intent.category.BROWSABLE" />-->
+
+        <!--                <data android:scheme="http" />-->
+        <!--                <data android:host="chobi.live" />-->
+        <!--                <data android:pathPattern="/referal_code/" />-->
+        <!--            </intent-filter>-->
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="http" />
+            <data android:host="chobi.live" />
+            <data android:pathPrefix="/shareprofile" />
+        </intent-filter>
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="http" />
+            <data android:host="chobi.live" />
+            <data android:pathPrefix="/video" />
+        </intent-filter>
+       <!-- <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="http" />
+            <data android:host="chobi.live" />
+            <data android:pathPrefix="/referal_code" />
+        </intent-filter>-->
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data
+                android:scheme="https"
+                android:host="chobi.live"
+                android:pathPrefix="/referal_code/" />
+        </intent-filter>
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="http" />
+            <data android:host="www.chobi.live" />
+            <data android:pathPrefix="/shareprofile" />
+        </intent-filter>
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="http" />
+            <data android:host="www.chobi.live" />
+            <data android:pathPrefix="/video" />
+        </intent-filter>
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="http" />
+            <data android:host="www.chobi.live" />
+            <data android:pathPrefix="/referal_code" />
+        </intent-filter>
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="chobi.live" />
+            <data android:pathPrefix="/shareprofile" />
+        </intent-filter>
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="chobi.live" />
+            <data android:pathPrefix="/video" />
+        </intent-filter>
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="chobi.live" />
+            <data android:pathPrefix="/referal_code" />
+        </intent-filter>
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="chobi.live" />
+            <data android:pathPrefix="/stream_name" />
+        </intent-filter>
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="www.chobi.live" />
+            <data android:pathPrefix="/shareprofile" />
+        </intent-filter>
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="www.chobi.live" />
+            <data android:pathPrefix="/video" />
+        </intent-filter>
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="www.chobi.live" />
+            <data android:pathPrefix="/referal_code" />
+        </intent-filter>
+
+
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="chobi.live" />
+            <data android:pathPrefix="/stream_name" />
+        </intent-filter>
+
+
+    </activity>
+
+    <receiver
+        android:name=".helper.ShareBroadcastReceiver"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.BOOT_COMPLETED" />
+            <action android:name="android.intent.action.INPUT_METHOD_CHANGED" />
+        </intent-filter>
+    </receiver>
+
+    <activity
+        android:name=".chobi.BaseFragmentActivity"
+        android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+        android:exported="true"
+        android:resizeableActivity="true"
+        android:supportsPictureInPicture="true" />
+    <!--
+ <activity
+            android:name=".chobi.MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomeTheme"
+            android:windowSoftInputMode="stateHidden|adjustNothing" />
+        -->
+    <activity
+        android:name=".chobi.MainActivity"
+        android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:resizeableActivity="true"
+        android:supportsPictureInPicture="true"
+        android:theme="@style/HomeThemeGal1"
+        android:windowSoftInputMode="stateHidden|adjustNothing" />
+    <!--
+  <activity
+            android:name=".chobi.ChatActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/SliderThemeWhite"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        -->
+    <activity
+        android:name=".chobi.ChatActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeThemeGal1"
+        android:windowSoftInputMode="adjustResize|stateHidden" />
+    <activity
+        android:name=".chobi.EarnGemsActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.CameraActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/Theme.MaterialComponents.NoActionBar" />
+    <activity
+        android:name=".chobi.HelpActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.SettingsActivity"
+        android:exported="false"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.CrownEntranceActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+
+    <activity
+        android:name=".chobi.PurchasedPremiumActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+
+    <activity
+        android:name=".chobi.ConvertGiftActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+    <activity
+        android:name=".chobi.PdfActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.LocationFilterActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity android:name=".chobi.GemsStoreActivity" />
+    <activity
+        android:name=".chobi.PrimeActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.PrivacyActivity"
+        android:exported="false"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.PayoutActivity"
+        android:exported="false"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.AccountPrivacy"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.GeneralSettingsActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.NotificationFragment"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.LoginActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/LoginTheme" />
+    <activity
+        android:name=".chobi.EditProfileActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+    <!--
+ <activity
+            android:name=".chobi.profile.OthersProfileActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/SliderThemeBlack"
+            android:windowSoftInputMode="stateHidden" />
+        -->
+    <activity
+        android:name=".chobi.profile.OthersProfileActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeThemeGal"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.profile.MyProfileActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.FollowersActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.ImageViewActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/Theme.MaterialComponents.NoActionBar"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.SingleImageActivity"
+        android:exported="false"
+        android:theme="@style/Theme.MaterialComponents.NoActionBar"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.BlockedUsersActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <!--
+<activity
+            android:name=".chobi.LanguageActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/SliderThemeBlack"
+            android:windowSoftInputMode="stateHidden" />
+        -->
+    <activity
+        android:name=".chobi.LanguageActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeThemeGal"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.ColorSelectionActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeThemeGal"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.LockScreenActivity"
+        android:exported="false"
+        android:screenOrientation="portrait" />
+    <activity
+        android:name=".chobi.search.SearchActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeThemeGal"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.VideoListActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".chobi.MusicListActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".external.video_trimmer.ui.ActVideoTrimmer"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:screenOrientation="portrait"
+        android:theme="@style/VideoTrimmerTheme" />
+    <activity
+        android:name=".addon.LanguageTranslationAct"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+
+    <activity
+        android:name=".Zego.Screenshare.ScreenSharingActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+
+    <activity
+        android:name=".Zego.Screenshare.Playing"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+
+    <activity
+        android:name=".Zego.Screenshare.LiveScreenShareActivity"
+        android:exported="false"
+        android:supportsPictureInPicture="true"
+        android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+        android:launchMode="singleTask"
+        android:excludeFromRecents="true"
+        android:screenOrientation="portrait"
+        android:foregroundServiceType="mediaProjection"
+        android:theme="@style/SliderThemeBlack" />
+
+    <activity
+        android:name=".Zego.Screenshare.CheckShareScreen"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+
+    <activity
+        android:name="com.cashgate.chobi.Zego.ChooseLiveTypeActivity"
+        android:exported="false"
+        android:configChanges="screenSize|orientation"
+        android:screenOrientation="behind"
+        android:foregroundServiceType="mediaProjection"
+        android:theme="@style/SliderThemeBlack" />
+
+
+    <activity
+        android:name="com.cashgate.chobi.Zego.Screenshare.GameScreenShareActivity"
+        android:exported="false"
+        android:configChanges="screenSize|orientation"
+        android:screenOrientation="behind"
+        android:foregroundServiceType="mediaProjection"
+        android:theme="@style/SliderThemeBlack" />
+
+    <activity
+        android:name="com.cashgate.chobi.Zego.liveaudioroom.AudioRoomListActivity"
+        android:exported="false"
+        android:configChanges="screenSize|orientation"
+        android:screenOrientation="behind"
+        android:foregroundServiceType="mediaProjection"
+        android:theme="@style/SliderThemeBlack" />
+
+
+    <meta-data
+        android:name="com.google.android.gms.ads.APPLICATION_ID"
+        android:value="@string/google_ad_id" />
+    <meta-data
+        android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+        android:value="true" />
+
+    <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="${applicationId}.fileprovider"
+        android:exported="false"
+        android:grantUriPermissions="true"
+        tools:replace="android:authorities">
+        <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/provider_paths" />
+    </provider>
+
+    <service
+        android:name=".helper.MyFirebaseMessagingService"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="com.google.firebase.MESSAGING_EVENT" />
+        </intent-filter>
+    </service>
+
+    <service
+        android:name=".Zego.Screenshare.ScreenShareMicForegroundService"
+        android:exported="false"
+        android:foregroundServiceType="microphone" />
+
+    <uses-library
+        android:name="org.apache.http.legacy"
+        android:required="false" />
+
+    <activity
+        android:name=".addon.livestream.StreamListActivity"
+        android:theme="@style/AppTheme" />
+    <activity
+        android:name=".addon.livestream.broadcaster.liveVideoBroadcaster.PublishActivityNew"
+        android:configChanges="orientation|keyboardHidden|screenSize"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeThemePublish" />
+    <activity
+        android:name=".addon.livestream.liveVideoPlayer.SubscribeActivity"
+        android:keepScreenOn="true"
+        android:screenOrientation="portrait"
+        android:theme="@style/PlayerTheme" />
+    <activity
+        android:name=".addon.livestream.PlayerActivity"
+        android:keepScreenOn="true"
+        android:screenOrientation="portrait"
+        android:theme="@style/PlayerTheme" />
+    <activity
+        android:name=".addon.livestream.liveVideoPlayer.UserVideoActivity"
+        android:screenOrientation="portrait"
+        android:theme="@style/AppThemeDark" />
+    <activity
+        android:name=".chobi.TransactionDetailsActivity"
+        android:screenOrientation="portrait"
+        android:theme="@style/AppThemeDark" />
+    <activity
+        android:name=".Zego.pkbattle.activity.PkLiveStreamingActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:keepScreenOn="true" />
+    <activity
+        android:name=".chobi.LiveEndActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/SliderThemeBlack" />
+    <activity
+        android:name=".chobi.search.SearchFragmentActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/HomeThemeGal1" />
+    <activity
+        android:name=".chobi.MutualListActivity"
+        android:exported="false"
+        android:theme="@style/SliderThemeBlack"
+        android:windowSoftInputMode="stateHidden" />
+    <activity
+        android:name=".Zego.ActivityLoginMobile"
+        android:exported="false" />
+    <activity
+        android:name=".chobi.CameraLiveChooserActivity"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+    <activity
+        android:name=".chobi.textpost.TextPostActivity"
+        android:exported="false"
+        android:screenOrientation="portrait"
+        android:theme="@style/Theme.MaterialComponents.NoActionBar"
+        android:windowSoftInputMode="adjustResize" />
+
+    <activity
+        android:name="com.cashgate.chobi.Zego.Screenshare.logLinearLayout"
+        android:exported="false" />
+
+    <!--  <activity
+            android:name=".chobi.imageandaudio.ImageAndAudioActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.MaterialComponents.NoActionBar" />-->
+</application>
+</manifest>

@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_color"
+    android:layoutDirection="locale"
+    android:splitMotionEvents="false"
+    android:paddingHorizontal="24dp"
+    android:paddingBottom="24dp"
+    tools:context=".chobi.SettingsActivity"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:id="@+id/toolbar"
+        android:layout_height="?actionBarSize"
+        android:gravity="center_vertical"
+        android:layout_alignParentTop="true" >
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:id="@+id/btnBack"
+            android:src="@drawable/ic_back_arrow"
+            android:background="?selectableItemBackgroundBorderless"
+            android:tint="@color/colorWhite"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings"
+            android:layout_marginStart="16dp"
+            android:layout_gravity="center_vertical"
+            android:textColor="@color/colorWhite"
+            android:textSize="22sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/adView"
+        android:scrollbars="none"
+        android:layout_marginStart="7dp"
+        android:layout_marginBottom="7dp"
+        android:requiresFadingEdge="vertical"
+        android:fadingEdgeLength="24dp"
+        android:fadingEdge="vertical"
+        android:layout_below="@+id/toolbar">
+
+        <LinearLayout
+            android:id="@+id/settingMainLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/giftsLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/home_gift" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textColor="@color/colorWhite"
+                    android:text="@string/gifts"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/coinsLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/coin" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textColor="@color/colorWhite"
+                    android:text="@string/coins"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/payment_details_Lay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/payment" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textColor="@color/colorWhite"
+                    android:text="@string/payment_details"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/gameCoinsLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:visibility="gone"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/home_gift" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textColor="@color/colorWhite"
+                    android:text="@string/game_coins"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/pkrewardLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:visibility="gone"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/home_gift" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textColor="@color/colorWhite"
+                    android:text="@string/pk_reward_history"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/crown_entrance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:visibility="visible"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/premium_effects" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textColor="@color/colorWhite"
+                    android:text="@string/premium_effects"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/purchased_premium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:visibility="visible"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/purchased_premium_effects"
+                    android:tint="@color/colorWhite" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textColor="@color/colorWhite"
+                    android:text="@string/purchased_premium_effects"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/settingsLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/profile_setting" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textColor="@color/colorWhite"
+                    android:text="@string/general_settings"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/interestLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/interest" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:text="@string/interests"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/privacyLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/profile_privacy" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:text="@string/privacy"
+android:textColor="@color/colorWhite"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/languageLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp"
+                android:visibility="visible">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/profile_language"
+                    android:translationY="4dp" />
+
+                <TextView
+
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:text="@string/language"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large"
+                    android:textColor="@color/colorWhite"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/premiumColorLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/profile_language"
+                    android:translationY="4dp" />
+
+                <TextView
+
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:text="@string/premium_color"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large"
+                    android:textColor="@color/colorWhite"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/bookmarkLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/bookmark" />
+
+                <TextView
+
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:text="@string/bookmark"
+                    android:textColor="@color/colorWhite"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/historyLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:visibility="gone"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/coins" />
+
+                <TextView
+
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:text="@string/transaction_history"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/helpLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/profile_help"
+                    android:translationY="2dp" />
+
+                <TextView
+
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:text="@string/help"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/leaderLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="5dp"
+                android:paddingTop="15dp"
+                android:paddingEnd="5dp"
+                android:paddingBottom="15dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="15dp"
+                    android:src="@drawable/profile_help"
+                    android:translationY="2dp" />
+
+                <TextView
+
+                    style="@style/TextBlackRegular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="10dp"
+                    android:padding="5dp"
+                    android:text="Leader Board"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_normal" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/inviteLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/profile_invite_friends"
+                    android:translationY="2dp" />
+
+
+                <TextView
+
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:drawableEnd="@drawable/arrow_right"
+                    android:drawableTint="@color/colorWhite"
+                    android:text="@string/invite_your_friends"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/logoutLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorWhite"
+                    android:src="@drawable/profile_logout" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:text="@string/logout"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/del_accLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:tint="@color/colorRed"
+                    android:src="@drawable/profile_logout" />
+
+                <TextView
+                    android:fontFamily="@font/font_light"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:padding="5dp"
+                    android:text="@string/delete_account"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/colorRed"
+                    android:textSize="@dimen/text_medium_large" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvVersionName"
+                style="@style/TextBlackRegular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_marginVertical="@dimen/_20sdp"
+                android:gravity="center"
+                android:padding="@dimen/_5sdp"
+                android:textColor="@color/colorWhiteLt"
+                android:textSize="@dimen/text_small"
+                android:visibility="visible" />
+
+
+        </LinearLayout>
+
+    </ScrollView>
+
+
+    <include layout="@layout/layout_adview" />
+
+    <include layout="@layout/layout_ad" />
+
+</RelativeLayout>

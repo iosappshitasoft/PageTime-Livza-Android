@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_gravity="bottom"
+    android:layout_weight="1"
+    android:id="@+id/linear_comment_lay"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/rv_comments"
+        android:layout_weight="1"
+        android:clipToPadding="true"/>
+    <LinearLayout
+        android:id="@+id/viewersLay"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="5dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:id="@+id/viewLay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical|start"
+            android:alpha="0.7"
+            android:visibility="gone"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/mls_rounded_curve_bg_dark">
+
+            <ImageView
+                android:id="@+id/iconView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="5dp"
+                android:padding="3dp"
+                android:src="@drawable/view" />
+<!--
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtViewCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toEndOf="@+id/iconView"
+                android:paddingStart="0dp"
+                android:paddingEnd="10dp"
+                android:text="0"
+                android:textSize="12dp"
+                android:textColor="@color/white"
+                android:textStyle="bold" />-->
+
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toEndOf="@+id/iconView"
+                android:paddingStart="0dp"
+                android:paddingEnd="10dp"
+                android:text="0"
+                android:textSize="12dp"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_viewers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:scrollbars="none"
+            android:layout_weight="1"
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
+
+    </LinearLayout>
+</LinearLayout>

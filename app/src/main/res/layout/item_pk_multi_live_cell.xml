@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111111">
+
+    <com.app.pagetime.zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+        android:id="@+id/videoView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Gift container/pill: icon + count (e.g. 0) -->
+    <LinearLayout
+        android:id="@+id/layoutGiftContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_pk_cell_gift_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="5dp"
+        android:visibility="visible"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/imgSeatGift"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:src="@drawable/ic_pk_live_gift"
+            android:tint="#D080FF"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/txtSeatGiftCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:fontFamily="@font/font_regular"
+            android:text="0"
+            android:textColor="@android:color/white"
+            android:textSize="9.5sp"
+            tools:text="0" />
+    </LinearLayout>
+
+    <!-- Remove button (top-right) — Host side or local co-host -->
+    <ImageView
+        android:id="@+id/btnRemoveCohost"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="5dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/pk_guests_remove"
+        android:padding="3dp"
+        android:src="@drawable/ic_pk_guest_remove_new"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- Microphone icon (bottom-left) — Host & Co-Hosts -->
+    <ImageView
+        android:id="@+id/imgMic"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="4dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_pk_multi_live_mic_circle"
+        android:contentDescription="@string/pk_guests_mute"
+        android:padding="4dp"
+        android:src="@drawable/ic_pk_multi_live_mic"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- Host pill (bottom-start / bottom-left) — Host seat only -->
+    <LinearLayout
+        android:id="@+id/layoutHostTag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="30dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_pk_multi_live_name"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:src="@drawable/user_white"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/txtHostTagName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="3dp"
+            android:fontFamily="@font/font_regular"
+            android:text="Host"
+            android:textColor="@android:color/white"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- Bottom-end container for gift container and co-host name below it -->
+    <LinearLayout
+        android:id="@+id/layoutSeatInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="4dp"
+        android:gravity="end"
+        android:orientation="vertical">
+
+
+        <!-- Co-host name below the gift container -->
+        <TextView
+            android:id="@+id/txtSeatName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1.5dp"
+            android:background="@drawable/bg_pk_multi_live_name"
+            android:ellipsize="end"
+            android:fontFamily="@font/font_regular"
+            android:maxLines="1"
+            android:maxWidth="95dp"
+            android:paddingStart="5dp"
+            android:paddingTop="1.5dp"
+            android:paddingEnd="5dp"
+            android:paddingBottom="1.5dp"
+            android:textColor="@android:color/white"
+            android:textSize="9.5sp"
+            tools:text="Linda" />
+    </LinearLayout>
+
+    <!-- Host seat only: purple→cyan gradient border (matches reference) -->
+    <com.app.pagetime.external.LivzaGradientBorderView
+        android:id="@+id/viewHostGradientBorder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"
+        app:livzaBorderCornerRadius="0dp"
+        app:livzaBorderOval="false"
+        app:livzaBorderStrokeWidth="2.5dp"
+        tools:visibility="visible" />
+
+</FrameLayout>

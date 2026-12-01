@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:background="@color/surface_color"
+    android:layout_height="match_parent"
+    tools:context=".chobi.purchase.WalletActivity">
+
+  <com.google.android.material.card.MaterialCardView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      android:id="@+id/headerLay"
+      app:cardCornerRadius="20dp"
+      app:cardElevation="0dp"
+      app:cardBackgroundColor="@android:color/transparent">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/wallet_gradient_bg">
+
+      <ImageView
+          android:alpha="0.5"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:src="@drawable/ellipse1"
+          android:id="@+id/blur1"
+          android:layout_gravity="bottom|end"/>
+      <ImageView
+          android:alpha="0.5"
+          android:id="@+id/blur2"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:src="@drawable/ellipse2"
+          android:layout_gravity="start|top"/>
+
+      <RelativeLayout
+          android:layout_width="match_parent"
+          android:paddingTop="40dp"
+          android:paddingBottom="16dp"
+          android:paddingHorizontal="21dp"
+          android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/toolBarLay"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+          <ImageButton
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:src="@drawable/rounded_back_white"
+              android:background="?selectableItemBackgroundBorderless"
+              android:id="@+id/backBtn"/>
+
+
+          <TextView
+              android:layout_width="0dp"
+              android:layout_weight="1"
+              android:layout_height="wrap_content"
+              android:text="@string/wallet"
+              android:textColor="@color/white"
+              android:textAlignment="center"
+              android:textSize="18sp"
+              android:id="@+id/title"
+              android:textStyle="bold"/>
+
+          <com.makeramen.roundedimageview.RoundedImageView
+              android:layout_width="40dp"
+              android:layout_height="40dp"
+              android:src="@mipmap/ic_launcher"
+              app:riv_oval="true"
+              android:id="@+id/userImage"
+              app:riv_border_width="0dp"
+              android:scaleType="centerCrop"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/pk_reward"
+            android:textColor="@color/white"
+            android:textAlignment="center"
+            android:textSize="18sp"
+            android:id="@+id/tv"
+            android:visibility="visible"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/toolBarLay"
+            android:layout_marginTop="30dp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/rewards_text"
+            android:textColor="@color/white"
+            android:textAlignment="center"
+            android:textSize="13sp"
+            android:visibility="gone"
+            android:id="@+id/txt_rewards_earned"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/tv"
+            android:layout_marginTop="5dp"
+            android:textStyle="normal"/>
+
+        <LinearLayout
+            android:id="@+id/linearRewardsDisplay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_below="@id/txt_rewards_earned"
+            android:gravity="center"
+            android:layout_marginVertical="32dp">
+
+
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:orientation="vertical"
+              android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/total_pk_reward"
+                android:textColor="#CCFFFFFF"
+                android:textSize="13sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00"
+                android:textColor="@color/white"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:id="@+id/amountTV"/>
+
+            <TextView
+                android:id="@+id/txt_availableamountforredeem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/available_redeem"
+                android:textColor="#CCFFFFFF"
+                android:textSize="11sp"
+                android:visibility="gone"
+                android:layout_gravity="center"
+                android:textAlignment="center"/>
+
+          </LinearLayout>
+
+          <View
+              android:layout_width="1dp"
+              android:alpha="0.3"
+              android:visibility="gone"
+              android:layout_height="match_parent"
+              android:background="@color/white"/>
+
+
+          <LinearLayout
+              android:layout_weight="1"
+              android:layout_width="match_parent"
+              android:visibility="gone"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/locked_rewards"
+                android:textColor="#CCFFFFFF"
+                android:textSize="13sp"/>
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00"
+                android:textColor="@color/white"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:id="@+id/coinsTV"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/earned_last72_hrs"
+                android:textColor="#CCFFFFFF"
+                android:textSize="11sp"/>
+
+          </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:text="@string/reward_crafted"
+            android:textColor="@color/white"
+            android:textAlignment="center"
+            android:textSize="13sp"
+            android:id="@+id/txt_craftedrewards"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/linearRewardsDisplay"
+            android:layout_marginBottom="5dp"
+            android:textStyle="normal"/>
+
+      </RelativeLayout>
+
+    </FrameLayout>
+
+
+
+  </com.google.android.material.card.MaterialCardView>
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      app:layout_constraintStart_toStartOf="parent"
+      android:paddingHorizontal="22dp"
+      android:paddingTop="32dp"
+      android:paddingBottom="24dp"
+      android:id="@+id/transactionHistoryHeaderLay"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/headerLay"
+      android:gravity="center_vertical">
+
+    <TextView
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:text="@string/all"
+        android:singleLine="true"
+        android:textSize="14sp"
+        android:paddingEnd="8dp"
+        android:id="@+id/filterTxt"
+        android:textColor="@color/white"/>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/transaction_history"
+        android:layout_weight="1"
+        android:textSize="18sp"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:textAlignment="viewStart"
+        />
+
+    <ImageButton
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:visibility="gone"
+        android:src="@drawable/new_filter_funnel"
+        android:tint="@color/white"
+        android:background="?selectableItemBackgroundBorderless"
+        android:id="@+id/filterBtn"/>
+
+  </LinearLayout>
+
+  <androidx.recyclerview.widget.RecyclerView
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/transactionHistoryHeaderLay"
+      app:layout_constraintBottom_toBottomOf="parent"
+      android:id="@+id/recyclerView"
+      android:fadingEdgeLength="24dp"
+      android:fadingEdge="vertical"
+      android:paddingHorizontal="22dp"
+      tools:listitem="@layout/item_transaction_history"
+      android:orientation="vertical"
+      app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+      android:requiresFadingEdge="vertical"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

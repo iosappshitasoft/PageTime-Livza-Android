@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_marginBottom="24dp"
+    android:layout_height="wrap_content">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/userImage"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_gravity="top"
+        android:layout_marginStart="10dp"
+        android:adjustViewBounds="true"
+        android:scaleType="centerCrop"
+        android:src="@mipmap/ic_launcher"
+        android:visibility="gone"
+        app:riv_corner_radius="65dp"
+        app:riv_mutate_background="true" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="16dp"
+        android:layout_toEndOf="@+id/userImage"
+        android:background="@drawable/new_chat_receive_bg"
+        android:gravity="center_vertical"
+        android:minWidth="100dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/txtMessage"
+            android:textColor="@color/white"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.5"
+            android:autoLink="all"
+            android:clickable="true"
+            android:lineSpacingExtra="5dp"
+            android:text="helow"
+            android:textColorLink="@color/colorPrimary"
+            android:textSize="@dimen/text_medium"
+            android:textStyle="normal" />
+
+        <TextView
+            android:id="@+id/txtChatTime"
+            style="@style/TextSecondaryLight"
+            android:textColor="@color/white"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:text="00:00"
+            android:textSize="@dimen/text_small" />
+
+        <ImageView
+            android:id="@+id/translatebtn"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:padding="2dp"
+            android:layout_weight="0.5"
+            android:layout_gravity="end|center_vertical"
+            android:src="@drawable/chat_translate"
+            android:tint="@color/colorPrimary"
+            android:text="@string/translate"
+            android:textColor="@color/colorPrimary"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

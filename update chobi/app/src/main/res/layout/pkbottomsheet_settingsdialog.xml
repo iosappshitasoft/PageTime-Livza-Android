@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/colorBlack">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="5dp"
+        android:layout_gravity="center"
+        android:gravity="center">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="Settings"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/text_medium"
+            android:textStyle="bold"
+            android:layout_weight="1" />
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/pkimg_settings"
+            android:padding="10dp"
+            android:layout_gravity=""/>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="@color/colorTransparentWhite"
+        android:layout_margin="10dp"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        app:cardBackgroundColor="@color/backgroundTrans"
+        android:id="@+id/cv1"
+        android:layout_marginTop="20dp"
+        android:layout_marginLeft="40dp"
+        android:layout_marginRight="40dp"
+        android:layout_weight="1"
+        app:cardUseCompatPadding="true"
+        app:cardCornerRadius="10dp">
+
+        <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/cohostView"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="20dp">
+
+            <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ToggleMicrophoneButton
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:layout_margin="10dp"
+                android:id="@+id/toggleMic"/>
+
+            <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ToggleCameraButton
+                android:layout_width="30dp"
+                android:layout_gravity="center"
+                android:layout_margin="10dp"
+                android:layout_height="30dp"
+                android:id="@+id/enableCamera"/>
+
+
+            <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.SwitchCameraButton
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:layout_margin="10dp"
+                android:id="@+id/switchCamera"/>
+        </LinearLayout>
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/userProfileImageNew"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:adjustViewBounds="true"
+            android:cropToPadding="false"
+            android:padding="3dp"
+            android:layout_gravity="center"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            android:visibility="visible"
+            app:riv_mutate_background="true"
+            app:riv_border_color="@color/white"
+            app:riv_border_width="2dp"
+            app:riv_oval="true" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="you will connect using audio only"
+        android:textAlignment="center"
+        android:textColor="@color/colorWhite"
+        android:textSize="@dimen/text_medium"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp"
+        android:layout_marginTop="5dp"/>
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:text="Save"
+        android:textAlignment="center"
+        android:textColor="@color/colorWhite"
+        android:textSize="@dimen/text_medium"
+        android:textStyle="bold"
+        android:layout_margin="10dp"
+        android:background="@drawable/mls_bg_gray"/>
+
+
+
+</LinearLayout>

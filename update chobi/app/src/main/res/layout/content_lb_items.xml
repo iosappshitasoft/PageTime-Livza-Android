@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/itemLay"
+    android:layoutDirection="locale"
+    android:padding="2dp"
+    android:layout_marginBottom="7dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:id="@+id/rankLay"
+        app:layout_constraintEnd_toStartOf="@id/mcv"
+        app:layout_constraintBottom_toBottomOf="parent">
+        <ImageView
+            android:id="@+id/rankBadge"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:visibility="gone"
+            android:src="@drawable/rank_badge"/>
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layoutDirection="locale"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/rankTV"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:fontFamily="@font/font_light"
+            android:gravity="center"
+            android:text="0"
+            android:textColor="@color/colorGreyscaleText"
+            android:textSize="14sp"
+            android:visibility="visible" />
+
+    </RelativeLayout>
+
+    </RelativeLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:id="@+id/mcv"
+        app:layout_constraintStart_toEndOf="@id/rankLay"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layoutDirection="ltr"
+                >
+
+
+
+                <FrameLayout
+                    android:id="@+id/frame"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_margin="@dimen/_8sdp"
+                    android:layout_marginEnd="12dp">
+
+                    <!-- SVGA Animation (Background / Effect) -->
+                    <com.opensource.svgaplayer.SVGAImageView
+                        android:id="@+id/svgaImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop" />
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:id="@+id/profilePic"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_centerInParent="true"
+                        android:layout_marginBottom="2dp"
+                        android:elevation="0dp"
+                        android:layout_gravity="center"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/filter_sample_image"
+                        app:riv_border_width="1dp"
+                        app:riv_border_color="@color/colorGreyscaleBorder"
+                        app:riv_corner_radius="30dp" />
+
+                </FrameLayout>
+
+
+
+
+                <View
+                    android:id="@+id/img_view"
+                    android:layout_width="80dp"
+                    android:layout_height="5dp"
+                    android:layout_centerInParent="true" />
+
+                <ImageView
+                    android:layout_height="80dp"
+                    android:layout_width="80dp"
+                    android:id="@+id/badgeIv"
+                    android:scaleType="fitXY"
+                    android:visibility="gone"
+                    android:src="@drawable/bronze"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:id="@+id/verified"
+                    android:scaleType="fitXY"
+                    android:visibility="gone"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_verified"
+                    android:layout_centerHorizontal="true"
+                    android:layout_below="@id/frame"/>
+
+                <ImageView
+                    android:layout_width="43dp"
+                    android:id="@+id/isLive"
+                    android:scaleType="fitXY"
+                    android:visibility="gone"
+                    android:layout_height="43dp"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/live_frame_new"/>
+
+
+            </RelativeLayout>
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="User Name"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:textSize="@dimen/text_normal"
+                android:textDirection="locale"
+                android:textColor="@color/colorGreyscaleText"
+                android:fontFamily="@font/font_light"
+                android:layout_gravity="center"
+                android:id="@+id/userNameTV"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center|end">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="0k"
+                    android:layout_marginEnd="25dp"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="@color/colorGreyscaleText"
+                    android:fontFamily="@font/font_light"
+                    android:id="@+id/pointsTV"/>
+            </LinearLayout>
+
+
+
+        </LinearLayout>
+
+
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

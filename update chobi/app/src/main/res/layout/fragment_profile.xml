@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#181A20"
+    android:id="@+id/parentLay"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#181A20"
+        android:layout_marginTop="30dp"
+        app:layout_constraintTop_toTopOf="parent"
+        android:clipChildren="false"
+        android:fitsSystemWindows="false"
+        android:stateListAnimator="@null"
+        android:visibility="visible">
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:fitsSystemWindows="false"
+            android:layout_marginBottom="24dp"
+            app:contentScrim="@android:color/transparent"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+            app:titleEnabled="false">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fitsSystemWindows="true"
+                android:orientation="vertical"
+                app:layout_collapseMode="parallax">
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="24dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:paddingVertical="10dp"
+                    android:gravity="center"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:id="@+id/topLay">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/level_tb"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/findFriends"
+                        android:visibility="gone"
+                        android:background="?selectableItemBackgroundBorderless"/>
+
+                    <View
+                        android:layout_width="28dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_height="0dp"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="userName"
+                        android:layout_gravity="center"
+                        android:textSize="22sp"
+                        android:layout_marginStart="16dp"
+                        android:textAlignment="center"
+                        android:singleLine="true"
+                        android:layout_weight="1"
+                        android:id="@+id/headerUserName"/>
+
+                    <ImageButton
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/insta"
+                        android:scaleType="centerCrop"
+                        android:layout_gravity="center"
+                        android:visibility="invisible"
+                        android:padding="2dp"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:layout_marginStart="16dp"
+                        android:id="@+id/eyeIcon"/>
+                    <ImageView
+                        android:id="@+id/drakandlite"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:visibility="visible"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/mmm"/>
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:padding="3dp"
+                        android:layout_marginStart="16dp"
+                        android:src="@drawable/new_category"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/category"
+                        android:tint="@color/gray"
+                        android:background="?selectableItemBackgroundBorderless"/>
+
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:padding="3dp"
+                        android:layout_marginStart="16dp"
+                        android:src="@drawable/sunshine"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/btnThemeToggle"
+                        android:visibility="gone"
+                        android:tint="?android:attr/textColorPrimary"
+                        android:background="?selectableItemBackgroundBorderless"/>
+
+                </LinearLayout>
+
+                <com.google.android.material.chip.Chip
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/edit"
+                    app:chipCornerRadius="100dp"
+                    app:chipStrokeColor="@color/colorPrimary"
+                    app:chipStrokeWidth="2dp"
+                    app:chipSurfaceColor="@android:color/transparent"
+                    app:elevation="0dp"
+                    android:textColor="@color/colorPrimary"
+                    android:textStyle="bold"
+                    android:id="@+id/btnEdit"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:paddingHorizontal="16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/topLay"
+                    android:layout_marginEnd="24dp"
+                    android:layout_marginTop="14dp"
+                    android:paddingVertical="6dp"/>
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/profileImage"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintStart_toStartOf="@id/svgaImage"
+                    app:layout_constraintEnd_toEndOf="@id/svgaImage"
+                    app:layout_constraintTop_toTopOf="@id/svgaImage"
+                    app:layout_constraintBottom_toBottomOf="@id/svgaImage"
+                    android:src="@mipmap/ic_launcher"
+                    app:riv_corner_radius="50dp" />
+
+
+
+                <ImageView
+                    android:id="@+id/img_crown_rank"
+                    android:layout_width="200dp"
+                    android:layout_height="210dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/btnEdit"
+                    android:src="@drawable/level_40"
+                    android:visibility="invisible" />
+
+
+                <com.opensource.svgaplayer.SVGAImageView
+                    android:id="@+id/svgaImage"
+                    android:layout_width="200dp"
+                    android:layout_height="210dp"
+                    android:visibility="visible"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/btnEdit" />
+
+
+
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    app:cardBackgroundColor="@color/colorPrimary"
+                    app:cardCornerRadius="5dp"
+                    app:layout_constraintEnd_toEndOf="@id/profileImage"
+                    app:layout_constraintBottom_toBottomOf="@id/profileImage"
+                    app:cardElevation="0dp"
+                    android:id="@+id/uploadImage"
+                    app:layout_anchor="@id/profileImage"
+                    app:layout_anchorGravity="bottom|end">
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="16dp"
+                        android:layout_margin="6dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/new_edit_pencil" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.cashgate.chobi.Zego.GoldenTextview
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="User Name"
+                    android:textSize="20sp"
+                    android:layout_marginHorizontal="24dp"
+                    android:textColor="@color/colorWhite"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/img_crown_rank"
+                    android:layout_marginTop="65dp"
+                    android:textStyle="bold"
+                    android:id="@+id/userName"/>
+
+                <com.cashgate.chobi.Zego.GoldenTextview
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="User Name"
+                    android:id="@+id/userDetails"
+                    android:textSize="14sp"
+                    android:textAlignment="center"
+                    android:textColor="@color/colorWhite"
+                    android:layout_marginHorizontal="24dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/userName"
+                    android:layout_marginTop="8dp"/>
+
+                <com.cashgate.chobi.Zego.GoldenTextview
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="User Name"
+                    android:id="@+id/bioLink"
+                    android:visibility="gone"
+                    android:drawablePadding="8dp"
+                    android:drawableStart="@drawable/link"
+                    android:textAlignment="center"
+                    android:textSize="14sp"
+                    android:layout_marginHorizontal="24dp"
+                    android:textColor="@color/colorWhite"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/userDetails"
+                    android:layout_marginTop="8dp"/>
+
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:id="@+id/profileMessageLay"
+                    android:layout_width="wrap_content"
+                    android:layout_gravity="center"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/bioLink"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp">
+
+
+                    <ImageButton
+                        android:layout_width="36dp"
+                        android:visibility="gone"
+                        android:layout_height="36dp"
+                        android:src="@drawable/facebook"
+                        android:scaleType="centerCrop"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:id="@+id/btnFB"/>
+
+                    <ImageButton
+                        android:layout_width="36dp"
+                        android:visibility="gone"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="12dp"
+                        android:src="@drawable/instagram"
+                        android:scaleType="centerCrop"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:id="@+id/btnInsta"/>
+                    <ImageButton
+                        android:layout_width="36dp"
+                        android:visibility="gone"
+                        android:layout_height="36dp"
+                        android:src="@drawable/snapchat"
+                        android:scaleType="centerCrop"
+                        android:layout_marginStart="12dp"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:id="@+id/btnSnapChat"/>
+
+
+
+                </LinearLayout>
+
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:id="@+id/countsLay"
+                    android:layout_marginHorizontal="24dp"
+                    app:layout_constraintTop_toBottomOf="@id/profileMessageLay"
+                    android:layout_marginTop="30dp">
+
+                    <com.cashgate.chobi.LabeledCountTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:numberText="00"
+                        android:id="@+id/followers"
+                        app:labelText="@string/followers"
+                        app:numberTextColor="#FFFFFF"
+                        app:labelTextColor="#D3D3D3" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="#35383F"
+                        android:layout_marginHorizontal="8dp"/>
+                    <com.cashgate.chobi.LabeledCountTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:numberText="00"
+                        android:id="@+id/followings"
+                        app:labelText="@string/following"
+                        android:layout_weight="1"
+                        app:numberTextColor="#FFFFFF"
+                        app:labelTextColor="#D3D3D3" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="#35383F"
+                        android:layout_marginHorizontal="8dp"/>
+                    <com.cashgate.chobi.LabeledCountTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:numberText="00"
+                        app:labelText="@string/likes"
+                        android:id="@+id/likes"
+                        android:layout_weight="1.5"
+                        app:numberTextColor="#FFFFFF"
+                        app:labelTextColor="#D3D3D3" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="#35383F"
+                        android:layout_marginHorizontal="8dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/share"
+                        android:textSize="14sp"
+                        android:layout_weight="1.5"
+                        android:gravity="center"
+                        android:id="@+id/btnShare"
+                        android:layout_gravity="center"
+                        android:drawableTop="@drawable/new_share"
+                        android:drawablePadding="8dp"/>
+
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:background="@color/surface_color"
+            android:layout_height="wrap_content">
+
+
+
+            <com.google.android.material.divider.MaterialDivider
+                android:id="@+id/tabDivider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:dividerThickness="2dp"
+                android:layout_marginHorizontal="24dp"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_alignParentBottom="true"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:dividerColor="#35383F"
+                app:layout_constraintBottom_toBottomOf="@id/tabLayout"/>
+
+            <com.google.android.material.tabs.TabLayout
+                android:layout_width="match_parent"
+                android:id="@+id/tabLayout"
+                style="@style/ProfileTabLayout"
+                android:layout_height="?actionBarSize"
+                app:tabIndicatorColor="@color/colorPrimary"
+                app:tabMode="fixed"
+                app:tabRippleColor="@null"
+                app:tabIndicatorHeight="4dp"
+                android:layout_marginHorizontal="24dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:background="@android:color/transparent"/>
+        </RelativeLayout>
+
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+
+    <LinearLayout
+        android:id="@+id/contentLay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/appBarLay"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="14dp"
+        android:fillViewport="true"
+        android:nestedScrollingEnabled="false"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp"
+            android:clipToPadding="false"
+            android:orientation="horizontal" />
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:theme="@style/CircularProgress" />
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

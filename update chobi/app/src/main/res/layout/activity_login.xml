@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBlack"
+    android:fitsSystemWindows="true">
+
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:scaleType="centerCrop"
+        android:src="@drawable/loginscreen_bg" />
+
+    <TextureView
+        android:id="@+id/textureView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/colorVideoOpacity"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/iconAppLogo"
+        android:layout_width="400dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="40dp"
+        android:layout_gravity="center|top"
+        android:src="@drawable/app_logo_white" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="120dp"
+        android:orientation="vertical">
+
+
+        <TextView
+            style="@style/TextWhiteBold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="10dp"
+            android:lines="2"
+            android:text="@string/snap_and_share"
+            android:textSize="@dimen/text_header" />
+
+
+        <!--<Button
+            android:id="@+id/btnMobile"
+            style="@style/ButtonOutlineWhite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="5dp"
+            android:padding="10dp"
+            android:text="@string/login_with_mobile"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/text_medium" />-->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAws"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/font_regular"
+            android:letterSpacing="0"
+            android:text="@string/login_with_whatsapp"
+            android:textAllCaps="false"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/text_normal"
+            android:visibility="visible"
+            app:cornerRadius="5dp"
+            app:rippleColor="@color/colorWhite"
+            app:strokeColor="@color/colorWhite" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGoogle"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/font_regular"
+            android:letterSpacing="0"
+            android:text="@string/login_with_google"
+            android:textAllCaps="false"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/text_normal"
+            android:visibility="visible"
+            app:cornerRadius="5dp"
+            app:rippleColor="@color/colorWhite"
+            app:strokeColor="@color/colorWhite" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMobile"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/font_regular"
+            android:insetTop="0dp"
+            android:letterSpacing="0"
+            android:text="@string/login_with_mobile"
+            android:textAllCaps="false"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/text_normal"
+            android:visibility="visible"
+            app:cornerRadius="5dp"
+            app:rippleColor="@color/colorWhite"
+            app:strokeColor="@color/colorWhite" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInsta"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/font_regular"
+            android:insetTop="0dp"
+            android:letterSpacing="0"
+            android:text="Login with Instagram"
+            android:textAllCaps="false"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/text_normal"
+            android:visibility="gone"
+            app:cornerRadius="5dp"
+            app:rippleColor="@color/colorWhite"
+            app:strokeColor="@color/colorWhite" />
+
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="5dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/mcheckbox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/colorWhite"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:shadowColor="@color/colorPrimary" />
+
+        <TextView
+            android:id="@+id/txtTerms"
+            style="@style/TextWhiteLight"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="5dp"
+            android:text="@string/terms_and_conditions_des"
+            android:textSize="@dimen/text_small"
+            android:visibility="visible" />
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="@style/CircularProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+</FrameLayout>

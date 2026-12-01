@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:wheel="http://schemas.android.com/tools"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_marginBottom="24dp"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/gif_sent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:gravity="start"
+        android:orientation="vertical"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <RelativeLayout
+            android:layout_width="170dp"
+            android:layout_height="170dp"
+            android:background="@drawable/new_chat_sent_bg">
+
+            <FrameLayout
+                android:id="@+id/imageLay"
+                android:layout_width="170dp"
+
+                android:layout_height="140dp">
+                <androidx.cardview.widget.CardView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp">
+
+                    <ImageView
+                        android:id="@+id/gifImage"
+                        android:layout_width="160dp"
+                        android:layout_height="140dp"
+                        android:background="@android:color/transparent"
+                        android:scaleType="centerCrop"
+                        app:riv_mutate_background="true" />
+                </androidx.cardview.widget.CardView>
+
+                <RelativeLayout
+                    android:id="@+id/uploadLay"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:layout_gravity="center"
+                    android:backgroundTint="#80FFFFFF">
+
+                    <ImageView
+                        android:id="@+id/btnUpload"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/upload" />
+
+                    <com.cashgate.chobi.external.ProgressWheel
+                        android:id="@+id/uploadProgress"
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:layout_centerInParent="true"
+                        android:visibility="visible"
+                        wheel:matProg_barColor="@color/white"
+                        wheel:matProg_barWidth="2dp"
+                        wheel:matProg_rimColor="#40FFFFFF"
+                        wheel:matProg_rimWidth="2dp" />
+
+                </RelativeLayout>
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentBottom="true"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:id="@+id/txtChatTime"
+                    android:textColor="@color/white"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="11:40"
+                    android:textSize="@dimen/text_small" />
+
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/userImage"
+            android:layout_width="25dp"
+            android:translationY="-15dp"
+            android:layout_height="25dp"
+            android:layout_gravity="center_vertical|end"
+            android:layout_marginEnd="10dp"
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            android:visibility="gone"
+            app:riv_corner_radius="65dp"
+            app:riv_mutate_background="true" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

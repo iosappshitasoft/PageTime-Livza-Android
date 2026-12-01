@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingTop="8dp"
+    android:paddingHorizontal="16dp"
+    android:background="@color/surface_color">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        android:id="@+id/toolbar"
+        android:layout_marginTop="25dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/rounded_back_white"
+            android:background="?selectableItemBackgroundBorderless"
+            android:id="@+id/btnBack"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/withdraw"
+            android:textColor="@color/white"
+            android:textAlignment="center"
+            android:textSize="18sp"
+            android:id="@+id/txtTitle"
+            android:textStyle="bold"/>
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/new_copy"
+            android:id="@+id/btnSettings"
+            android:padding="10dp"
+            android:background="@drawable/curved_accent"
+            android:backgroundTint="#1AFFFFFF"/>
+
+    </LinearLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/adView"
+        android:paddingTop="24dp"
+        android:layout_below="@+id/toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="250dp"
+                android:layout_height="250dp"
+                android:layout_marginBottom="30dp"
+                android:adjustViewBounds="false"
+                android:src="@drawable/invite_friends"
+                android:visibility="visible" />
+
+
+            <TextView
+                style="@style/TextBlackRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="30dp"
+                android:gravity="center"
+                android:lineSpacingExtra="5dp"
+                android:textColor="@color/white"
+                android:lines="2"
+                android:text="@string/invite_friends_reward"
+                android:textSize="@dimen/text_normal" />
+
+            <TextView
+                android:id="@+id/txtGemsDesc"
+                style="@style/TextBlackRegular"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="30dp"
+                android:gravity="center"
+                android:textColor="#B3FFFFFF"
+                android:lineSpacingExtra="5dp"
+                android:text="@string/free_gems_content"
+                android:textSize="@dimen/text_small" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRefer"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:fontFamily="@font/font_regular"
+                android:letterSpacing="0"
+                android:text="@string/refer_your_friends"
+                android:textColor="@color/colorPrimary"
+                android:textAllCaps="false"
+                app:strokeColor="@color/colorPrimary"
+                app:strokeWidth="1dp"
+                android:visibility="visible"
+                android:insetTop="2dp"
+                android:insetBottom="2dp"
+                app:cornerRadius="@dimen/corner_radius"
+                app:rippleColor="@color/colorPrimary" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnWatchVideo"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="30dp"
+                android:fontFamily="@font/font_regular"
+                android:letterSpacing="0"
+                android:text="@string/watch_video"
+                android:textAllCaps="false"
+                android:textColor="@color/colorWhite"
+                app:rippleColor="@color/colorWhite"
+                app:cornerRadius="@dimen/corner_radius"
+                android:insetTop="2dp"
+                android:insetBottom="2dp"/>
+
+
+            <TextView
+                android:id="@+id/txtVideoTime"
+                style="@style/TextPrimaryLight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textColor="@android:color/holo_red_dark"
+                android:textSize="@dimen/text_normal"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <include android:id="@+id/adView" layout="@layout/layout_adview" />
+
+</RelativeLayout>

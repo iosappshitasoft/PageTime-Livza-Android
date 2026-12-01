@@ -1,0 +1,10 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Yellow circle background -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/background_viewers_border"/> <!-- yellow -->
+        </shape>
+    </item>
+
+    <!-- Game controller icon -->
+</layer-list>

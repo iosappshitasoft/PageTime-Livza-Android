@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minHeight="350dp"
+    android:background="@color/colorBlack"
+    android:layoutDirection="locale"
+    tools:context=".Zego.pkbattle.activity.LeaderBoardActivity">
+
+    <ImageView
+        android:id="@+id/imageView2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:alpha="0.5"
+        android:visibility="gone"
+        android:src="@drawable/lb_background" />
+
+    <LinearLayout
+        android:id="@+id/close"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:scaleType="centerCrop"
+            android:tint="@color/colorGreyscaleText"
+            android:src="@drawable/ic_close"
+            android:layout_margin="20dp" />
+
+    </LinearLayout>
+
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="?actionBarSize"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:visibility="gone"
+        android:id="@+id/toolbar">
+
+        <ImageButton
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/mls_icon_close"
+            android:tint="@color/black"
+            android:scaleType="centerInside"
+            android:background="@android:color/transparent"
+            android:id="@+id/back"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/txt_leaderboard"
+            android:textStyle="bold"
+            android:id="@+id/toolbar_title"
+            android:layout_gravity="center"
+            android:textAllCaps="true"
+            android:textSize="@dimen/text_medium_large"
+            android:textColor="#FF6F46"/>
+
+        <ImageButton
+            android:layout_width="?actionBarSize"
+            android:layout_height="?actionBarSize"
+            android:visibility="gone"
+            android:src="@drawable/lb_notification"
+            android:layout_gravity="end"
+            android:background="@android:color/transparent"
+            android:id="@+id/notification"/>
+
+    </androidx.appcompat.widget.Toolbar>
+
+    <View
+        android:layout_width="50dp"
+        android:layout_height="5dp"
+        android:background="@drawable/curved_accent"
+        android:backgroundTint="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="20dp"
+        android:visibility="gone"
+        android:alpha="0.6"/>
+
+    <RelativeLayout
+        android:id="@+id/page_type_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="36dp"
+        app:layout_constraintBottom_toTopOf="@+id/linearnew"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/progrssBar"
+        android:orientation="vertical">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="-2dp"
+            android:layout_marginEnd="25dp"
+            android:layout_marginStart="25dp"
+            android:layout_below="@id/page_type"
+            android:alpha="0.1"
+            android:background="#E9E7E7"/>
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/page_type"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:tabTextColor="@color/white"
+            android:background="@color/transparent"
+            app:tabSelectedTextColor="#9E9E9E"
+            app:tabIndicator="@drawable/selected_line"
+            app:tabTextAppearance="@style/CustomTabTextAppearance"
+            app:tabMode="scrollable"
+            app:tabPaddingStart="25dp"
+            app:tabPaddingEnd="25dp"
+            app:tabPaddingBottom="9dp"
+            app:tabGravity="center">
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/txt_gifters_ranking"
+                />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/txt_creators_ranking" />
+
+        </com.google.android.material.tabs.TabLayout>
+
+
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_marginTop="40dp"
+        android:id="@+id/linearnew"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/linear"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/page_type_layout">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioGroup
+                android:layout_weight="1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:id="@+id/lb_type"
+                android:weightSum="3"
+                android:orientation="horizontal"
+                android:layout_marginStart="15dp">
+                <RadioButton
+                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="37dp"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp"
+                    android:button="@null"
+                    android:background="@drawable/rb_selector"
+                    android:id="@+id/lb_hourly"
+                    android:layout_marginEnd="11dp"
+                    android:text="@string/txt_hourly"
+                    android:gravity="center"
+                    android:textColor="@color/colorGreyscaleText"
+                    android:fontFamily="@font/font_light"/>
+
+                <RadioButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="37dp"
+                    android:layout_weight="1"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp"
+                    android:button="@null"
+                    android:visibility="gone"
+                    android:background="@drawable/rb_selector"
+                    android:id="@+id/lb_today"
+                    android:text="@string/txt_daily"
+                    android:textColor="@color/colorGreyscaleText"
+                    android:layout_marginEnd="11dp"
+                    android:gravity="center"
+                    android:fontFamily="@font/font_light"
+                    />
+
+
+                <RadioButton
+                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="37dp"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp"
+                    android:visibility="gone"
+                    android:textColor="@color/colorGreyscaleText"
+                    android:checked="false"
+                    android:button="@null"
+                    android:background="@drawable/rb_selector"
+                    android:id="@+id/lb_week"
+                    android:layout_marginEnd="11dp"
+                    android:text="@string/txt_weekly"
+                    android:gravity="center"
+                    android:fontFamily="@font/font_light"/>
+
+
+                <RadioButton
+                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="37dp"
+                    android:paddingStart="15dp"
+                    android:checked="true"
+                    android:paddingEnd="15dp"
+                    android:textColor="@color/colorGreyscaleText"
+                    android:button="@null"
+                    android:background="@drawable/rb_selector"
+                    android:id="@+id/lb_month"
+                    android:text="@string/_10_days"
+                    android:gravity="center"
+                    android:visibility="visible"
+                    android:fontFamily="@font/font_light"/>
+
+            </RadioGroup>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="15dp"
+                android:layout_gravity="center"
+                android:id="@+id/resetTimerLay"
+                android:gravity="end|center_vertical"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/next_update"
+                    android:id="@+id/nextUpdateText"
+                    android:visibility="gone"
+                    android:textColor="@color/colorGreyscaleText"
+                    android:alpha="0.6"
+                    android:textSize="12dp"
+                    android:singleLine="true"
+                    android:padding="2dp"
+                    android:fontFamily="@font/font_light"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:00:00"
+                    android:background="@drawable/reset_timer_background"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:id="@+id/resetTimerTV"
+                    android:layout_marginTop="4dp"
+                    android:paddingTop="2dp"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:textColor="@color/colorTimerText"
+                    android:paddingBottom="2dp"
+                    android:fontFamily="@font/font_light"/>
+
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/linearnew"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            layout="@layout/layout_leader_board_new_changes"
+            android:visibility="gone"
+            android:id="@+id/lb_lay" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/leaderBoardRV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="100dp"
+            tools:listitem="@layout/content_lb_items" />
+
+    <!--    <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/leaderBoardRV"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="100dp"
+            tools:listitem="@layout/content_lb_items" /> this is also working fine-->
+
+
+    </LinearLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        android:id="@+id/progrssBar"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+    <!--
+    <?xml version="1.0" encoding="utf-8"?>
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:minHeight="350dp"
+        android:layoutDirection="locale"
+        tools:context=".Zego.pkbattle.activity.LeaderBoardActivity">
+
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:alpha="0.5"
+            android:visibility="gone"
+            android:src="@drawable/lb_background" />
+
+        <LinearLayout
+            android:id="@+id/close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:scaleType="centerCrop"
+                android:tint="@color/colorGreyscaleText"
+                android:src="@drawable/ic_close"
+                android:layout_margin="20dp" />
+
+        </LinearLayout>
+
+        <androidx.appcompat.widget.Toolbar
+            android:layout_width="match_parent"
+            android:layout_height="?actionBarSize"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:visibility="gone"
+            android:id="@+id/toolbar">
+
+            <ImageButton
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/mls_icon_close"
+                android:tint="@color/black"
+                android:scaleType="centerInside"
+                android:background="@android:color/transparent"
+                android:id="@+id/back"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/txt_leaderboard"
+                android:textStyle="bold"
+                android:id="@+id/toolbar_title"
+                android:layout_gravity="center"
+                android:textAllCaps="true"
+                android:textSize="@dimen/text_medium_large"
+                android:textColor="#FF6F46"/>
+
+            <ImageButton
+                android:layout_width="?actionBarSize"
+                android:layout_height="?actionBarSize"
+                android:visibility="gone"
+                android:src="@drawable/lb_notification"
+                android:layout_gravity="end"
+                android:background="@android:color/transparent"
+                android:id="@+id/notification"/>
+
+        </androidx.appcompat.widget.Toolbar>
+
+        <View
+            android:layout_width="50dp"
+            android:layout_height="5dp"
+            android:background="@drawable/curved_accent"
+            android:backgroundTint="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="20dp"
+            android:visibility="gone"
+            android:alpha="0.6"/>
+
+        <RelativeLayout
+            android:id="@+id/page_type_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="36dp"
+            app:layout_constraintBottom_toTopOf="@+id/lb_type"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/progrssBar"
+            android:orientation="vertical">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="-2dp"
+                android:layout_marginEnd="25dp"
+                android:layout_marginStart="25dp"
+                android:layout_below="@id/page_type"
+                android:alpha="0.1"
+                android:background="#E9E7E7"/>
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/page_type"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:tabTextColor="@color/white"
+                android:background="@color/transparent"
+                app:tabSelectedTextColor="#9E9E9E"
+                app:tabIndicator="@drawable/selected_line"
+                app:tabTextAppearance="@style/CustomTabTextAppearance"
+                app:tabMode="scrollable"
+                app:tabPaddingStart="25dp"
+                app:tabPaddingEnd="25dp"
+                app:tabPaddingBottom="9dp"
+                app:tabGravity="center">
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/txt_gifters_ranking"
+                    />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/txt_creators_ranking" />
+
+            </com.google.android.material.tabs.TabLayout>
+
+
+
+        </RelativeLayout>
+
+
+        <RadioGroup
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:id="@+id/lb_type"
+            android:layout_marginTop="40dp"
+            app:layout_constraintBottom_toTopOf="@+id/linear"
+            app:layout_constraintStart_toStartOf="parent"
+            android:weightSum="3"
+            app:layout_constraintTop_toBottomOf="@id/page_type_layout"
+            android:orientation="horizontal"
+            android:layout_marginStart="25dp"
+            >
+            <RadioButton
+                android:layout_weight="1"
+                android:layout_width="wrap_content"
+                android:layout_height="37dp"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:button="@null"
+                android:background="@drawable/rb_selector"
+                android:id="@+id/lb_hourly"
+                android:layout_marginEnd="11dp"
+                android:text="@string/txt_hourly"
+                android:gravity="center"
+                android:textColor="@color/colorGreyscaleText"
+                android:fontFamily="@font/font_light"/>
+
+            <RadioButton
+                android:layout_width="wrap_content"
+                android:layout_height="37dp"
+                android:layout_weight="1"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:button="@null"
+                android:visibility="gone"
+                android:background="@drawable/rb_selector"
+                android:id="@+id/lb_today"
+                android:text="@string/txt_daily"
+                android:textColor="@color/colorGreyscaleText"
+                android:layout_marginEnd="11dp"
+                android:gravity="center"
+                android:fontFamily="@font/font_light"
+                />
+
+
+            <RadioButton
+                android:layout_weight="1"
+                android:layout_width="wrap_content"
+                android:layout_height="37dp"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:visibility="gone"
+                android:textColor="@color/colorGreyscaleText"
+                android:checked="false"
+                android:button="@null"
+                android:background="@drawable/rb_selector"
+                android:id="@+id/lb_week"
+                android:layout_marginEnd="11dp"
+                android:text="@string/txt_weekly"
+                android:gravity="center"
+                android:fontFamily="@font/font_light"/>
+
+
+            <RadioButton
+                android:layout_weight="1"
+                android:layout_width="wrap_content"
+                android:layout_height="37dp"
+                android:paddingStart="15dp"
+                android:checked="true"
+                android:paddingEnd="15dp"
+                android:textColor="@color/colorGreyscaleText"
+                android:button="@null"
+                android:background="@drawable/rb_selector"
+                android:id="@+id/lb_month"
+                android:text="@string/_10_days"
+                android:gravity="center"
+                android:visibility="visible"
+                android:fontFamily="@font/font_light"/>
+
+        </RadioGroup>
+
+        <LinearLayout
+            android:id="@+id/linear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/lb_type"
+            android:layout_marginTop="15dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <include
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                layout="@layout/layout_leader_board_new"
+                android:visibility="gone"
+                android:id="@+id/lb_lay" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/leaderBoardRV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:layout_weight="1"
+                android:translationY="-25dp"
+                tools:listitem="@layout/content_lb_items" />
+
+
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/toolbar"
+            android:id="@+id/progrssBar"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="@id/lb_type"
+            app:layout_constraintBottom_toBottomOf="@id/lb_type"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="25dp"
+            android:id="@+id/resetTimerLay"
+            android:gravity="end|center_vertical"
+            app:layout_constraintStart_toEndOf="@id/lb_type"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/next_update"
+                android:id="@+id/nextUpdateText"
+                android:visibility="gone"
+                android:textColor="@color/colorGreyscaleText"
+                android:alpha="0.6"
+                android:textSize="12dp"
+                android:singleLine="true"
+                android:padding="2dp"
+                android:fontFamily="@font/font_light"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00:00:00"
+                android:background="@drawable/reset_timer_background"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:id="@+id/resetTimerTV"
+                android:layout_marginTop="4dp"
+                android:paddingTop="2dp"
+                android:gravity="center"
+                android:visibility="gone"
+                android:textColor="@color/colorTimerText"
+                android:paddingBottom="2dp"
+                android:fontFamily="@font/font_light"/>
+
+        </LinearLayout>
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    -->

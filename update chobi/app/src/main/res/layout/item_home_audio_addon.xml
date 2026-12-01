@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorBlack"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Card container -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cvRoot"
+        android:layout_width="match_parent"
+        android:layout_height="230dp"
+        android:layout_margin="8dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="5dp"
+        app:strokeColor="@color/shimmerBackgroundColor"
+        app:strokeWidth="0.5dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <RelativeLayout
+            android:id="@+id/parentLay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/primary_background_color">
+
+            <!-- Stream thumbnail -->
+            <ImageView
+                android:id="@+id/imageThumbnail"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/logo" />
+
+            <!-- Live badge -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtLive"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/rounded_square_semi_transparent"
+                android:backgroundTint="@color/colorPrimary"
+                android:fontFamily="@font/font_regular"
+                android:gravity="center"
+                android:maxLines="1"
+                android:padding="4dp"
+                android:text="@string/live"
+                android:textColor="@color/colorWhite"
+                android:textSize="10sp"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentTop="true"/>
+
+            <!-- View count -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtViewCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:layout_alignParentEnd="true"
+                android:background="@drawable/rounded_square_semi_transparent"
+                android:drawableStart="@drawable/ic_live_count"
+                android:gravity="center"
+                android:maxLines="1"
+                android:padding="3dp"
+                android:text="0"
+                android:textColor="@color/colorWhite"
+                android:textSize="10sp"
+                android:fontFamily="@font/font_regular"/>
+
+            <!-- Container for title and other details -->
+            <LinearLayout
+                android:id="@+id/container_streamDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:orientation="vertical"
+                android:background="@color/transparentBG"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="8dp">
+
+                <!-- Stream title -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:visibility="gone"
+                    android:text="Stream Title"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="@dimen/text_size_medium"
+                    android:fontFamily="@font/font_regular"/>
+            </LinearLayout>
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- User info below the card -->
+    <LinearLayout
+        android:id="@+id/userInfoLay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/cvRoot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtUserName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="username"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/text_medium"
+            android:fontFamily="@font/font_regular"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <ImageView
+            android:id="@+id/verified"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="4dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_verified"
+            android:visibility="gone"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

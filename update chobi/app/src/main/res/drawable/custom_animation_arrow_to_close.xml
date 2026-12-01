@@ -1,0 +1,29 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:name="vector"
+            android:width="24dp"
+            android:height="24dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24"
+            android:autoMirrored="true">
+            <path
+                android:name="path"
+                android:fillColor="#ffffff"
+                android:pathData="M 6.23 20.23 L 8 22 L 18 12 L 8 2 L 6.23 3.77 L 14.46 12 Z" />
+        </vector>
+    </aapt:attr>
+    <target android:name="path">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="300"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="pathData"
+                android:startOffset="200"
+                android:valueFrom="M 6.23 20.23 L 8.287 18.172 L 10.345 16.115 L 12.373 14.087 L 13.069 13.391 L 13.764 12.696 L 14.46 12 L 13.774 11.314 L 13.088 10.628 L 12.402 9.943 L 10.345 7.885 L 8.287 5.827 L 6.23 3.77 L 8 2 L 18 12 L 8 22 L 6.23 20.23"
+                android:valueTo="M 6.41 19 L 8.273 17.137 L 10.137 15.273 L 12 13.41 L 17.59 19 L 19 17.59 L 13.41 12 L 19 6.41 L 17.59 5 L 12 10.59 L 10.137 8.727 L 8.273 6.863 L 6.41 5 L 5 6.41 L 10.59 12 L 5 17.59 L 6.41 19"
+                android:valueType="pathType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@drawable/bottom_sheet_white_bg"
+    android:layout_height="wrap_content"
+    android:paddingVertical="24dp"
+    android:paddingHorizontal="16dp"
+    android:backgroundTint="@color/surface_color">
+
+
+    <View
+        android:layout_width="38dp"
+        android:layout_height="4dp"
+        android:background="@drawable/curved_accent"
+        android:alpha="0.3"
+        android:id="@+id/divider1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_gravity="center"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/suggested_creators"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/divider1"
+        android:paddingVertical="24dp"
+        android:textColor="@color/white"
+        android:id="@+id/title"
+        style="@style/TextBlackRegular"
+        android:layout_gravity="center"/>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:dividerThickness="2dp"
+        app:dividerColor="#35383F"
+        android:id="@+id/divider2"/>
+
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/divider2"
+        android:padding="24dp"
+        android:layout_marginTop="24dp"
+        android:id="@+id/forYouTipsLay"
+        android:background="@drawable/gradient_bg">
+
+        <ImageView
+            android:layout_width="90dp"
+            android:scaleType="centerCrop"
+            android:layout_height="90dp"
+            android:src="@drawable/isolation_mode"
+            android:layout_gravity="end"/>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="40dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="What’s in it for you"
+                android:textSize="18sp"
+                android:textColor="@color/white"
+                android:drawableStart="@drawable/lamp_light"
+                android:drawableTint="@color/white"
+                android:drawablePadding="4dp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:paddingHorizontal="4dp"
+                android:text="Get to know like-minded creator"
+                android:drawableStart="@drawable/dot"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/white"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:paddingHorizontal="4dp"
+                android:text="Reach a wide audience"
+                android:drawableStart="@drawable/dot"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/white"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:paddingHorizontal="4dp"
+                android:text="Create more attractive LIVE content"
+                android:drawableStart="@drawable/dot"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/white"/>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="?actionBarSize"
+        android:drawableStart="@drawable/new_search_home"
+        app:layout_constraintTop_toBottomOf="@id/forYouTipsLay"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone"
+        android:background="@drawable/mls_rounded_curve_bg_dark"
+        android:paddingHorizontal="16dp"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="#1F222A"
+        android:drawableTint="#757575"
+        android:drawablePadding="12dp"
+        android:hint="@string/search"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textColorHint="#757575"
+        android:id="@+id/searchBox"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchBox"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:id="@+id/userRecyclerview"
+        tools:listitem="@layout/new_live_userlist_content"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        android:orientation="vertical"
+        android:fadingEdgeLength="24dp"
+        tools:itemCount="4"
+        android:fadingEdge="vertical"
+        android:requiresFadingEdge="vertical"
+        android:layout_marginTop="24dp"/>
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchBox"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:id="@+id/nullLay"
+        android:layout_marginVertical="60dp">
+
+        <ImageView
+            android:layout_width="?actionBarSize"
+            android:layout_height="?actionBarSize"
+            android:tint="#757575"
+            android:src="@drawable/new_viewers_count"/>
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/nullTxt"
+            android:textColor="@color/white"
+            android:text="@string/no_creators_found"
+            android:textSize="18sp"
+            android:layout_marginTop="12dp"
+            />
+
+
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

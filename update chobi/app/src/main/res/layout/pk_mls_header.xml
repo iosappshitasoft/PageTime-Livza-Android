@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:id="@+id/headerLay"
+    android:gravity="center"
+    android:layout_marginHorizontal="16dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_weight="1">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:orientation="horizontal"
+            android:layout_weight="1"
+            android:layout_gravity="start|center_vertical"
+            android:gravity="start">
+
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/userProfileImageNew"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:adjustViewBounds="true"
+                    android:cropToPadding="false"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/ic_launcher"
+                    android:visibility="visible"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true"
+                    app:riv_mutate_background="true"
+                    app:riv_border_width="0dp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    app:riv_border_color="@color/white"
+                    app:riv_oval="true" />
+
+                <com.opensource.svgaplayer.SVGAImageView
+                    android:id="@+id/hadersvgaImage"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:visibility="visible"/>
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="12dp"
+                android:gravity="center"
+                android:layout_gravity="center">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new"
+                        style="@style/TextWhiteRegular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:text="النص باللغة العربية"
+                        android:background="@android:color/transparent"
+                        android:layout_gravity="center"
+                        android:gravity="start|center_vertical"
+                        android:textAlignment="viewStart"
+                        android:singleLine="true"
+                        android:maxLength="20"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_verified"
+                        android:visibility="gone"
+                        android:layout_marginStart="2dp"
+                        android:layout_gravity="center_vertical"
+                        android:id="@+id/verified"
+                        />
+
+
+                </LinearLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_gravity="start"
+                    android:layout_marginEnd="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+
+                    <ProgressBar
+                        android:id="@+id/likepBar"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:visibility="gone"
+                        android:progressTint="@color/colorPrimary"
+                        android:indeterminateTint="@color/colorPrimary"
+                        android:max="100"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/pBarLottie"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="25dp"
+                        android:visibility="gone"
+                        android:layout_height="25dp"
+                        app:lottie_fileName="heart.json"
+                        android:scaleType="centerCrop"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:id="@+id/pBarLottie"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="visible"
+                    android:id="@+id/linear_seat_host_bottom_diamond">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:padding="2dp"
+                        android:src="@drawable/diamond"/>
+
+                    <TextView
+                        android:id="@+id/tv_diamond"
+                        android:fontFamily="@font/font_regular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:text="0"
+                        android:layout_weight="1"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="4dp"
+                        android:gravity="center"
+                        android:textDirection="locale"
+                        android:textAlignment="textStart"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_small" />
+                </LinearLayout>
+
+                
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/follow"
+                android:textSize="12sp"
+                android:textColor="@color/white"
+                app:elevation="0dp"
+                android:textStyle="bold"
+                android:layout_gravity="center"
+                android:textAllCaps="false"
+                android:background="@drawable/curved_accent"
+                android:id="@+id/hostFollow"
+                app:cornerRadius="?actionBarSize"
+                android:visibility="gone"
+                android:paddingVertical="6dp"
+                android:backgroundTint="@color/colorPrimary"
+                android:paddingHorizontal="16dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_viewers"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                tools:listitem="@layout/item_viewers"
+                tools:itemCount="3"
+                app:stackFromEnd="true"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:orientation="horizontal"
+                android:scrollbars="none"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_marginEnd="12dp"
+                android:paddingHorizontal="8dp"
+                android:backgroundTint="#9935383F"
+                android:paddingVertical="6dp"
+                android:background="?selectableItemBackground"
+                android:id="@+id/textView_Viewerscount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:textSize="12sp"
+                android:drawablePadding="4dp"
+                android:textStyle="bold"
+                android:drawableStart="@drawable/new_viewers_count"
+                android:text="0"
+                android:textColor="@color/white" />
+
+
+        </LinearLayout>
+        <ImageButton
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/pkimg_timer"
+            android:background="?selectableItemBackgroundBorderless"
+            android:id="@+id/rankingHour"
+            android:visibility="gone"
+            android:layout_marginEnd="12dp"
+            android:layout_gravity="center"/>
+        <ImageButton
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/pkimg_leaderboard"
+            android:background="?selectableItemBackgroundBorderless"
+            android:id="@+id/ranking"
+            android:tint="@color/colorPrimary"
+            android:layout_gravity="center"/>
+
+        <ImageView
+            android:id="@+id/img_close_"
+            android:layout_width="18dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:layout_marginStart="12dp"
+            android:src="@drawable/mls_icon_close"
+            android:tint="@color/white"
+            android:visibility="visible" />
+
+        <com.cashgate.chobi.Zego.pkbattle.internal.utils.BeautyButton
+            android:id="@+id/call_beauty_btn"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:tint="@color/call_red"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+    <!--in design for viewer it is out the black layout-->
+    <ImageView
+        android:id="@+id/img_close_viewer"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:padding="5dp"
+        android:layout_gravity="center"
+        android:src="@drawable/pkimg_close"
+        android:layout_margin="3dp"
+        android:visibility="gone"/>
+</LinearLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="6dp" />
+            <gradient
+                android:angle="0"
+                android:endColor="#14E1E4"
+                android:centerColor="#0E22E7"
+                android:startColor="#A723F3"
+                android:type="linear" />
+            <size
+                android:width="22dp"
+                android:height="22dp" />
+        </shape>
+    </item>
+    <item
+        android:bottom="4dp"
+        android:drawable="@drawable/ic_ready_live_check"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp" />
+</layer-list>

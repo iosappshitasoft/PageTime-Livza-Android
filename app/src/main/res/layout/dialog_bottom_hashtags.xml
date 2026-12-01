@@ -1,0 +1,62 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBg"
+    android:clickable="true"
+    app:cardCornerRadius="5dp"
+    android:elevation="5dp"
+    android:focusable="true">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="10dp"
+            android:paddingTop="10dp">
+
+            <View
+                android:layout_width="50dp"
+                android:layout_height="5dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/rounded_solid_white"
+                android:backgroundTint="@color/colorDivider"
+                android:padding="15dp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/TextPrimaryRegular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:ellipsize="end"
+                android:text="@string/hashtags"
+                android:textSize="@dimen/text_large_medium" />
+
+            <com.app.pagetime.external.hashtagview.HashtagView
+                android:id="@+id/bottomHashTagView"
+                style="@style/HashtagView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_marginStart="@dimen/activity_horizontal_margin"
+                android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                app:rowGravity="left"
+                app:rowMargin="5dp"
+                app:tagBackground="@drawable/rounded_square_primary"
+                app:tagMargin="5dp"
+                app:tagTextColor="@color/colorWhite"
+                app:tagTextGravity="center"
+                app:tagTextSize="@dimen/text_normal" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

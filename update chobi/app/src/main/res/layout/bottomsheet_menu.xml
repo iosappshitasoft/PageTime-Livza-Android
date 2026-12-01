@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/colorWhite">
+    <LinearLayout
+        android:id="@+id/rootView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:background="@drawable/bg_dialog_button">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id="@+id/bottom_mic"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/pkimg_mic_on"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                app:tint="@color/colorBlack" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextBlackRegular"
+                android:padding="10dp"
+                android:text="@string/mute_audio"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/text_normal"
+                android:layout_weight="1" />
+
+            <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ToggleMicrophoneButton
+                android:id="@+id/toggleMic"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:padding="5dp"
+                android:visibility="visible" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id="@+id/bottom_camera"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/pkimg_camera_on"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                app:tint="@color/colorBlack" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextBlackRegular"
+                android:padding="10dp"
+                android:text="@string/mute_video"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/text_normal"
+                android:layout_weight="1" />
+
+            <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ToggleCameraButton
+                android:id="@+id/enableCamera"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:padding="5dp"
+                android:visibility="visible" />
+
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/bottom_flip"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                android:tint="@color/colorBlack"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextBlackRegular"
+                android:padding="10dp"
+                android:text="@string/txt_flip_camera"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/text_normal"
+                android:layout_weight="1" />
+
+
+            <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.SwitchCameraButton
+                android:id="@+id/switchCamera"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:padding="6dp"
+                android:visibility="visible" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            android:id="@+id/lay_switch_multilive">
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/bottom_multi_enable"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                app:tint="@color/colorBlack"/>
+            <TextView
+                android:id="@+id/text_multi_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextBlackRegular"
+                android:padding="10dp"
+                android:text="@string/multi_txt_off"
+                android:layout_gravity="center"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/text_normal"
+                android:layout_weight="1" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:thumb="@drawable/thumb_selector"
+                app:track="@drawable/track_selector"
+                android:id="@+id/switch_multi_live_setting"
+                android:padding="22dp"
+                android:visibility="gone"/>
+
+            <ImageView
+                android:id="@+id/img_multi_switch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/img_off_button"
+                android:padding="5dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"/>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            android:id="@+id/lay_switch_pklive">
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/bottom_match"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                app:tint="@color/colorBlack"/>
+            <TextView
+                android:id="@+id/text_pk_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextBlackRegular"
+                android:padding="10dp"
+                android:text="@string/pk_txt_off"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/text_normal"
+                android:layout_gravity="center"
+                android:layout_weight="1" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:thumb="@drawable/thumb_selector"
+                android:padding="22dp"
+                app:track="@drawable/track_selector"
+                android:id="@+id/switch_pk_setting"
+                android:visibility="gone"/>
+
+            <ImageView
+                android:id="@+id/img_pk_switch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/img_off_button"
+                android:padding="5dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            android:id="@+id/lay_chat_live">
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/chat_disble"
+                android:layout_gravity="center"
+                android:padding="@dimen/_6sdp"
+                app:tint="@color/colorBlack"/>
+            <TextView
+                android:id="@+id/text_chat_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextBlackRegular"
+                android:padding="10dp"
+                android:text="@string/chat_off"
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/text_normal"
+                android:layout_gravity="center"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/img_chat_switch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/img_off_button"
+                android:padding="5dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"/>
+
+        </LinearLayout>
+
+
+
+
+
+
+
+        <LinearLayout
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:visibility="gone"
+            android:id="@+id/filterLay"
+            android:orientation="vertical">
+
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:scaleType="fitXY"
+                android:textColor="@color/colorWhite"
+                android:text="@string/filter"
+                android:layout_marginTop="2dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:layout_gravity="center"
+                android:id="@+id/filterTxt"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>

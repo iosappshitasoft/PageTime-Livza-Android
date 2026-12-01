@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="10dp"
+    android:viewportWidth="16"
+    android:viewportHeight="10">
+    <path
+        android:fillColor="@color/chatTick"
+        android:pathData="M5.85,8.15C5.64,8.36 5.31,8.36 5.1,8.15L1.22,4.27C1.01,4.06 1.01,3.73 1.22,3.52C1.43,3.31 1.76,3.31 1.97,3.52L5.48,7.03L10.53,1.35C10.72,1.12 11.05,1.1 11.28,1.29C11.51,1.48 11.53,1.81 11.34,2.04L5.85,8.15Z" />
+    <path
+        android:fillColor="@color/chatTick"
+        android:pathData="M10.85,8.15C10.64,8.36 10.31,8.36 10.1,8.15L8.72,6.77C8.51,6.56 8.51,6.23 8.72,6.02C8.93,5.81 9.26,5.81 9.47,6.02L10.48,7.03L14.53,1.35C14.72,1.12 15.05,1.1 15.28,1.29C15.51,1.48 15.53,1.81 15.34,2.04L10.85,8.15Z" />
+</vector>

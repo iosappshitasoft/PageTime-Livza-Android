@@ -1,0 +1,1478 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="app_name" translatable="false">Chobi</string>
+    <string name="google_ad_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="banner_ad_id" translatable="false">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="interstitial_ad_id" translatable="false">/6499/example/interstitial</string>
+    <string name="video_ad_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+    <string name="dynamic_link_filter" translatable="false">chobi.page.link</string>
+    <string name="ios_bundle_id" translatable="false">com.app.cashgateChobi</string>
+    <string name="ios_app_store_id" translatable="false"><!--6447285310-->6460860689</string>
+    <string name="notification_channel_id" translatable="false">chobi_notification_channel</string>
+    <string name="fundoo_download_channel" translatable="false">chobi_download_channel</string>
+    <string name="facebook_app_id" translatable="false">370619885450826</string>
+    <string name="layout_direction">0</string>
+
+    <array name="language_array">
+        <item>English-en</item>
+        <!--<item>French-fr</item>-->
+        <item>العربيه-ar</item>
+    </array>
+
+    <!--Use &lt; instead of < symbol for this string-->
+    <string name="login_with_mobile">Login with Mobile</string>
+    <string name="facebook">Facebook</string>
+    <string name="snap_and_share">Snap and \nShare every moments</string>
+    <string name="millions_of_people_waiting">Millions of\nvideos waiting\nfor you</string>
+    <string name="terms_and_conditions_des">By continuing, agree our &lt;b>Terms and conditions&lt;b/></string>
+    <string name="bio">Bio</string>
+    <string name="max_characters">Max 50 characters</string>
+    <string name="Skip">Skip</string>
+    <string name="choose_your">Choose your</string>
+    <string name="interests">Interests</string>
+    <string name="get_personalized">Get personalized video recommendations</string>
+    <string name="fab_content">Select your interest</string>
+    <string name="interest_warning">Please select your interest</string>
+    <string name="following">Following</string>
+    <string name="foryou">4U</string>
+    <string name="addafav">Add to Favourites</string>
+    <string name="addafav2">Add to Favourite</string>
+    <string name="favourites">Favourites</string>
+    <string name="unFav">Unfavorite</string>
+    <string name="report_success_alert">Thanks! your report has been successfully registered.</string>
+    <string name="add_fav_video_success">Video added to your favourite list successfully</string>
+    <string name="add_fav_video_removed">Video removed to your favourite list successfully</string>
+    <string name="video_call">Video Call</string>
+    <string name="Original_sound">Original sound</string>
+    <string name="sounds">Sounds</string>
+    <string name="upload_sounds">Upload Sounds</string>
+    <string name="liked_videos">Liked videos</string>
+    <string name="preview">Preview</string>
+    <string name="discard_recording_progress">Discard current sound and recording progress?</string>
+    <string name="reshoot">Reshoot</string>
+    <string name="add_comment">Add comment</string>
+
+    <string name="gift_to_cash">You have %1$s Gem worth %2$s $</string>
+    <!--    <string name="gift_to_cash_no">You have %1$s Gifts</string>
+        <string name="gift_to_cash_not_enough">You don\'t have enough gifts</string>-->
+
+
+    <string name="portrait">Portrait</string>
+    <string name="describe_your_video">Describe your video</string>
+    <string name="describe_sample_hashtag">eg. #Friendship, #Nature</string>
+
+    <string name="who_can_post_comments">Who can post / write comments</string>
+    <string name="who_can_send_message">Who can send messages</string>
+    <string name="Everyone">Everyone</string>
+    <string name="block_lists">Block List</string>
+    <string name="save_gallery">Save to gallery</string>
+    <string name="post">Post</string>
+    <string name="alert_close_this_video">Do you want to close this video?</string>
+
+
+    <string name="upload_and_skip">Upload photo or Skip</string>
+    <string name="name">Name</string>
+    <string name="date_of_birth">Date of birth</string>
+    <string name="next">Next</string>
+    <string name="gender">Gender</string>
+    <string name="gender_alert">Please select your gender</string>
+    <string name="enter_name">Enter name</string>
+    <string name="enter_date_of_birth">Enter Date of Birth</string>
+    <string name="no_internet_connection">No internet connection</string>
+    <string name="internet_disturb">Internet connection failed, Try again</string>
+    <string name="away_from_chat">away from chat</string>
+    <string name="privacy_settings">Privacy and Settings</string>
+    <string name="settings">Settings</string>
+    <string name="okay">Okay</string>
+    <string name="free_coins">Free Coins</string>
+    <string name="pick_image_intent_text">Choose an image</string>
+    <string name="storage_error">Enable storage permission</string>
+    <string name="camera_permission_error">Enable camera permission</string>
+    <string name="require_permission">Enable require permission</string>
+    <string name="audio_record_error">Enable microphone and storage pemission</string>
+    <string name="camera_storage_error">Enable camera and storage permissions</string>
+    <string name="camera_photos_storage_error">Enable camera and photos,videos permissions</string>
+    <string name="camera_microphone_permission_error">Enable camera and microphone permissions</string>
+    <string name="camera_microphone_phone_state_permission_error">Enable camera, microphone, read phone state permissions</string>
+    <string name="camera_microphone_bluetooth_permission_error">Enable camera, microphone, bluetooth, read phone state permissions</string>
+    <string name="touch_to_full">Touch to full</string>
+    <string name="strem_live">LIVE</string>
+    <string name="followings">Following</string>
+    <string name="fans">Fans</string>
+    <string name="fans_">Followers</string>
+    <string name="hearts">Likes</string>
+    <string name="edit_p">Edit Profile</string>
+    <string name="gems">Gems</string>
+    <string name="gifts">Gifts</string>
+    <string name="expired">Expired</string>
+    <string name="your_membership">Your membership</string>
+    <string name="renewal">Renewal</string>
+    <string name="payment_id">Payment id</string>
+    <string name="eid_passport">EID / Passport</string>
+    <string name="save">Save</string>
+    <string name="swipe_change_photo">Swipe change photo</string>
+    <string name="swipe_to_see_followings">Swipe left to see your followings</string>
+    <string name="swipe_to_see_followers">Swipe right to see your fans</string>
+    <string name="swipe_to_see_other_followings">Swipe left to see this user followings</string>
+    <string name="swipe_to_see_other_followers">Swipe right to see this users fans</string>
+    <string name="use_this_hash_tag">Use this Hashtag</string>
+    <string name="use_this_sound">Use this Sound</string>
+    <string name="related_videos">Related Videos</string>
+    <string name="selected_song_sucess">Sound Selected Successfully</string>
+    <string name="flip">Flip</string>
+    <string name="timer">Timer</string>
+    <string name="filter">Filter</string>
+    <string name="flash">Flash</string>
+    <string name="flash_not_support">Flash not supported</string>
+    <string name="search_sounds">Search sounds</string>
+    <string name="search_fav">Search Favourites</string>
+    <string name="txt_warning">Please enter the Description </string>
+
+
+    <!--APPRTC Strings-->
+    <string name="follow">Follow</string>
+    <string name="unfollow">Unfollow</string>
+    <string name="invalid_url_title">Invalid URL</string>
+    <string name="invalid_url_text">The URL or room name you entered resulted in an invalid URL: %1$s
+    </string>
+    <string name="channel_error_title">Connection error</string>
+    <string name="camera2_texture_only_error">Camera2 only supports capturing to texture. Either disable Camera2 or enable capturing to texture in the options.</string>
+    <string name="swipe_to_skip">Swipe skip</string>
+    <string name="no_followers_yet">No fans yet</string>
+    <string name="no_followings_yet">No followings yet</string>
+    <string name="no_gems_list_found">No coins found</string>
+    <string name="no_gift">No Gifts</string>
+    <string name="no_gift_founded">No gifts founded</string>
+    <string name="no">No</string>
+    <string name="really_want_exit">Are you sure want to exit?</string>
+    <string name="really_want_logout">Are you sure want to logout?</string>
+    <string name="really_want_clear">Are you sure want to clear chat?</string>
+    <string name="profile_updated_successfully">Profile Updated Successfully</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="account_deactivated_by_admin">Your account has been deactivated by Admin</string>
+    <string name="broadcast_deactivated_by_admin">Broadcast has been blocked by Admin</string>
+    <string name="get_prime_benefits">Get Prime benefits</string>
+    <string name="subscribe">Subscribe</string>
+    <string name="stickers">Stickers</string>
+    <string name="congratulations_you_got">Congratulations. You got </string>
+    <string name="gems_free_coins"> gems free coins</string>
+    <string name="coins">Coins</string>
+    <string name="report_user">Report</string>
+    <string name="unreported">Undo Report</string>
+    <string name="undo_report_successfully">Undo Report successfully</string>
+    <string name="user_alert_message">You cannot send message to this user</string>
+    <string name="prime">Prime</string>
+    <string name="send">Send</string>
+    <string name="copy_link">Copy Link</string>
+    <string name="whatsApp">WhatsApp</string>
+    <string name="messenger">Messenger</string>
+    <string name="shareTo">Share to</string>
+    <string name="no_comments">No comments</string>
+    <string name="not_enough_gems">Not enough coins</string>
+    <string name="location">Location</string>
+    <string name="select_all">Select all</string>
+    <string name="no_gems_yet">No gems yet</string>
+    <string name="free_gems_content">Invite 1friend to join Chobi and get  %1$s coins and watch video, get the free coins</string>
+    <string name="invite_friends_reward">Invite your friends\nReward yourself</string>
+    <string name="refer_your_friends">Refer your friends</string>
+    <string name="invite_friends">Invite friends</string>
+    <string name="watch_video">Watch Video</string>
+    <string name="not_now">Not now</string>
+    <string name="buy_gems">Buy gems</string>
+    <string name="insufficient_funds">Insufficient funds</string>
+    <string name="subscription_price">%1$s/%2$s</string>
+    <string name="premium_member">Premium member</string>
+
+    <string name="purchase_cancelled">Purchase cancelled</string>
+
+    <!-- Settings strings. -->
+    <string name="gems_purchase_response">Coins updated to your account</string>
+    <string name="pref_room_key" translatable="false">room_preference</string>
+
+    <string name="request_sent_successfully" translatable="false">Request sent successfully</string>
+
+    <string name="pref_room_list_key" translatable="false">room_list_preference</string>
+    <string name="pref_videosettings_key" translatable="false">video_settings_key</string>
+
+    <string name="pref_videosettings_title" translatable="false">WebRTC video settings.</string>
+    <string name="pref_videocall_key" translatable="false">videocall_preference</string>
+    <string name="pref_videocall_title" translatable="false">Video call.</string>
+    <string name="pref_videocall_dlg" translatable="false">Enable video in a call.</string>
+
+    <string name="pref_videocall_default" translatable="false">true</string>
+    <string name="pref_screencapture_key" translatable="false">screencapture_preference</string>
+    <string name="pref_screencapture_title" translatable="false">Use screencapture.</string>
+
+    <string name="pref_screencapture_default" translatable="false">false</string>
+    <string name="pref_camera2_key" translatable="false">camera2_preference</string>
+    <string name="pref_camera2_title" translatable="false">Use Camera2.</string>
+    <string name="pref_camera2_default" translatable="false">true</string>
+
+    <string name="pref_resolution_key" translatable="false">resolution_preference</string>
+    <string name="pref_resolution_title" translatable="false">Video resolution.</string>
+    <string name="pref_resolution_dlg" translatable="false">Enter AppRTC local video resolution.</string>
+
+    <string name="pref_resolution_default" translatable="false">Default</string>
+    <string name="pref_fps_key" translatable="false">fps_preference</string>
+    <string name="pref_fps_title" translatable="false">Camera fps.</string>
+    <string name="pref_fps_dlg" translatable="false">Enter local camera fps.</string>
+
+    <string name="pref_fps_default" translatable="false">Default</string>
+    <string name="pref_capturequalityslider_key" translatable="false">capturequalityslider_preference</string>
+    <string name="pref_capturequalityslider_title" translatable="false">Capture quality slider.</string>
+    <string name="pref_capturequalityslider_dlg" translatable="false">Enable slider for changing capture quality.</string>
+
+    <string name="pref_capturequalityslider_default" translatable="false">false</string>
+    <string name="pref_maxvideobitrate_key" translatable="false">maxvideobitrate_preference</string>
+    <string name="pref_maxvideobitrate_title" translatable="false">Maximum video bitrate setting.</string>
+    <string name="pref_maxvideobitrate_dlg" translatable="false">Maximum video bitrate setting.</string>
+
+    <string name="pref_maxvideobitrate_default" translatable="false">Default</string>
+    <string name="pref_maxvideobitratevalue_key" translatable="false">maxvideobitratevalue_preference</string>
+    <string name="pref_maxvideobitratevalue_title" translatable="false">Video encoder maximum bitrate.</string>
+    <string name="pref_maxvideobitratevalue_dlg" translatable="false">Enter video encoder maximum bitrate in kbps.</string>
+
+    <string name="pref_maxvideobitratevalue_default" translatable="false">1700</string>
+    <string name="pref_videocodec_key" translatable="false">videocodec_preference</string>
+    <string name="pref_videocodec_title" translatable="false">Default video codec.</string>
+    <string name="pref_videocodec_dlg" translatable="false">Select default video codec.</string>
+
+    <string name="pref_videocodec_default" translatable="false">VP8</string>
+    <string name="pref_hwcodec_key" translatable="false">hwcodec_preference</string>
+    <string name="pref_hwcodec_title" translatable="false">Video codec hardware acceleration.</string>
+    <string name="pref_hwcodec_dlg" translatable="false">Use hardware accelerated video codec (if available).</string>
+
+    <string name="pref_hwcodec_default" translatable="false">true</string>
+    <string name="pref_capturetotexture_key" translatable="false">capturetotexture_preference</string>
+    <string name="pref_capturetotexture_title" translatable="false">Video capture to surface texture.</string>
+    <string name="pref_capturetotexture_dlg" translatable="false">Capture video to textures (if available).</string>
+
+    <string name="pref_capturetotexture_default" translatable="false">true</string>
+    <string name="pref_flexfec_key" translatable="false">flexfec_preference</string>
+    <string name="pref_flexfec_title" translatable="false">Codec-agnostic Flexible FEC.</string>
+    <string name="pref_flexfec_dlg" translatable="false">Enable FlexFEC.</string>
+
+    <string name="pref_flexfec_default" translatable="false">false</string>
+
+    <string name="pref_audiosettings_key" translatable="false">audio_settings_key</string>
+
+    <string name="pref_audiosettings_title" translatable="false">WebRTC audio settings.</string>
+    <string name="pref_startaudiobitrate_key" translatable="false">startaudiobitrate_preference</string>
+    <string name="pref_startaudiobitrate_title" translatable="false">Audio bitrate setting.</string>
+    <string name="pref_startaudiobitrate_dlg" translatable="false">Audio bitrate setting.</string>
+
+    <string name="pref_startaudiobitrate_default" translatable="false">Default</string>
+    <string name="pref_startaudiobitratevalue_key" translatable="false">startaudiobitratevalue_preference</string>
+    <string name="pref_startaudiobitratevalue_title" translatable="false">Audio codec bitrate.</string>
+    <string name="pref_startaudiobitratevalue_dlg" translatable="false">Enter audio codec bitrate in kbps.</string>
+
+    <string name="pref_startaudiobitratevalue_default" translatable="false">32</string>
+    <string name="pref_audiocodec_key" translatable="false">audiocodec_preference</string>
+    <string name="pref_audiocodec_title" translatable="false">Default audio codec.</string>
+    <string name="pref_audiocodec_dlg" translatable="false">Select default audio codec.</string>
+
+    <string name="pref_audiocodec_default" translatable="false">OPUS</string>
+    <string name="pref_noaudioprocessing_key" translatable="false">audioprocessing_preference</string>
+    <string name="pref_noaudioprocessing_title" translatable="false">Disable audio processing.</string>
+    <string name="pref_noaudioprocessing_dlg" translatable="false">Disable audio processing pipeline.</string>
+
+    <string name="pref_noaudioprocessing_default" translatable="false">false</string>
+    <string name="pref_aecdump_key" translatable="false">aecdump_preference</string>
+    <string name="pref_aecdump_title" translatable="false">Create aecdump.</string>
+    <string name="pref_aecdump_dlg" translatable="false">Enable diagnostic audio recordings.</string>
+
+    <string name="pref_aecdump_default" translatable="false">false</string>
+    <string name="pref_enable_save_input_audio_to_file_key" translatable="false">enable_key</string>
+    <string name="pref_enable_save_input_audio_to_file_title" translatable="false">Save input audio to file.</string>
+    <string name="pref_enable_save_input_audio_to_file_dlg" translatable="false">Save input audio to file.</string>
+
+    <string name="pref_enable_save_input_audio_to_file_default" translatable="false">true</string>
+    <string name="pref_opensles_key" translatable="false">opensles_preference</string>
+    <string name="pref_opensles_title" translatable="false">Use OpenSL ES for audio playback.</string>
+    <string name="pref_opensles_dlg" translatable="false">Use OpenSL ES for audio playback.</string>
+
+    <string name="pref_opensles_default" translatable="false">false</string>
+    <string name="pref_disable_built_in_aec_key" translatable="false">disable_built_in_aec_preference</string>
+    <string name="pref_disable_built_in_aec_title" translatable="false">Disable hardware AEC.</string>
+    <string name="pref_disable_built_in_aec_dlg" translatable="false">Disable hardware AEC.</string>
+    <string name="pref_disable_built_in_aec_default" translatable="false">false</string>
+
+    <string name="pref_disable_built_in_agc_key" translatable="false">disable_built_in_agc_preference</string>
+    <string name="pref_disable_built_in_agc_title" translatable="false">Disable hardware AGC.</string>
+    <string name="pref_disable_built_in_agc_dlg" translatable="false">Disable hardware AGC.</string>
+    <string name="pref_disable_built_in_agc_default" translatable="false">false</string>
+
+    <string name="pref_disable_built_in_ns_key" translatable="false">disable_built_in_ns_preference</string>
+    <string name="pref_disable_built_in_ns_title" translatable="false">Disable hardware NS.</string>
+    <string name="pref_disable_built_in_ns_dlg" translatable="false">Disable hardware NS.</string>
+    <string name="pref_disable_built_in_ns_default" translatable="false">false</string>
+
+    <string name="pref_disable_webrtc_agc_and_hpf_key" translatable="false">disable_webrtc_agc_and_hpf_preference</string>
+    <string name="pref_disable_webrtc_agc_and_hpf_title" translatable="false">Disable WebRTC AGC and HPF.</string>
+
+    <string name="pref_disable_webrtc_agc_default" translatable="false">false</string>
+    <string name="pref_speakerphone_key" translatable="false">speakerphone_preference</string>
+    <string name="pref_speakerphone_title" translatable="false">Speakerphone.</string>
+    <string name="pref_speakerphone_dlg" translatable="false">Speakerphone.</string>
+
+    <string name="pref_speakerphone_default" translatable="false">auto</string>
+    <string name="pref_datasettings_key" translatable="false">data_settings_key</string>
+
+    <string name="pref_datasettings_title" translatable="false">WebRTC data channel settings.</string>
+    <string name="pref_enable_datachannel_key" translatable="false">enable_datachannel_preference</string>
+    <string name="pref_enable_datachannel_title" translatable="false">Enable datachannel.</string>
+
+    <string name="pref_enable_datachannel_default" translatable="false">true</string>
+    <string name="pref_ordered_key" translatable="false">ordered_preference</string>
+    <string name="pref_ordered_title" translatable="false">Order messages.</string>
+
+    <string name="pref_ordered_default" translatable="false">true</string>
+    <string name="pref_data_protocol_key" translatable="false">Subprotocol</string>
+    <string name="pref_data_protocol_title" translatable="false">Subprotocol.</string>
+    <string name="pref_data_protocol_dlg" translatable="false">Enter subprotocol.</string>
+
+    <string name="pref_data_protocol_default" translatable="false"></string>
+    <string name="pref_negotiated_key" translatable="false">negotiated_preference</string>
+    <string name="pref_negotiated_title" translatable="false">Negotiated.</string>
+
+    <string name="pref_negotiated_default" translatable="false">false</string>
+    <string name="pref_max_retransmit_time_ms_key" translatable="false">max_retransmit_time_ms_preference</string>
+    <string name="pref_max_retransmit_time_ms_title" translatable="false">Max delay to retransmit.</string>
+    <string name="pref_max_retransmit_time_ms_dlg" translatable="false">Enter max delay to retransmit (in ms).</string>
+
+    <string name="pref_max_retransmit_time_ms_default" translatable="false">-1</string>
+    <string name="pref_max_retransmits_key" translatable="false">max_retransmits_preference</string>
+    <string name="pref_max_retransmits_title" translatable="false">Max attempts to retransmit.</string>
+    <string name="pref_max_retransmits_dlg" translatable="false">Enter max attempts to retransmit.</string>
+
+    <string name="pref_max_retransmits_default" translatable="false">-1</string>
+    <string name="pref_data_id_key" translatable="false">data_id_preference</string>
+    <string name="pref_data_id_title" translatable="false">Data id.</string>
+    <string name="pref_data_id_dlg" translatable="false">Enter data channel id.</string>
+
+    <string name="pref_data_id_default" translatable="false">-1</string>
+    <string name="pref_miscsettings_key" translatable="false">misc_settings_key</string>
+
+    <string name="pref_miscsettings_title" translatable="false">Miscellaneous settings.</string>
+    <string name="pref_room_server_url_key" translatable="false">room_server_url_preference</string>
+    <string name="pref_room_server_url_title" translatable="false">Room server URL.</string>
+    <string name="pref_room_server_url_dlg" translatable="false">Enter a room server URL.</string>
+
+    <string name="pref_room_server_url_default" translatable="false">https://appr.tc</string>
+    <string name="pref_displayhud_key" translatable="false">displayhud_preference</string>
+    <string name="pref_displayhud_title" translatable="false">Display call statistics.</string>
+    <string name="pref_displayhud_dlg" translatable="false">Display call statistics.</string>
+
+    <string name="pref_displayhud_default" translatable="false">false</string>
+    <string name="pref_tracing_key" translatable="false">tracing_preference</string>
+    <string name="pref_tracing_title" translatable="false">Debug performance tracing.</string>
+    <string name="pref_tracing_dlg" translatable="false">Debug performance tracing.</string>
+
+    <string name="pref_tracing_default" translatable="false">false</string>
+    <string name="pref_enable_rtceventlog_key" translatable="false">enable_rtceventlog_key</string>
+    <string name="pref_enable_rtceventlog_title" translatable="false">Enable RtcEventLog.</string>
+
+    <string name="pref_enable_rtceventlog_default" translatable="false">false</string>
+    <string name="pref_use_legacy_audio_device_key" translatable="false">use_legacy_audio_device_key</string>
+    <string name="pref_use_legacy_audio_device_title" translatable="false">Use legacy audio device.</string>
+    <string name="pref_use_legacy_audio_device_default" translatable="false">false</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="filter_error_message">No user found. Change your filter options</string>
+    <string name="no_user_message">No user found. Try again later!</string>
+    <string name="gift_to_gems">You have $%1$s  worth %2$s Coins</string>
+    <string name="convert_gems">Convert Coins</string>
+    <string name="general_settings">General settings</string>
+    <string name="privacy">Account privacy</string>
+    <string name="invite_your_friends">Invite your friends</string>
+    <string name="help">Help center</string>
+    <string name="language">Language</string>
+    <string name="message">Message</string>
+    <string name="story_not_found">Video Not Found</string>
+    <string name="terms_of_use_warning">Please indicate that you have read and agree to the Terms and Conditions</string>
+    <string name="max_reached">You have reached the maximum character level..</string>
+    <string name="not_valid_url">URL not valid</string>
+    <string name="warning_sound">Please choose the sound file</string>
+    <string name="post_video_alert">Note: Videos to be against the Chobi Community Guidelines (Like: Sexual Harassment etc), we may remove such content from our Platform/block the user</string>
+    <string name="type_your_message">Type your message</string>
+    <string name="gems_description">By purchasing coins, you can apply filters to meet the people you want</string>
+    <string name="exit">Exit</string>
+    <string name="back_button_exit_description">Please click BACK again to exit</string>
+    <string name="valid_until">valid until</string>
+    <string name="one_week_subs">1W</string>
+    <string name="one_month_subs">1M</string>
+    <string name="three_month_subs">3M</string>
+    <string name="six_month_subs">6M</string>
+    <string name="one_year_subs">1Y</string>
+    <string name="image">Image</string>
+    <string name="video">Video</string>
+    <string name="enter_your_message">Enter your message</string>
+    <string name="enter_your_email">Enter your email</string>
+    <string name="mobile_num">Mobile number</string>
+    <string name="enter_mobile_num">Enter Mobile Number</string>
+    <string name="notification">Notification</string>
+    <string name="chat">Chat</string>
+    <string name="notify_if_anyone_follows">Notify if anyone follows</string>
+    <string name="poor_internet_connection">poor_internet_connection</string>
+    <string name="calling">Calling…</string>
+    <string name="call_ended">Call ended</string>
+    <string name="call_cancelled">Call cancelled</string>
+    <string name="clear_chat">Clear chat</string>
+    <string name="block">Block</string>
+    <string name="unblock">Unblock</string>
+    <string name="money">Money</string>
+    <string name="logout">Logout</string>
+    <string name="logged_out_successfully">Logged out successfully</string>
+    <string name="typing">Typing…</string>
+    <string name="recording">Recording…</string>
+    <string name="online">Online</string>
+    <string name="unblock_description">Unblock the user</string>
+    <string name="referral_code_copied">Referral code copied to clip board</string>
+    <string name="gems_added_to_your_account">Coins added to your account</string>
+    <string name="video_time">Video will be available in</string>
+    <string name="last_seen_at">Last seen at</string>
+    <string name="contact_admin_desc">Your account will be active in 24 hours. For more info contact admin</string>
+    <string name="unblocked_successfully">User unblocked successfully</string>
+    <string name="user_blocked_successfully">User blocked successfully</string>
+    <string name="you_dont_have_any_gifts">Sorry! You don\'t have any Gifts</string>
+    <string name="mutual_followers_can_make_a_call">Only mutual fans can make a calls</string>
+    <string name="profile_image_updated">Profile image updated</string>
+    <string name="team">Team</string>
+    <string name="contact_us">Contact us</string>
+    <string name="missed_call_at">Missed call at</string>
+    <string name="missed_call">Missed call</string>
+    <string name="convert_money_error_desc">Option not available for now</string>
+    <string name="convert_gifts_to_gems_desc">Are you sure want to convert the gifts to coins?</string>
+    <string name="convert_gifts_to_gems_desc_2">Are you sure want to convert the gifts to money?</string>
+    <string name="convert_gifts_to_money_desc">Request Forwarded To Admin?</string>
+    <string name="yes">Yes</string>
+    <string name="uploading">Uploading…</string>
+    <string name="upload">Upload</string>
+    <string name="convert_money">Withdraw money</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="search_for_users">Search for Users</string>
+    <string name="search_for_videos">Search for Videos</string>
+    <string name="search_for_sounds">Search for Sounds</string>
+    <string name="broadcast">Broadcast</string>
+    <string name="people">People</string>
+    <string name="no_videos">No Videos</string>
+    <string name="no_sound">No Sounds</string>
+    <string name="live">Live</string>
+    <string name="linkCopied">Link copied to clipboard</string>
+
+    <string name="search_user">Users</string>
+    <string name="search_video">Videos</string>
+    <string name="search_sound">Sounds</string>
+    <string name="search_hashtag">Hashtags</string>
+    <string name="time_just_now_new">الآن</string>
+    <string name="time_just_now">Just now</string>
+    <string name="time_ago_seconds">%d s</string>
+    <string name="time_ago_minute">1 m</string>
+    <string name="time_ago_minutes">%d m</string>
+    <string name="time_ago_hour">1 h</string>
+    <string name="time_ago_hours">%d h</string>
+    <string name="time_ago_day">1 d</string>
+    <string name="time_ago_days">%d d</string>
+    <string name="time_ago_month">1 m</string>
+    <string name="time_ago_months">%d m</string>
+    <string name="time_ago_year">1 y</string>
+    <string name="time_ago_years">%d y</string>
+    <string name="search">Search</string>
+    <string name="my_videos">My videos</string>
+
+    <string name="msg_please_wait">Please wait </string>
+    <string name="processing">\tProcessing...</string>
+
+    <string name="videos">Videos</string>
+    <string name="invite_description">Haven\'t tried %1$s yet? Sign up and get free gems! Download:\n\n\n%2$s</string>
+    <string name="share_link">Share Link</string>
+    <string name="share_broadcast">Share Broadcast</string>
+    <string name="no_broadcast_found">No Video found</string>
+    <string name="no_broadcast_audio_found">No Audio found</string>
+    <string name="no_user">No Users</string>
+    <string name="comments">Comments</string>
+    <string name="h">H</string>
+    <string name="m">M</string>
+    <string name="s">S</string>
+    <string name="k">K</string>
+    <string name="one_week">1 Week</string>
+    <string name="one_month">1 Month</string>
+    <string name="three_months">3 Months</string>
+    <string name="six_months">6 Months</string>
+    <string name="one_year">1 Year</string>
+    <string name="security">Security</string>
+    <string name="authentication_required">Authentication required</string>
+    <string name="password">Password</string>
+    <string name="fingerprint_not_recognized">Fingerprint not recognized</string>
+    <string name="app_locked">Locked</string>
+    <string name="touch_the_fingerprint_sensor">Touch the fingerprint sensor</string>
+    <string name="my_qr_code">My QR code</string>
+    <string name="share">Share</string>
+    <string name="username">Username</string>
+    <string name="discover">Discover</string>
+    <string name="my_gifts">My Gifts</string>
+
+    <string name="touch_fingerprint_description">Touch your finger on the finger print sensor to unlock</string>
+    <string name="cancel">Cancel</string>
+    <string name="blocked_list">Block list</string>
+    <string name="no_user_you_blocked_yet">No user you blocked yet</string>
+    <string name="too_many_attempts">Too many attempts! Try with PIN unlock!</string>
+    <string name="unable_to_verify">Unable to verify</string>
+    <string name="rate_dialog_title">Enjoying %1$s?</string>
+    <string name="rate_dialog_message">Tap a start to rate it on the Google play</string>
+    <string name="rate_dialog_ok">Rate Us Now</string>
+    <string name="rate_dialog_cancel">Remind Me Later</string>
+    <string name="rate_dialog_no">Not now</string>
+    <string name="hashtag">Hashtag</string>
+    <string name="views">views</string>
+    <string name="select_atleast_one_user">Select atleast one user</string>
+    <string name="popular_countries">Popular countries</string>
+    <string name="trending_hashtag">Trending Hashtag</string>
+    <string name="hash_symbol" translatable="false">#</string>
+    <string name="at_symbol" translatable="false">\@</string>
+    <string name="shared_a_stream">Shared a stream</string>
+    <string name="stream_share_description"><![CDATA[shared video. Click here to watch -> ]]></string>
+    <string name="camera">Camera</string>
+    <string name="unblock_call_description">Unblock the user to make a call</string>
+    <string name="search_for_hashtag">Search for Hashtag</string>
+    <string name="no_hashtags">No hashtags</string>
+    <string name="allow_pop_up_window">Allow pop-up window</string>
+    <string name="pop_up_permission_description">Allow the pop-up permission to enjoy the incoming call functionalities even if the app is not in the background</string>
+    <string name="don_t_ask_again">Don\'t ask again</string>
+    <string name="allow">Allow</string>
+    <string name="deny">Deny</string>
+    <string name="no_mutual_description">No mutual followers found. Make someone mutual in order to share private live</string>
+    <string name="no_stream_found">No Stream found</string>
+    <!-- TODO: Remove or change this placeholder text -->
+
+    <string name="who_can_view">Who can view my video</string>
+    <string name="who_can_cmt">Who can comment my video</string>
+    <string name="settings_everyone">Everyone</string>
+    <string name="settings_Fans">Fans</string>
+    <string name="settings_Off">Off</string>
+    <string name="notification_empty">No notification found</string>
+    <string name="edit_loading_text">Loading ...</string>
+    <string name="editor_error">Error</string>
+    <string name="editor_error_msg">Error</string>
+    <string name="application_permission">Application Permission</string>
+    <string name="permission_description">Ringtone Maker needs to Read your Music Library in order to use The application functions properly</string>
+
+    <string name="editor_back_dialog_title">Pick an Action</string>
+    <string name="editor_back_dialog_discard">Discard</string>
+    <string name="editor_back_dialog_cancel">Cancel</string>
+
+
+    <string name="alert_audio_crop">Please Reduce the Song Duration %1$s sec</string>
+    <string name="almost_done">Almost Done...</string>
+
+    <string name="saved_to_gallery_filename">Saved to %1$s</string>
+    <string name="video_saved_to_gallery">Video saved to gallery</string>
+    <string name="cannot_save_to_gallery">Cannot save to gallery</string>
+    <string name="video_will_save_in_gallery">Video will be saved to gallery</string>
+    <string name="prime_description">Prime membership allows your user to match faster and can get ultimate discounts on the coins</string>
+    <string name="file_provider_authority" translatable="false">com.cashgate.chobi.fileprovider</string>
+    <string name="prime_alert">Become prime member to use this feature</string>
+    <!--    <string name="gift_to_cash">Convert gift to cash</string>-->
+    <string name="gift_to_cash_no">You have %1$s Gifts</string>
+
+
+    <string name="gift_to_cash_not_enough">You don\'t have enough gifts</string>
+    <string name="update_paypal_id">Update your Paypal ID</string>
+
+    <!-- Addon Voice message-->
+    <string name="slide_to_cancel">Slide to cancel</string>
+    <string name="file_not_found">File not found</string>
+    <string name="audio_length_error">Audio length error</string>
+    <string name="hold_audio"> Hold to record audio</string>
+    <string name="audio">Audio</string>
+
+    <!-- Addon Emoji and Gif in chat-->
+    <string name="gif">Gif</string>
+
+    <!--Addon Chat Translate-->
+    <string name="translate">Translate</string>
+
+    <string name="allow_pop_up_tecno">Protected Apps</string>
+
+    <string name="pop_up_permission_tecno">Chobi requires to be enabled in Protected Apps to background function properly.</string>
+
+    <string name="allow_pop_up_autostart_tecno">Enable AutoStart</string>
+
+    <string name="allow_pop_up_autostart_subtitle_tecno">To Open the app when it is backgrounded</string>
+
+    <string name="pop_up_permission_autostart_tecno_step1">Step1: Click the toolbox.</string>
+
+    <string name="pop_up_permission_autostart_tecno_step2">Step2: Click the Autostart Manager.</string>
+
+    <string name="pop_up_permission_autostart_tecno_step3">Step3: Enable Chobi</string>
+    <string name="connecting">Connecting…</string>
+    <string name="video_deleted">Video deleted successfully!!</string>
+    <string name="no_categories">No Categories</string>
+    <string name="category">Category</string>
+    <string name="audio_warning">Audio file format not supported</string>
+    <string name="loading">Loading...!</string>
+    <string name="meishe_makeup_loading">Applying makeup…</string>
+    <string name="meishe_first_makeup_face_analysis_toast">First time face analysis for makeup filter, please wait a few seconds</string>
+    <string name="popular_creators">Popular Creators</string>
+    <string name="view_all">See All</string>
+    <string name="saved">Saved</string>
+    <string name="bookmark">Bookmark</string>
+    <string name="transaction_history">Transaction History</string>
+
+    <string name="txt_trimming_video">Processing Video…</string>
+    <string name="txt_done">Done</string>
+    <string name="txt_cancel">Cancel</string>
+    <string name="txt_edt_video">Edit Video</string>
+    <string name="txt_smaller">Video should be smaller than</string>
+    <string name="open_file_location">Open file location?</string>
+    <string name="txt_failed_to_trim">Failed to trim</string>
+    <string name="video_should_less_than_seconds">Video should not be more than %d seconds</string>
+    <string name="view">View</string>
+    <string name="more">More</string>
+    <string name="audio_category">Audio Category</string>
+    <string name="select_audio_category">Select audio category</string>
+    <string name="downloading">Downloading</string>
+    <string name="accept_author">Please indicate that you have read the authorized condition.</string>
+    <string name="original_audio_by">Original sound by</string>
+    <string name="by">by</string>
+    <string name="subscribed_successfully">Subscribed successfully</string>
+    <string name="none">None</string>
+    <string name="download_successfully">Downloaded successfully</string>
+    <string name="download_in_progress">Download in progress</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="video_not_uploaded">Video still processing</string>
+    <string name="call">Call</string>
+    <string name="my_profile">My profile</string>
+    <string name="read_more">...Read More</string>
+    <string name="read_less">...Read Less</string>
+    <string name="package_empty_description">No package added</string>
+    <string name="all">All</string>
+    <string name="use_audio_description">Allow to use your sound for others</string>
+    <string name="audio_record_permission_error">Could not record audio, please enable permissions in app settings</string>
+    <string name="retry">Retry</string>
+    <string name="video_not_found">Video not found</string>
+    <string name="no_audio_description">Video don\'t have Audio</string>
+    <string name="unable_to_reach_server">Unable to reach server</string>
+    <string name="already_tagged">Already tagged!</string>
+    <string name="delete">Delete</string>
+    <string name="delete_video_description">Are you sure want to delete this video? This action cannot be undone.</string>
+    <string name="video_deleted_successfully">Video deleted successfully</string>
+    <string name="edit">Edit</string>
+    <string name="every_one">Everyone</string>
+    <string name="only_me">Only me</string>
+    <string name="video_updated_successfully">Video updated successfully</string>
+    <string name="authorize_content">I am authorized to upload this content</string>
+    <string name="authorized">authorized</string>
+    <string name="confirm_ownership">Confirm Ownership</string>
+    <string name="confirm">Confirm</string>
+    <string name="audio_disabled_description">Audio visibility disabled by this user</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="really_want_del_acc">Are you sure want to Delete Account?</string>
+    <string name="delete_acc_successfully">Account Deleted successfully</string>
+    <string name="response_del_acc">Your account has been deleted. For details Kindly contact admin.</string>
+    <string name="notification_del_acc">This user account has been deleted</string>
+    <string name="deactive_admin">This Account is dictated by Admin</string>
+
+    //Antmedia
+    <string name="my_video">My video</string>
+    <string name="really_remove_from_list">Do you really want to remove the video from the list?</string>
+    <string name="live_streams">Live streams</string>
+    <string name="using_video_capture">Using video capture?</string>
+    <string name="back_camera">Back camera</string>
+    <string name="capture_setting">Capture setting</string>
+    <string name="rear_camera">Front camera</string>
+    <string name="stop_broadcasting">Stop broadcasting</string>
+    <string name="broadcast_details">Broadcast details</string>
+    <string name="hide_chat">Hide chat</string>
+    <string name="report_broadcast">Report Broadcast</string>
+    <string name="delete_broadcast">Delete Broadcast</string>
+    <string name="really_delete_video">Are you sure want to delete video?</string>
+    <string name="total_viewers">Total viewers</string>
+    <string name="duration">Duration</string>
+    <string name="total_likes">Total likes</string>
+    <string name="live_viewers">Live viewers</string>
+    <string name="double_tap_to_flip_camera">Double tap to Flip camera</string>
+    <string name="you_are_now">You are now</string>
+    <string name="your_broadcast_deactivated_by_admin">Your broadcast has been blocked by Admin</string>
+    <string name="stop_publish_description">Do you really want to stop publish?</string>
+    <string name="pip_close_cd">Close live</string>
+    <string name="camera_not_running_properly">Camera is not running properly</string>
+    <string name="streaming_not_finished">Your previous broadcast still sends packets due to slow internet speed</string>
+    <string name="oopps_shouldnt_happen">Oopps this shouldn\'t be happened. Please let the library developer this status</string>
+    <string name="broadcast_connection_lost">Connection to media server is lost</string>
+    <string name="low_bandwidth">Network speed is low. Latency is increasing.</string>
+    <string name="not_eligible_for_broadcast">Your device is not eligible to broadcast. There is no hardware encoder.</string>
+    <string name="no_network_connectivity">You\'re not connected to any network. Please connect to Internet</string>
+    <string name="stop">Stop</string>
+    <string name="permission_is_required">Camera and Microphone permission is required to run this app</string>
+    <string name="permission">Permission</string>
+    <string name="app_doesnot_work_without_permissions">App does not work without permissions. Please give Camera and Record Audio permission on app settings</string>
+    <string name="first_call_open_camera">First call openCamera function</string>
+    <string name="only_one_camera_exists">Only one camera exists in this device</string>
+    <string name="camera_permission_is_required">Camera permission is required to run this app</string>
+    <string name="microphone_permission_is_required">Microphone permission is required to run this app</string>
+    <string name="your_stream_end_description">Your streaming is ended now</string>
+    <string name="stream_end_description">Streaming is ended now</string>
+    <string name="enter_comments">Enter comments</string>
+    <string name="error_querying_decoders">Unable to query device decoders</string>
+    <string name="tips2">Tip: Be sure to broadcast for atleast few minutes to make it easier for people to find you.</string>
+    <string name="undo_report_broadcast">Undo Report Broadcast</string>
+    <string name="initializing">Initializing…</string>
+    <string name="something_wrong">Somthing went wrong</string>
+    <string name="reported_successfully">Report sent to successfully</string>
+    <string name="what_s_happening">What\'s happening</string>
+    <string name="go_live">Go Live</string>
+    <string name="tips">Tip: Write a title before you start your broadcast and meet people with similar interests!</string>
+    <string name="read_phone_state_permission_forandroid12">Please Enable NearBy Device Permission on your device for Live Stream</string>
+    <string name="delete_this_video">Are you sure you want to delete this video?This action cannot be undone.</string>
+    <string name="need_permission_to_access">We need a permission to access!</string>
+    <string name="need_publish_permission_to_access">We need a camera , microphone , Nearbydevice permission to access!</string>
+    <string name="need_chat_permission_to_access">We need a camera and photos,video permission to access!</string>
+    <string name="need_video_permission_to_access">We need a camera, photos and videos , Microphone , Music and Audio permission to access!</string>
+    <string name="need_plus_permission_to_access">We need a permission For Record video and gallery</string>
+    <string name="need_permission_to_notify_access">We need a Notification permission to access!</string>
+    <string name="empty" translatable="false"></string>
+    <string name="Account_block">Account is blocked</string>
+    <string name="image_not_support">Image file not supported, Choose Video</string>
+    <string name="reachlimt">you are reach out the limit..</string>
+    <string name="upload_pic_from">Upload picture from</string>
+    <string name="network_error">Network Error..!!</string>
+    <string name="auth_text"></string>
+    <string name="Optim_text">Optimizing....</string>
+    <string name="stream_joined">Joined</string>
+    <string name="success_report">Reported successfully</string>
+    <string name="success_unreport">Report Undo Successfully</string>
+    <string name="fav_success">Favourite successfully</string>
+    <string name="fav_unsuccess">undo Favourite successfully</string>
+    <string name="reportt_success_alert">شكرًا! تم تسجيل تقريرك بنجاح.</string>
+    <string name="undo_reportt_successfully">تراجع عن التقرير بنجاح</string>
+    <string name="privacy_friends">Friends</string>
+    <string name="privacy_off">Off</string>
+
+    <string name="host_stream_end_description">Streaming is ended by host</string>
+    <string name="unblock_follow_description">Unblock user to follow</string>
+
+    <string name="item_firsttitle">شروط الاستخدام</string>
+    <string name="item_secondtitle">سياسة الخصوصية</string>
+    <string name="item_thirdtitle">صفحة المساعدة</string>
+    <string name="item_fourthtitle">التعليمات</string>
+
+    <string name="text_host">Host</string>
+    <string name="text_end_stream">Stream is ended by </string>
+    <string name="text_seat_filled">Cohost seat already filled</string>
+    <string name="text_host_mute">Not enable the permission to mute the host audio</string>
+    <string name="text_host_unmute">Not enable the permission to unmute the host audio</string>
+    <string name="text_permission">Not enable the permission</string>
+    <string name="text_sent">sent a</string>
+    <string name="text_gift_to">gift to</string>
+    <string name="text_sent_new">Sent</string>
+    <string name="text_send_request">Send a request to be in </string>
+    <!--    <string name="text_live_video">wants to join</string>-->
+    <string name="text_live_video">requested you to join</string>
+    <string name="text_rejected_your_request">Rejected your request</string>
+    <string name="text_accepted_your_request">Accepted your request</string>
+    <string name="text_select_gift">Please Select The Gift</string>
+    <string name="text_gift_name">Gift Name</string>
+    <string name="text_send_new">Send</string>
+    <string name="text_send_gift">Send Gift</string>
+    <string name="text_live_viewers">Live Viewers</string>
+    <string name="text_request_send">Request send and waiting for approval</string>
+    <string name="text_send">Send</string>
+    <string name="text_req_send">Request Sent</string>
+    <!--    <string name="text_req_send">Sent</string>-->
+    <string name="text_accepted">Accepted</string>
+    <string name="text_rejected">Rejected</string>
+    <string name="text_joined">Joined</string>
+
+    //gateways
+    <string name="google_pay">Google Pay</string>
+    <string name="pay_pal">PayPal</string>
+    <string name="aws_payment">AWS Payment</string>
+
+    <string name="liveaudioroom_you">You</string>
+    <string name="liveaudioroom_speaker">Speaker</string>
+    <string name="liveaudioroom_host">Host</string>
+    <string name="permission_explain_camera">Camera access is required to start a live.</string>
+    <string name="permission_explain_location">Location access is required to start a Chobi.</string>
+    <string name="permission_explain_mic">Microphone access is required to start a live.</string>
+    <string name="permission_explain_camera_mic">Camera and microphone access are required to start a live.</string>
+    <string name="settings_camera">Please go to system settings to allow camera access. </string>
+    <string name="settings_location">Please go to system settings to allow location access. </string>
+    <string name="settings_mic">Please go to system settings to allow microphone access. </string>
+    <string name="settings_camera_mic">Please go to system settings to allow camera and microphone access.</string>
+    <string name="ok">OK</string>
+    <string name="reject">Reject</string>
+    <string name="followers">Followers</string>
+    <string name="recharge">Recharge</string>
+    <string name="edt_prf">Edit Profile</string>
+    <string name="txt_host_reconnecting">host reconnecting</string>
+    <string name="txt_leaderboard">leader board</string>
+    <string name="txt_gifters_ranking">Gifters Ranking</string>
+    <string name="txt_creators_ranking">Creators Ranking</string>
+    <string name="txt_hourly">Hourly</string>
+    <string name="txt_daily">Daily</string>
+    <string name="txt_weekly">Week</string>
+    <string name="txt_add_comment">Add a comment</string>
+    <string name="txt_multilive">Multi live</string>
+    <string name="txt_plushost">+Host</string>
+    <string name="txt_plusguest">+Guest</string>
+
+    <string name="verif_edit_profile">Verify / Edit Profile</string>
+
+    //transaction history
+    <string name="all_types">All types</string>
+    <string name="purchase_of_coins">Purchase of Coins</string>
+    <string name="exchange_of_coins">Exchange of Coins</string>
+    <string name="withdrawal">Withdrawal</string>
+    <string name="choose_type">Choose Type</string>
+
+    <string name="invalid_paypal_id">Invalid Paypal ID/Email, Please Try Again!</string>
+    <string name="enter_withdraw_amount">Enter Withdraw Amount</string>
+
+    <string name="amount_greater_than">Minimum amount to be withdrawn should be greater than </string>
+    <string name="nd_less_than">and less than or equal to</string>
+
+    <string name="verify">Verify</string>
+    <string name="verified">Verified</string>
+    <string name="daily_with_drawl_limit">Daily withdrawal limit (Remain/Total)</string>
+    <string name="daily_payout_limit_reached">Daily payout limit reached</string>
+    <string name="enter_custom_amount">Enter custom amount or number</string>
+    <string name="or_choose">(OR - Choose)</string>
+    <string name="please_validate_profile">Please Validate Profile First</string>
+
+    <string name="transaction_details">Transaction Details</string>
+    <string name="status">Status</string>
+    <string name="payment_method">Payment Method</string>
+    <string name="date_and_time">Date and Time</string>
+    <string name="transaction_id">Transaction ID</string>
+    <string name="download_invoice">Download Invoice</string>
+    <string name="purchased_coin_mobile">Purchased coins on mobile</string>
+
+    <string name="image_validation_error">No image uploaded, please upload before sending request</string>
+    <string name="no_id_uploaded_validation_error">No ID uploaded, please upload before sending request</string>
+    <string name="no_email_validation_error">Please enter email before sending request</string>
+    <string name="no_name_validation_error">Name cannot be left blank</string>
+    <string name="email_request_sent">Verification request has been sent to your mail id, Please verify it.</string>
+    <string name="recent_pk_amount">Recent PK winning amount is</string>
+    <string name="pk_winning_amount">The PK winning amount will be credited only after 72 hours</string>
+
+    <string name="gift_to_coin">Gift to coin</string>
+    <string name="you_earned">You earned</string>
+    <string name="name_length">Name length should be between 4-20 characters</string>
+    <string name="enter_valid_email">Please enter valid emailId</string>
+
+    <string name="edit_profile">Edit Profile</string>
+    <string name="available_gems">Available Gems :</string>
+    <string name="switch_live">Switch Live</string>
+    <string name="no_guest_found">No Guest found!</string>
+    <string name="live_request">Live Request</string>
+    <string name="streamers_list">Streamers List</string>
+    <string name="no_live_streams">No Live streams</string>
+    <string name="invite_sent">Invite sent</string>
+    <string name="_1_on_1_battle_zone">1 on 1 Battle Zone</string>
+    <string name="select_time_for_1_on_1_battle_zone">Select time for 1 on 1 battle zone</string>
+    <string name="match_invite">Match Invite</string>
+    <string name="start_match">start match</string>
+    <string name="decline">Decline</string>
+    <string name="accept">Accept</string>
+    <string name="match">Match</string>
+    <string name="reset_on">"Reset on "</string>
+    <string name="no_contributors_found_yet">No contributors found yet!</string>
+    <string name="live_camera_was_paused">Live Camera was paused!</string>
+    <string name="live_camera_was_resumed">Live Camera was resumed!</string>
+    <string name="req">+Req</string>
+    <string name="requested_for_cohost">" requested for cohost"</string>
+    <string name="victory_lap">"Lap Time "</string>
+    <string name="kicked_out_from_stream">" kicked out from Stream!"</string>
+    <string name="request_send_successfully">Request send successfully!</string>
+    <string name="already_request_received_from_this_guest">Already request received from this Guest!</string>
+    <string name="you_re_kicked_out_from_stream_by_stream_owner">You\'re kicked out from Stream by stream owner!</string>
+    <string name="already_request_received_from_this_host">Already request received from this Host!</string>
+
+    <string name="auto_scroll_on">Auto scroll up is on</string>
+    <string name="auto_scroll_off">Auto scroll up is off</string>
+    <string name="disable_auto_scroll">Disable\nAuto Scroll</string>
+    <string name="auto_scroll">Auto Scroll</string>
+    <string name="mins">" Mins"</string>
+    <string name="login_with_google">Login with Google</string>
+
+    <string name="glog" translatable="false">983012117175-gkdbs4v1a741fklc4pu56lp8f3gupf3v.apps.googleusercontent.com</string>
+    <string name="cohost_request_is_declined">Cohost request is Declined!</string>
+    <string name="joined_in_another_battle">" joined in another battle!"</string>
+
+    <string name="tag_public">Public</string>
+    <string name="tag_private">Private</string>
+    <string name="search_for_people">Search for People</string>
+    <string name="d_selected">%d selected</string>
+    <string name="live_stream_service_unavailable">Live stream service under maintenance!</string>
+    <string name="wallet_service_under_maintenance">Wallet service under maintenance!</string>
+    <string name="win_x"><font color="#FF7954">WIN </font><font color="#FFFFFF">x %s</font></string>
+    <string name="browse_live_videos">Browse LIVE Videos</string>
+    <string name="live_has_ended">LIVE has ended</string>
+
+
+    <string name="txt_request_sent">Request Sent</string>
+    <string name="txt_request_received">Request Received</string>
+    <string name="txt_suing_audio_only">you will connect using audio only</string>
+    <string name="txt_disconnect_with_host">Disconnect with Host</string>
+    <string name="txt_yourfeedback">Your feedback will be used to improve multi-guest experience. Select only one category at a time. Thankyou </string>
+    <string name="txt_disconnect">Disconnect</string>
+    <string name="mention">"\@%s "</string>
+    <string name="follow_back">Follow back</string>
+    <string name="_10_days">10 Days</string>
+    <string name="hide_my_ranking">Hide my ranking</string>
+
+
+    <string name="beauty_reset">Reset</string>
+    <string name="beauty_none">None</string>
+    <string name="beauty_group_basic">Basic</string>
+    <string name="beauty_basic_smoothing">Smoothing</string>
+    <string name="beauty_basic_skin_tone">Skin Tone</string>
+    <string name="beauty_basic_blusher">Blusher</string>
+    <string name="beauty_basic_sharpening">Sharpening</string>
+    <string name="beauty_basic_wrinkles">Wrinkles</string>
+    <string name="beauty_basic_dark_circles">Dark Circles</string>
+
+    <string name="beauty_group_advanced">Advanced</string>
+    <string name="beauty_advanced_face_slimming">Face Slimming</string>
+    <string name="beauty_advanced_eye_enlarging">EyeEnlarging</string>
+    <string name="beauty_advanced_eye_brightening">Eye Brightening</string>
+    <string name="beauty_advanced_chin_lengthening">Chin Lengthening</string>
+    <string name="beauty_advanced_mouth_reshape">Mouth Reshape</string>
+    <string name="beauty_advanced_teeth_whitening">Teeth Whitening</string>
+    <string name="beauty_advanced_nose_slimming">NoseSlimming</string>
+    <string name="beauty_advanced_nose_lengthening">Nose Lengthening</string>
+    <string name="beauty_advanced_face_shortening">Face Shortening</string>
+    <string name="beauty_advanced_mandible_slimming">Mandible Slimming</string>
+    <string name="beauty_advanced_cheekbone_slimming">Cheekbone Slimming</string>
+    <string name="beauty_advanced_forehead_slimming">Forehead Slimming</string>
+
+    <string name="beauty_group_makeup_lipstick">Lipstick</string>
+    <string name="beauty_makeup_lipstick_cameo_pink">Cameo Pink</string>
+    <string name="beauty_makeup_lipstick_sweet_orange">Sweet Orange</string>
+    <string name="beauty_makeup_lipstick_rust_red">Rust Red</string>
+    <string name="beauty_makeup_lipstick_coral">Coral</string>
+    <string name="beauty_makeup_lipstick_red_velvet">Red Velvet</string>
+
+    <string name="beauty_group_makeup_blusher">Blusher</string>
+    <string name="beauty_makeup_blusher_slightly_drunk">Slightly Drunk</string>
+    <string name="beauty_makeup_blusher_peach">Peach</string>
+    <string name="beauty_makeup_blusher_milky_orange">Milky Orange</string>
+    <string name="beauty_makeup_blusher_milky_apricot_pink">Apricot Pink</string>
+    <string name="beauty_makeup_blusher_milky_sweet_orange">Sweet Orange</string>
+
+
+    <string name="beauty_group_makeup_eyelashes">Eyelashes</string>
+    <string name="beauty_makeup_eyelashes_natural">Natural</string>
+    <string name="beauty_makeup_eyelashes_tender">Tender</string>
+    <string name="beauty_makeup_eyelashes_curl">curl</string>
+    <string name="beauty_makeup_eyelashes_everlong">long</string>
+    <string name="beauty_makeup_eyelashes_thick">thick</string>
+
+    <string name="beauty_group_makeup_eyeliner">EyeLiner</string>
+    <string name="beauty_makeup_eyeliner_natural">Natural</string>
+    <string name="beauty_makeup_eyeliner_cat_eye">Cat Eye</string>
+    <string name="beauty_makeup_eyeliner_naughty">Naughty</string>
+    <string name="beauty_makeup_eyeliner_innocent">Innocent</string>
+    <string name="beauty_makeup_eyeliner_dignified">Dignified</string>
+
+    <string name="beauty_group_makeup_eyeshadow">EyeShadow</string>
+    <string name="beauty_makeup_eyeshadow_pink_mist">Pink Mist</string>
+    <string name="beauty_makeup_eyeshadow_shimmer_pink">Shimmer Pink</string>
+    <string name="beauty_makeup_eyeshadow_tea_brown">Tea Brown</string>
+    <string name="beauty_makeup_eyeshadow_bright_orange">Bright Orange</string>
+    <string name="beauty_makeup_eyeshadow_mocha_brown">Mocha Brown</string>
+
+    <string name="beauty_group_makeup_colored_contacts">Colored Contacts</string>
+    <string name="beauty_makeup_colored_contacts_darknight_black">DarkNight Black</string>
+    <string name="beauty_makeup_colored_contacts_starry_blue">Starry Blue</string>
+    <string name="beauty_makeup_colored_contacts_brown_green">Brown Green</string>
+    <string name="beauty_makeup_colored_contacts_lights_brown">Lights Brown</string>
+    <string name="beauty_makeup_colored_contacts_chocolate_contacts">Chocolate Contacts</string>
+
+    <string name="beauty_group_style_makeup">Style Makeup</string>
+    <string name="beauty_group_style_innocent_eyes">Innocent Eyes</string>
+    <string name="beauty_group_style_milky_eyes">Milky Eyes</string>
+    <string name="beauty_group_style_cutie_cool">Cutie Cool</string>
+    <string name="beauty_group_style_pure_sexy">Pure Sexy</string>
+    <string name="beauty_group_style_flawless">Flawless</string>
+
+    <string name="beauty_group_filter">Filters</string>
+    <string name="beauty_filter_natural_creamy">Creamy</string>
+    <string name="beauty_filter_natural_brighten">Brighten</string>
+    <string name="beauty_filter_natural_fresh">Fresh</string>
+    <string name="beauty_filter_natural_autumn">Autumn</string>
+    <string name="beauty_filter_gray_monet">Monet</string>
+    <string name="beauty_filter_gray_night">Night</string>
+    <string name="beauty_filter_gray_filmlike">Film-like</string>
+    <string name="beauty_filter_dreamy_sunset">Sunset</string>
+    <string name="beauty_filter_dreamy_cozily">Cozily</string>
+    <string name="beauty_filter_dreamy_sweet">Sweet</string>
+
+    <string name="beauty_group_sticker">Stickers</string>
+    <string name="beauty_sticker_animal">Animal</string>
+    <string name="beauty_sticker_dive">Dive</string>
+    <string name="beauty_sticker_cat">Cat</string>
+    <string name="beauty_sticker_watermelon">WaterMelon</string>
+    <string name="beauty_sticker_deer">Deer</string>
+    <string name="beauty_sticker_cool_girl">Cool Girl</string>
+    <string name="beauty_sticker_clown">Clown</string>
+    <string name="beauty_sticker_claw_machine">Claw Machine</string>
+    <string name="beauty_sticker_sailor_moon">Sailor Moon</string>
+
+    <string name="beauty_group_background">Background</string>
+    <string name="beauty_background_portrait_segmentation">Portrait Segmentation</string>
+    <string name="beauty_background_mosaicing">Mosaicing</string>
+    <string name="beauty_background_gaussian_blur">Gaussian Blur</string>
+    <string name="only_people_with_more_than_100_followers_can_post_live">Only people with more than %s of followers can go live.</string>
+    <string name="login_with_aws">Login with AWS OTP</string>
+    <string name="add_bio">Add Bio</string>
+    <string name="edit_bio">Edit Bio</string>
+    <string name="change_photo">Change Photo</string>
+    <string name="about_you">About you</string>
+    <string name="social">Social</string>
+    <string name="instagram">Instagram</string>
+    <string name="add_email">Add your Email</string>
+    <string name="add_phone">Add your Mobile no</string>
+    <string name="add_paypal">Add your PayPal</string>
+    <string name="add_inst">"Add your Instagram "</string>
+    <string name="add_facebook">Add your Facebook</string>
+    <string name="your_nickname_can_only_be_changed_once_every_days">Your nickname can only be changed once every %1$s days.</string>
+    <string name="oops_empty_field_cannot_be_saved">Oops! Empty field cannot be saved!</string>
+    <string name="only_characters_are_allowed">Only %1$s characters are allowed!</string>
+    <string name="rewards">Rewards</string>
+
+    <string name="txt_null_profile">An error occurred while processing the profile response</string>
+    <string name="txt_null">An error occurred while processing the response</string>
+    <string name="goal_achieved">Goal achieved!</string>
+    <string name="you_haven_t_reached_this_level_yet">You haven’t reached this level yet</string>
+
+    <string name="hide_my_level">Hide my level</string>
+    <string name="wallet">Wallet</string>
+    <string name="get_coins">Custom charge option</string>
+
+    <string name="hide_my_rank_hourly">Hide my ranking hourly</string>
+    <string name="hide_my_rank_weekly">Hide my ranking weekly</string>
+    <string name="hide_my_rank_monthly">Hide my ranking monthly</string>
+    <string name="hide_my_rank_day">Hide my ranking daily</string>
+    <string name="txt_mute_microphone">Mute microphone</string>
+    <string name="txt_pause_camera">Pause Camera</string>
+    <string name="txt_flip_camera">Flip Camera</string>
+    <string name="txt_cohost">Co-host</string>
+    <string name="txt_gift">   Gift  </string>
+    <string name="txt_multi">Multi</string>
+    <string name="txt_share">Share</string>
+    <string name="msg_galaxy_gift_sent">sent a galaxy gift</string>
+    <string name="txt_to">to</string>
+    <string name="txt_joined_on">joined on</string>
+    <string name="txt_joins_live">\'s live</string>
+    <string name="txt_watchlive_content">Watch LIVE and send a Gift now</string>
+    <string name="txt_rejected_message">rejected your request</string>
+    <string name="txt_accepted_message">accepeted your request</string>
+    <string name="txt_add_new_comment">Add Comments</string>
+    <string name="watch_live_and_send_a_gift_now">Watch LIVE and send a Gift now</string>
+    <string name="first_character_cannot_be_a_number">First character cannot be a number</string>
+    <string name="minimum_4_characters_needed">Minimum 4 characters needed!</string>
+    <string name="s_sent_a_galaxy_gift_s_to_s">%s sent a galaxy gift %s to %s</string>
+    <string name="s_joined_on_s_s_live">%s joined on %s\'s live</string>
+
+    <string name="live_welcome_msg">Hi there,  welcome to Chobi Live. Have fun message, send gifts, send likes and be part of the conversation in real time.
+Please remember to follow community guidelines. Creators and Viewers must be 18 or older to go live, recharge and send gift and to use many other functions.</string>
+    <string name="d_new_comments">%s New comments</string>
+    <string name="txt_multi_setting">Multilive</string>
+    <string name="txt_pk_setting">Pk Live</string>
+    <string name="txt_followed">followed</string>
+    <string name="txt_unfollowed">unfollowed</string>
+
+    <string name="multi_txt_off">Enable Multi</string>
+    <string name="multi_txt_on">Turn on Multi</string>
+    <string name="pk_txt_off">Enable PK</string>
+    <string name="pk_txt_on">Turn on PK</string>
+
+    <string name="mute_audio">Mute Audio</string>
+    <string name="mute_video">Mute Video</string>
+
+    <string name="poor_network">poor network connection...</string>
+    <string name="chat_off">Chat disabled</string>
+    <string name="text_blocked_alert">The input contains offensive language and cannot be processed.</string>
+    <string name="hourly_ranking">Hourly Rank  </string>
+
+
+    <string name="convert_title1">Live Broadcast for 17 days</string>
+    <string name="convert_title2">30 hours live per month</string>
+    <string name="convert_title3">Daily 6 challenges per day</string>
+    <string name="convert_title4">180 challenges per month</string>
+    <string name="convert_title5">Minimum withdraw limit USD 100</string>
+    <string name="click_color">Select Chat Color</string>
+    <string name="color_apper">Color Appearance</string>
+    <string name="select_one_color">Please, Choose any one Color..!!</string>
+    <string name="select_revert">Not choosing, any one Color..!!</string>
+    <string name="choose_color">Choose Color</string>
+    <string name="revert">Revert</string>
+
+    //for livesummary page
+    <string name="ended_txt">LIVE has ended</string>
+    <string name="ended_secons">Streamed</string>
+    <string name="live_counter">LIVE counter</string>
+    <string name="ended_gift">You\'re doing great. Keep up the good work!</string>
+    <string name="ended_viewers">Viewers</string>
+    <string name="ended_diamonds">Diamonds</string>
+    <string name="ended_newfollowers">New followers</string>
+    <string name="ended_gift_txt">Gifters</string>
+    <string name="ended_topviewers">Top Viewers</string>
+    <string name="ended_creator">LIVE creators you many want to follow</string>
+    <string name="ended_rec">LIVE recordings</string>
+    <string name="ended_rec_len">Repurpose your LIVE content as videos and reach a wider audience</string>
+    <string name="ended_heading">Live Summary</string>
+    <string name="ended_livecreator">Live Creators</string>
+    <string name="no_ended_livecreator">No Live Creators</string>
+    <string name="no_ended_topviewers">No Top Viewers</string>
+    <string name="account_no">Account full name</string>
+    <string name="iban_number">IBAN number</string>
+    <string name="bank_name">Bank name</string>
+    <string name="binance_address">Binance address</string>
+    <string name="binance_alert_msg">*\t\t Send only using the Tron (TRC20) network. Using any other network may result in rejection of transaction or loss of funds.\n\n
+*\t\t Deposit only by selecting TXC20 or TRX Network as we do not support other network for now.</string>
+    <string name="paypal">PAYPAL</string>
+    <string name="crypto">CRYPTO</string>
+    <string name="payoneer">PAYONEER</string>
+    <string name="binance">Binance</string>
+    <string name="str_winners">Win\n</string>
+    <string name="str_loose">Loose</string>
+    <string name="home">Home</string>
+    <string name="inbox">Inbox</string>
+    <string name="profile">Profile</string>
+    <string name="likes">Likes</string>
+    <string name="posts">Posts</string>
+    <string name="s_total_likes">%s Total Likes</string>
+    <string name="s_received_a_total_of_s_likes_from_all_videos">%s received a total of %s likes from all videos.</string>
+    <string name="next_update">Next Update</string>
+    <string name="c_host">C-host</string>
+    <string name="control_menu">Control Menu</string>
+    <string name="guest">Guest</string>
+    <string name="gift_gallery">Gift Gallery</string>
+    <string name="popular_live">Popular Live</string>
+    <string name="suggested_creators">Suggested creators</string>
+    <string name="invite">Invite</string>
+    <string name="invite_to_join_live">Invite to join LIVE</string>
+    <string name="no_creators_found">No creators found</string>
+    <string name="go_live_together">Go LIVE Together</string>
+    <string name="messages">Messages</string>
+    <string name="friends_on_live">Friends on Live</string>
+    <string name="microphone">Microphone</string>
+    <string name="go_live_privacy">Go LIVE Privacy</string>
+    <string name="public_live">Public LIVE</string>
+    <string name="private_live">Private LIVE</string>
+    <string name="mic">Mic</string>
+    <string name="add_topic">Add Topic</string>
+    <string name="add_a_topic">Add a Topic</string>
+    <string name="continue_your_live_journey_and_get_the_full_live_experience">Continue your LIVE journey and get the full LIVE experience</string>
+    <string name="live_center">LIVE Center</string>
+    <string name="host_already_invited">Host already invited!</string>
+    <string name="live_rewards">LIVE Rewards</string>
+    <string name="game_rewards">GAME Rewards</string>
+    <string name="accumulated_diamonds_s">Accumulated Diamonds: %s</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="exchange">Exchange</string>
+    <string name="daily_withdrawal_limit_remain_total_s_s">Daily withdrawal limit (Remain/Total) %s / %s</string>
+    <string name="go_live_now_to_collect_more_rewards"><![CDATA[Go LIVE now to collect more rewards >]]></string>
+    <string name="go_game_now_to_collect_more_rewards"><![CDATA[Go GAME now to collect more rewards >]]></string>
+    <string name="transactions">Transactions</string>
+    <string name="by_continuing_you_agree_to_the_virtual_item_policy_this_exchange_is_not_eligible_for_a_refund">By continuing, you agree to the Virtual Item Policy. this exchange is not eligible for a refund</string>
+    <string name="available_s_s_coins">Available: %s (%s coins)</string>
+    <string name="exchange_earnings_for_coins">Exchange earnings for Coins</string>
+    <string name="available_balance_to_exchange_for_coins">Available balance to exchange for Coins</string>
+    <string name="total">Total</string>
+    <string name="from_live_rewards_s_s_coins">From LIVE rewards: %s (%s coins)</string>
+    <string name="add_payment_method">Add payment method</string>
+    <string name="withdraw_amount">Withdraw amount</string>
+    <string name="amount_you_receive_s">Amount you receive: %s</string>
+    <string name="manage_method">Manage method</string>
+    <string name="you_can_add_or_manage_payment_methods_and_view_details_on_each_method_screen">You can add or manage payment methods, and view details on each method screen</string>
+    <string name="you_haven_t_added_any_payment_account">You haven’t added any payment account.</string>
+    <string name="choose_payout_method">Choose payout method</string>
+    <string name="custom">Custom</string>
+    <string name="number_of_coins">Number of Coins</string>
+    <string name="amount">%1$s %2$s</string>
+    <string name="coins_balance">Coins Balance</string>
+    <string name="select_a_payment_method_to_proceed">Select a payment method to proceed!</string>
+    <string name="please_enter_a_amount_to_proceed">Please enter a amount to proceed!</string>
+    <string name="payout_failed">Payout Failed</string>
+    <string name="yes_logout">Yes, Logout</string>
+    <string name="yes_delete">Yes, Delete</string>
+    <string name="request_success">Request Success</string>
+    <string name="action_needed">Action needed!</string>
+    <string name="login_with_whatsapp">Login with WhatsApp</string>
+    <string name="continue_with_whatsapp">Continue with WhatsApp</string>
+    <string name="continue_with_mobile">Continue with Mobile</string>
+    <string name="by_registering_you_agree_to_our_terms_of_service_and_privacy_policy_for_the_chobi">By registering, you agree to our Terms of Service and privacy policy for the chobi</string>
+    <string name="new_here_sign_up">New here? Sign up</string>
+    <string name="login">Login</string>
+    <string name="go_to_feed">Go to feed</string>
+    <string name="title">Title</string>
+    <string name="user_not_found">User not Found!</string>
+    <string name="or_continue_with">or continue with</string>
+    <string name="all_activity">All Activity</string>
+    <string name="mentions_tags"><![CDATA[Mentions & Tags]]></string>
+    <string name="this_week">This Week</string>
+    <string name="this_month">This Month</string>
+    <string name="last_month">Last Month</string>
+    <string name="months_ago">%1$s months ago</string>
+    <string name="gift">Gift</string>
+    <string name="no_viewers_found">No viewers found</string>
+    <string name="top_viewers">Top Viewers</string>
+    <string name="disable_multi">Disable Multi</string>
+    <string name="disable_pk">Disable PK</string>
+    <string name="select_a_partner_host_to_start_battle">Select a partner host to start battle!</string>
+    <string name="you_don_t_have_access_to_view_this_private_live_stream">You don\'t have access to view this Private Live stream</string>
+    <string name="snapchat">Snapchat</string>
+    <string name="add_bio_link">Add Bio Link</string>
+    <string name="add_snapchat">Add Snapchat link</string>
+    <string name="enter_valid_biolink">Enter valid bio link</string>
+    <string name="enter_valid_instalink">Enter valid Instagram profile link</string>
+    <string name="enter_valid_facebooklink">Enter valid Facebook profile link</string>
+    <string name="enter_valid_snapchatlink">Enter valid Snapchat profile link</string>
+    <string name="contributors_ranking">Contributors Ranking</string>
+    <string name="refresh">Refresh</string>
+
+    <string name="winning_message">The winning amount and received gifts (%1$d gems) will be credited only after 72 hours</string>
+    <string name="not_ableto_withdraw">Can\'t withdraw this amount, because the minimum value is greater than the maximum value</string>
+    <string name="warning_note">Please fill the correct details if the details are wrong we are not responsible for your loss</string>
+    <string name="credited_amount_note">Amount will credited to your account within 3 working days</string>
+    <string name="request_success_new">Success</string>
+    <string name="rewards_text">Total number of coins earned: %1$s</string>
+    <string name="available_redeem">Available for redeem: %1$s</string>
+    <string name="reward_crafted">*Reward of <b>%1$s</b> crafted will be updated in <b>72 hrs</b>.</string>
+    <string name="locked_rewards">Locked Rewards</string>
+    <string name="earned_last72_hrs">Earned last 72 hrs</string>
+    <string name="live_rewards1">Total LIVE Rewards</string>
+    <string name="game_rewards1">Total GAME Rewards</string>
+    <string name="available_redeem1">Available to redeem</string>
+    <string name="amount_greater_than_zero">Amount should be greater than 0</string>
+    <string name="nd_less_than1">and less than %1$s</string>
+    <string name="payoneer_toast">For bank min withdraw amount must be greater that $50</string>
+    <string name="max_level_recharged">You have reached today\'s limit. Now you can\'t buy any coins. Please wait for 24 hours.</string>
+    <string name="daily_withdrawal_limit_remain_total">Daily withdrawal limit (Remain/Total):</string>
+    <string name="daily_withdrawal_limit_remain_total_single">Daily withdrawal limit(Remain/Total):</string>
+    <string name="kindly_select_any_one_of_package_forexchange">kindly select any one of package for exchange</string>
+    <string name="hide_my_creators_ranking">Hide my creators ranking</string>
+    <string name="enter_your_bank_name">Enter your bank name</string>
+    <string name="enter_your_iban_number">Enter your bank IBAN number</string>
+    <string name="enter_your_binance_address">Enter your bank binance address</string>
+    <string name="enter_your_account_name">Enter your account name</string>
+    <string name="bank_address">Bank Address</string>
+    <string name="enter_your_bank_address">Enter your bank address</string>
+    <string name="unfollow_description_friends">Unfollow this person? You and this person are currently friends</string>
+    <string name="invited_pk_user_went_out">Invited user went out</string>
+    <string name="already_in_mls">already in Multilive</string>
+    <string name="payoneer_bank">Bank</string>
+    <string name="apply_filter">Apply Filters</string>
+    <string name="user_blc">Block User</string>
+    <string name="user_unblc">UnBlock User</string>
+    <string name="turn_on_comments">Turn On Comments</string>
+    <string name="turn_off_comments">Turn Off Comments</string>
+    <string name="txt_block_users">Blocked Users</string>
+    <string name="kickout">Kickout</string>
+    <string name="nouserfound">No user found</string>
+    <string name="success_turn_on_kickout">User Kickout successfully.</string>
+    <string name="success_turn_on_kickin">User Kickin successfully.</string>
+    <string name="stream_block_alert">The host has been blocked you. You can no longer view or interact with this live session.</string>
+    <string name="stream_kickOut_aleart">The host has been blocked you. You can\'t watch this live.</string>
+    <string name="are_you_sure_wantto_unblock">Are you sure want to unblock this user?</string>
+    <string name="are_you_sure_wantto_block">Are you sure want to block this user? They will not be able to chat or interact with you during the stream</string>
+    <string name="are_you_sure_wantto_kickout">Are you sure you want to kick Out this user? They will not be able to chat or interact with you during the stream</string>
+    <string name="are_you_sure_wantto_kickin">Are you sure you want to kickin the user ?</string>
+    <string name="watch_live_new">Watch Live</string>
+    <string name="make_as_moderator">Make as Moderator</string>
+    <string name="remove_moderator">Remove as Moderator</string>
+    <string name="modulators_users">Moderator Users</string>
+    <string name="remove_modulator_title">Remove Moderator</string>
+    <string name="remove_modulator_message">Are you sure want to remove this user as moderator?</string>
+    <string name="string_materators">Moderators</string>
+    <string name="string_add_materators">Add Moderators</string>
+    <string name="string_remove">Remove</string>
+    <string name="string_kickin">KickIn</string>
+    <string name="voice_filters">Voice Filters</string>
+    <string name="string_voice_filters">Voices</string>
+    <string name="voice_effect_none">None</string>
+    <string name="voice_effect_men_to_child">Men to Child</string>
+    <string name="voice_effect_men_to_women">Men to Women</string>
+    <string name="voice_effect_women_to_child">Women to Child</string>
+    <string name="voice_effect_women_to_men">Women to Men</string>
+    <string name="voice_effect_foreigner">Foreigner</string>
+    <string name="voice_effect_optimus_prime">Optimus Prime</string>
+    <string name="voice_effect_android">Android</string>
+    <string name="voice_effect_minions">Minions</string>
+    <string name="voice_effect_sunshine">Sunshine</string>
+    <string name="voice_effect_ethereal">Ethereal</string>
+    <string name="voice_effect_magnetic_male">Magnetic Male</string>
+    <string name="voice_effect_fresh_female">Fresh Female</string>
+    <string name="select_one_gifter">Select one user for send gift</string>
+    <string name="premium_color">Premium Colors</string>
+    <string name="txt_Send_all">Send All</string>
+    <string name="game">Game</string>
+    <string name="entertainment">Entertainment</string>
+    <string name="null_entertainment">No Entertainment found</string>
+    <string name="choose_voice_effect">Choose Voice Effect</string>
+    <string name="game_coins">Game Gifts</string>
+    <string name="no_coins_available">No Coins Available</string>
+    <string name="connectivity_loss">Connectivity loss</string>
+    <string name="mute_speaker">Mute Speaker</string>
+    <string name="speaker">Speaker</string>
+    <string name="the_host_has_been_removed_from_the_seat">The host has been removed from the seat.</string>
+    <string name="you_have_been_removed_by_the_host">You have been removed by the host</string>
+    <string name="kick_out_speaker_success">kick out speaker success</string>
+    <string name="music">Music\n</string>
+    <string name="text">Text</string>
+
+    <!-- ImageAndAudioMixerActivity strings -->
+    <string name="failed_to_access_video">Failed to access video</string>
+    <string name="failed_to_prepare_preview">Failed to prepare preview</string>
+    <string name="please_pick_image_video_audio">Please pick both an image/video and audio first.</string>
+    <string name="image_selected">Image selected</string>
+    <string name="images_selected">%1$d images selected</string>
+    <string name="videos_exceed_limit">%1$d video(s) exceed 10 MB limit and were not added</string>
+    <string name="videos_selected">%1$d video(s) selected</string>
+    <string name="no_videos_selected">No videos selected</string>
+    <string name="audio_selected">Audio selected</string>
+    <string name="selected_audio">Selected audio</string>
+    <string name="photo_captured">Photo captured</string>
+    <string name="camera_canceled">Camera canceled</string>
+    <string name="unable_to_open_camera">Unable to open camera</string>
+    <string name="video_size_exceeds_limit">Video size (%1$s) exceeds 50 MB limit</string>
+    <string name="video_captured">Video captured</string>
+    <string name="capture_failed">Capture failed</string>
+    <string name="unable_to_open_audio">Unable to open audio</string>
+    <string name="preview_failed">Preview failed</string>
+    <string name="audio_removed">Audio removed</string>
+    <string name="trimming">Trimming…</string>
+    <string name="done">Done</string>
+    <string name="audio_trimmed">Audio trimmed</string>
+    <string name="trim_failed">Trim failed</string>
+    <string name="max_images_limit">You can add up to 35 images</string>
+    <string name="image_counter_default">0/35</string>
+    <string name="failed_to_access_image">Failed to access image</string>
+    <string name="failed_to_access_audio">Failed to access audio</string>
+    <string name="processing_may_take_time">Processing… (may take a few seconds)</string>
+    <string name="saved_to_downloads">Saved to Downloads</string>
+    <string name="save_failed">Save failed: %1$s</string>
+    <string name="failed_to_create_video">Failed to create video</string>
+    <string name="no_app_to_play_video">No app found to play video</string>
+    <string name="preparing_preview">Preparing preview…</string>
+
+    <!-- TextPostActivity strings -->
+    <string name="unable_to_export">Unable to export</string>
+    <string name="please_select_audio_first">Please select audio first.</string>
+    <string name="text_size">Text size</string>
+    <string name="size_sp">Size: %1$dsp</string>
+    <string name="text_color">Text Color</string>
+    <string name="background">Background</string>
+    <string name="font_weight">Font Weight</string>
+    <string name="regular">Regular</string>
+    <string name="bold">Bold</string>
+    <string name="light">Light</string>
+    <string name="preparing">Preparing…</string>
+
+    <!-- XML Layout strings -->
+    <string name="tap_to_add_audio">Tap to add audio</string>
+    <string name="suggested_audio">Suggested audio</string>
+    <string name="overlay">Overlay</string>
+    <string name="next_arrow">Next →</string>
+    <string name="create_text_post">Create Text Post</string>
+    <string name="write_something_awesome">Write something awesome! 🚀</string>
+    <string name="bg">BG</string>
+    <string name="color">Color</string>
+    <string name="size">Size</string>
+    <string name="font">Font</string>
+    <string name="gallery">Gallery</string>
+    <string name="camera_photo">Camera Photo</string>
+    <string name="camera_video">Camera Video</string>
+    <string name="gallery_video">Gallery Video</string>
+    <string name="audio_name">audio-name</string>
+    <string name="recent_logged_in_device_only_allowed_for_coin_exchange">Recent logged in device only allowed for coin Exchange.</string>
+    <string name="classic">Classic</string>
+    <string name="rose">Rose</string>
+    <string name="royal">Royal</string>
+    <string name="emerald">Emerald</string>
+    <string name="sky">Sky</string>
+    <string name="ruby">Ruby</string>
+    <string name="gold">Gold</string>
+    <string name="withdrawal_method">Withdrawal Method</string>
+    <string name="please_enter_the_correct_account_information_otherwise_your_withdrawal_may_be_affected">Please enter the correct account information, otherwise your withdrawal may be affected.</string>
+    <string name="payment_details">Payment details</string>
+    <string name="premium_effects">Premium Effects</string>
+    <string name="purchased_premium_effects">Purchased Premium Effects</string>
+    <string name="select">Select</string>
+    <string name="selected">Selected</string>
+    <string name="item_selected_successfully">Item selected successfully!</string>
+    <string name="failed_to_select_item">Failed to select item</string>
+    <string name="equip_not_supported">Select not supported for this item</string>
+    <string name="already_equipped">Already equipped</string>
+    <string name="show_more">Show more</string>
+    <string name="show_less">Show less</string>
+
+    <string name="dark">Dark</string>
+    <string name="pay">Pay</string>
+    <string name="buy">Buy</string>
+
+    //Arun
+    <string name="Permission_Required">Permission Required</string>
+    <string name="please_allow">Please allow \'Display over other apps\' to show floating icon.</string>
+    <string name="no_items_found">No Items Found</string>
+
+    <!-- Zego Screen Sharing demo strings -->
+    <string name="video_fps">Video FPS</string>
+    <string name="video_bitrate">Video Bitrate</string>
+    <string name="encode_resolution">Encode Resolution</string>
+    <string name="capture_video">Capture Video</string>
+    <string name="capture_audio">Capture Audio</string>
+    <string name="sample_rate">Sample Rate</string>
+    <string name="audio_channel">Audio Channel</string>
+    <string name="start_screen_capture">Start Screen Capture</string>
+    <string name="stop_screen_capture">Stop Screen Capture</string>
+    <string name="screen_sharing">Screen Sharing</string>
+    <string name="play_stream">Play StreamID</string>
+    <string name="start_playing">Start Playing</string>
+
+    //screen sharing
+    <string name="stop_playing">Stop Playing</string>
+    <string name="system_version_is_not_match">Not support. System version is too low</string>
+    <string name="resource_mode">resource mode</string>
+    <string name="resource_mode_default">Default</string>
+    <string name="resource_mode_rtc">RTC</string>
+    <string name="resource_mode_L3">L3</string>
+    <string name="resource_mode_CDN">CDN</string>
+    <string name="resource_mode_CDN_Plus">CDN_Plus</string>
+    <string name="enable_publish_direct_to_cdn">EnablePublishDirectToCDN</string>
+    <string name="play_streamID">Play StreamID</string>
+    <string name="view_mode">View Mode</string>
+    <string name="playing">Playing</string>
+    <string name="share_screen">Share Screen</string>
+    <string name="start_now">Start Sharing Now</string>
+    <string name="tips_txt">Tips</string>
+    <string name="start_now_secondary">Viewers can now see your screen.\nKeep Chobi running to go LIVE</string>
+    <string name="notes">There are three ways to live playing stream:\n1. L3: Enable L3 service on the console, and select "L3" for the streaming strategy\n2. CDN Plus: Enable L3 and CDN services on the console, and contact technical support Support enabling CDN Plus capability, select "Default" for the pull strategy\n3. CDN: Enable CDN service in the console, select "CDN" for the pull strategy</string>
+
+    //For tips
+    <string name="screen_share_title">Screen Share Tips</string>
+    <string name="screen_share_tip_1">Make sure your screen is clearly visible.</string>
+    <string name="screen_share_tip_2">Avoid sharing sensitive information.</string>
+    <string name="screen_share_tip_3">Use a stable internet connection.</string>
+    <string name="screen_share_tip_4">Close unnecessary apps.</string>
+    <string name="screen_share_tip_5">Ensure good lighting if using camera.</string>
+
+    <string name="cannot_start">Screen sharing won’t start unless you tap "Start"</string>
+    <string name="Beauty_txt">Beauty</string>
+    <string name="pk_reward_history">Pk reward History</string>
+    <string name="pk_reward">Pk Rewards</string>
+    <string name="total_pk_reward">Total PK Rewards</string>
+    <string name="congratulations_txt">Congratulations</string>
+    <string name="Single_txt">Single</string>
+    <string name="pk_txt">PK</string>
+    <string name="Multiple_txt">Multiple</string>
+    <string name="Purchase_coins">Purchase charge option</string>
+
+
+</resources>

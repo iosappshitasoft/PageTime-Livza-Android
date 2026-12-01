@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="13dp"
+    android:height="11dp"
+    android:viewportWidth="13"
+    android:viewportHeight="11">
+    <path
+        android:fillColor="@color/chatBubbleSentEnd"
+        android:pathData="M0.2,0 L12.8,0 L12.8,1.2 L8.2,10.6 C7.7,11.4 6.5,11.1 6.2,10.2 L0.2,0 Z" />
+</vector>

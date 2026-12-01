@@ -1,0 +1,13 @@
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Border -->
+    <item>
+        <bitmap android:src="@drawable/gold"/>
+    </item>
+    <!-- Image (Foreground) -->
+    <item android:top="4dp" android:left="4dp" android:right="4dp" android:bottom="4dp">
+        <bitmap android:gravity="center" />
+    </item>
+</layer-list>
+
+

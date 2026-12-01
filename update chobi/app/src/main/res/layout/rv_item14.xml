@@ -1,0 +1,3096 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/view9"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintDimensionRatio="19:18"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:layout_weight="1">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/hostView"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur"/>
+
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/hostSpeechView"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/text_host"
+                        android:textSize="12dp"
+                        android:textColor="@color/colorWhite"
+                        android:background="@drawable/curved_accent"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentTop="true"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="5dp"
+                        android:paddingBottom="5dp"
+                        android:visibility="gone"
+                        android:backgroundTint="@color/colorPrimary"/>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/img_new_host"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentTop="true" />
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/hostSpeech"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv1"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView1"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay1">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur1"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView1"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP1"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut1"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new1"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech1"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay1"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew1"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond1">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond1"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:layout_weight="1"
+                android:id="@+id/cv2"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView2"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay2">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur2"/>
+
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView2"/>
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP2"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut2"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech2"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new2"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay2"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew2"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond2">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond2"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:layout_weight="1"
+                android:id="@+id/cv3"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView3"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay3">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur3"/>
+
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView3"/>
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP3"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut3"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech3"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new3"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay3"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew3"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond3">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond3"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:layout_weight="1">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv4"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView4"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay4">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur4"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView4"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP4"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut4"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new4"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech4"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay4"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew4"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond4">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond4"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv5"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView5"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay5">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur5"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView5"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP5"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut5"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new5"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech5"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay5"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew5"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond5">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond5"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount5"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv6"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView6"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay6">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur6"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView6"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP6"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut6"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new6"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech6"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay6"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew6"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond6">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond6"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount6"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv7"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView7"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay7">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur7"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView7"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP7"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut7"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new7"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech7"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay7"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew7"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond7">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond7"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount7"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:layout_weight="1">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv8"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView8"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay8">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur8"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView8"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP8"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut8"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new8"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech8"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay8"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew8"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond8">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond8"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount8"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv9"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView9"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay9">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur9"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView9"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP9"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut9"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new9"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech9"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay9"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew9"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond9">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond9"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount9"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv10"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView10"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay10">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur10"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView10"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP10"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut10"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new10"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech10"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay10"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew10"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond10">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond10"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount10"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv11"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView11"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay11">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur11"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView11"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP11"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut11"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new11"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech11"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay11"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew11"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond11">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond11"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount11"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:layout_weight="1">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv12"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView12"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay12">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur12"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView12"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP12"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut12"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new12"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech12"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay12"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew12"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond12">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond12"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount12"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv13"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView13"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay13">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur13"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView13"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP13"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut13"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new13"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="6sp"
+                        android:textStyle="bold"
+                        android:visibility="visible"/>
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:scaleType="fitXY"
+                        android:id="@+id/cohostSpeech13"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay13"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew13"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond13">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond13"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount13"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv14"
+                android:layout_weight="1"
+                android:visibility="invisible"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView14"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay14">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur14"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView14"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP14"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut14"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new14"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="40dp"
+                        android:layout_height="20dp"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/cohostSpeech14"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay14"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew14"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond14">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond14"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount14"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardBackgroundColor="@color/black"
+                android:id="@+id/cv15"
+                android:visibility="invisible"
+                android:layout_weight="1"
+                app:cardUseCompatPadding="false"
+                app:cardCornerRadius="0dp">
+
+
+                <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/cohostView15"/>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="@color/colorBlack"
+                    android:id="@+id/blurLay15">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.5"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/blur15"/>
+                    <com.cashgate.chobi.Zego.soundlevelandspectrum.SpeechWaveView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/cohostSpeechView15"/>
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:layout_width="70dp"
+                        android:src="@mipmap/ic_launcher"
+                        android:layout_height="70dp"
+                        android:id="@+id/blurDP15"
+                        app:riv_border_width="3dp"
+                        app:riv_border_color="@color/colorBlack"
+                        app:riv_corner_radius="40dp"
+                        android:scaleType="centerCrop"
+                        android:layout_centerInParent="true"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="5dp">
+
+                    <ImageButton
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_clear_white"
+                        android:background="?selectableItemBackgroundBorderless"
+                        android:padding="10dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_gravity="end"
+                        android:id="@+id/kickOut15"/>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtView_Heading_new15"
+                        style="@style/TextWhiteLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:text=""
+                        android:textAlignment="textStart"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="40dp"
+                        android:layout_height="20dp"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/cohostSpeech15"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentEnd="true"
+                        app:lottie_fileName="voiceanimation.json"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:id="@+id/gemLay15"
+                        android:background="@drawable/bg_mls_curved">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/userProfileImageNew15"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+
+                            android:adjustViewBounds="true"
+                            android:cropToPadding="false"
+                            android:padding="3dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="gone"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="true"
+                            app:riv_border_width="2dp"
+                            app:riv_border_color="@color/white"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_weight="1"
+                            android:layout_gravity="center"
+                            android:gravity="center">
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:id="@+id/linear_seat_host_bottom_diamond15">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="3dp"
+                                    android:src="@drawable/star"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond15"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:layout_marginEnd="2dp"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="60dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            android:layout_marginRight="10dp"
+                            android:background="@drawable/bg_mls_curved_white">
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:padding="3dp"
+                                android:src="@drawable/heart"
+                                android:tint="@color/colorPrimary"
+                                android:layout_marginRight="2dp"/>
+
+                            <TextView
+                                android:id="@+id/textView_likecount15"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textSize="10dp"
+                                android:text="0"
+                                android:textColor="@color/colorBlack" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+
+
+
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

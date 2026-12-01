@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/full_chatlay"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:layout_margin="5dp"
+    android:orientation="horizontal"
+    android:padding="3dp"
+    tools:visibility="visible">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="5dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/messageLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_gravity="center"
+            android:layout_marginStart="8dp"
+            android:layout_toStartOf="@+id/attachLay"
+            android:layout_weight="1"
+            android:background="@drawable/pkimgborder_edittextbottom"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/txtcom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text="@string/comments"
+                android:textAlignment="viewStart"
+                android:textColor="#9E9E9E"
+                android:textSize="12sp"
+                android:visibility="visible"
+                tools:visibility="visible" />
+
+            <EditText
+                android:id="@+id/edtMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="5dp"
+                android:layout_toStartOf="@+id/btnSend"
+                android:layout_weight="1"
+                android:background="@null"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:hint="@string/txt_add_comment"
+                android:inputType="textCapSentences"
+                android:isScrollContainer="true"
+                android:padding="8dp"
+                android:textColor="@color/colorWhite"
+                android:textColorHint="#FFFFFF"
+                android:textDirection="locale"
+                android:textSize="12dp"
+                android:visibility="gone" />
+
+            <RelativeLayout
+                android:id="@+id/handsJoinLay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
+
+                <!--<ImageView
+                    android:id="@+id/handView"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="5dp"
+                    android:padding="4dp"
+                    android:src="@drawable/mls_hand"
+                    android:tint="@color/primarytext" />-->
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtJoin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="10dp"
+                    android:text="Join"
+                    android:textColor="@color/primarytext"
+                    android:textSize="10dp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+            </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/btnHeart"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
+                android:src="@drawable/heart"
+                android:tint="@color/colorPrimary"
+                android:visibility="gone" />
+
+
+            <ImageView
+                android:id="@+id/btnSend"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="39dp"
+                android:layout_height="44dp"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:src="@drawable/sent"
+                android:tint="@color/white"
+                android:visibility="visible" />
+
+
+        </LinearLayout>
+
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/roomRequestLay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/roomRequestTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="?selectableItemBackgroundBorderless"
+                android:drawableTop="@drawable/pkimg_notification"
+                android:drawablePadding="4dp"
+                android:scaleType="fitXY"
+                android:text="Notification"
+                android:textColor="@color/colorWhite"
+                android:textSize="10sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentEnd="true"
+                android:layout_marginStart="20dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:layout_anchor="@id/roomRequestTV"
+                app:layout_anchorGravity="top|end"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:lottie_autoPlay="true"
+                app:lottie_fileName="blink.json"
+                app:lottie_loop="true"
+                tools:layout_editor_absoluteY="-1dp" />
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <com.cashgate.chobi.Zego.pkbattle.components.audioroom.TakeSeatButton
+            android:id="@+id/btnTakeSeatButton"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent" />
+
+
+        <LinearLayout
+            android:id="@+id/btnGiftLay"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginStart="8dp"
+            android:background="?selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/new_gift_update"
+                android:scaleType="fitCenter"/>
+
+            <TextView
+                android:id="@+id/btnGift"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/txt_gift"
+                android:textColor="@color/colorWhite"
+                android:textSize="10sp"
+                android:layout_marginTop="2dp"/>
+
+        </LinearLayout>
+
+       <!-- <TextView
+            android:id="@+id/btnGift"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="?selectableItemBackgroundBorderless"
+            android:drawableTop="@drawable/new_gift"
+            android:drawablePadding="4dp"
+            android:scaleType="fitXY"
+            android:text="@string/txt_gift"
+            android:textAlignment="center"
+            android:textColor="@color/colorWhite"
+            android:textSize="10sp"
+            tools:visibility="visible" />-->
+
+        <TextView
+            android:id="@+id/share"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:drawableTop="@drawable/new_ic_share"
+            android:drawablePadding="4dp"
+            android:text="@string/txt_share"
+            android:textColor="@color/colorWhite"
+            android:textSize="10sp"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/live_menu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:drawableTop="@drawable/new_more"
+            android:drawablePadding="8dp"
+            android:letterSpacing="0.02"
+            android:text="@string/more"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            tools:visibility="visible" />
+
+
+
+
+    </LinearLayout>
+
+
+</LinearLayout>

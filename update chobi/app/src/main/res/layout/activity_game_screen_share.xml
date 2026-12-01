@@ -1,0 +1,100 @@
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary_background_color">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/transparent"
+        app:contentInsetStart="0dp"
+        app:layout_collapseMode="pin"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="15dp"
+        app:layout_scrollFlags="scroll|enterAlways">
+
+      <RelativeLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/toolbar_start_margin"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:src="@drawable/rounded_back_white"
+            android:visibility="visible" />
+
+        <TextView
+            android:id="@+id/txtGems"
+            style="@style/TextWhiteRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="10dp"
+            android:text="@string/game"
+            android:textSize="@dimen/text_large_medium"
+            android:visibility="visible" />
+
+      </RelativeLayout>
+
+    </androidx.appcompat.widget.Toolbar>
+
+    <!-- RecyclerView BELOW toolbar -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp"
+        android:clipToPadding="false"
+        tools:listitem="@layout/item_home_audio_addon"/>
+
+    <!-- Empty State -->
+    <LinearLayout
+        android:id="@+id/nullLay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:background="@android:color/transparent">
+
+      <androidx.appcompat.widget.AppCompatImageView
+          android:id="@+id/nullImage"
+          android:layout_width="90dp"
+          android:layout_height="90dp"
+          android:layout_gravity="center"
+          android:contentDescription="no_broadcast_image_desc"
+          android:src="@drawable/no_videos" />
+
+      <TextView
+          android:id="@+id/nullText"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="20dp"
+          android:fontFamily="@font/font_regular"
+          android:text="@string/no_items_found"
+          android:textColor="@color/secondarytext"
+          android:textSize="@dimen/text_size_large"
+          android:textStyle="bold" />
+    </LinearLayout>
+
+  </LinearLayout>
+
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

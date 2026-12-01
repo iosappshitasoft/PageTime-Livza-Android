@@ -1,0 +1,1679 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:id="@+id/layout_linear_main">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:layout_weight="1"
+                android:id="@+id/linear_one">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:id="@+id/linear_ll1_">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight="1"
+                        android:id="@+id/linear_ll11"
+                        android:layout_margin="2dp">
+
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+
+
+                            <TextureView
+                                android:id="@+id/texture_view_ll11"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="25dp"
+                                android:orientation="horizontal"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginRight="5dp"
+                                android:id="@+id/lay_all_host"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="45dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/text_host"
+                                    android:padding="1dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:textSize="8dp"
+                                    android:textColor="@color/white"
+                                    android:background="@drawable/mls_bg_gray"/>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"/>
+                                <ToggleButton
+                                    android:id="@+id/toggle_all_host"
+                                    android:layout_width="23dp"
+                                    android:padding="1dp"
+                                    android:checked="false"
+                                    android:layout_gravity="center"
+                                    android:visibility="gone"
+                                    android:layout_height="23dp"
+                                    android:layout_marginRight="2dp"
+                                    android:textOn="" android:textOff=""
+                                    android:background="@drawable/mls_stuffle"/>
+
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_mic_on"
+                                    android:id="@+id/img_11_mic_on"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_img_mic_off"
+                                    android:id="@+id/img_11_mic_off"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_video_on"
+                                    android:id="@+id/img_11_video_on"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_img_video_off"
+                                    android:id="@+id/img_11_video_off"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_switch"
+                                    android:id="@+id/img_11_camera_front"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_switch"
+                                    android:id="@+id/img_11_camera_back"
+                                    android:visibility="gone"/>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="25dp"
+                                android:orientation="horizontal"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginRight="5dp"
+                                android:layout_marginTop="90dp"
+                                android:id="@+id/lay_only_host">
+
+                                <TextView
+                                    android:layout_width="45dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/text_host"
+                                    android:padding="1dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:textSize="8dp"
+                                    android:textColor="@color/white"
+                                    android:background="@drawable/mls_bg_gray"/>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"/>
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:id="@+id/lay_host_">
+
+                                    <ToggleButton
+                                        android:id="@+id/idSwitch_host_single"
+                                        android:layout_width="25dp"
+                                        android:padding="2dp"
+                                        android:checked="false"
+                                        android:layout_gravity="center"
+                                        android:visibility="visible"
+                                        android:layout_height="25dp"
+                                        android:layout_marginTop="1dp"
+                                        android:layout_marginRight="2dp"
+                                        android:textOn="" android:textOff=""
+                                        android:background="@drawable/mls_stuffle"/>
+
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_gravity="end"
+                                        android:padding="1dp"
+                                        android:layout_marginTop="5dp"
+                                        android:src="@drawable/mls_mic_on"
+                                        android:id="@+id/img_11_mic_on_only_host"/>
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_gravity="end"
+                                        android:padding="1dp"
+                                        android:layout_marginTop="5dp"
+                                        android:src="@drawable/mls_img_mic_off"
+                                        android:id="@+id/img_11_mic_off_only_host"
+                                        android:visibility="gone"/>
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_gravity="end"
+                                        android:padding="1dp"
+                                        android:layout_marginTop="5dp"
+                                        android:src="@drawable/mls_video_on"
+                                        android:id="@+id/img_11_video_on_only_host"
+                                        android:visibility="visible"/>
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_gravity="end"
+                                        android:padding="1dp"
+                                        android:layout_marginTop="5dp"
+                                        android:src="@drawable/mls_img_video_off"
+                                        android:id="@+id/img_11_video_off_only_host"
+                                        android:visibility="gone"/>
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_gravity="end"
+                                        android:padding="1dp"
+                                        android:layout_marginTop="5dp"
+                                        android:src="@drawable/mls_switch"
+                                        android:id="@+id/img_11_camera_front_only_host"
+                                        android:visibility="visible"/>
+
+                                    <ImageView
+                                        android:layout_width="25dp"
+                                        android:layout_height="25dp"
+                                        android:layout_gravity="end"
+                                        android:padding="1dp"
+                                        android:layout_marginTop="5dp"
+                                        android:src="@drawable/mls_switch"
+                                        android:id="@+id/img_11_camera_back_only_host"
+                                        android:visibility="gone"/>
+                                </LinearLayout>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/lay_one"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_gravity="bottom"
+                                android:layout_alignParentBottom="true">
+
+
+                                <!--Initially visibility is visible, now chat is overlapping so client changed-->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:layout_marginBottom="65dp"
+                                    android:visibility="gone"
+                                    android:id="@+id/linear_seat_host_bottom_diamond_host">
+
+                                    <ImageView
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:padding="1dp"
+                                        android:src="@drawable/diamond"/>
+
+                                    <TextView
+                                        android:id="@+id/tv_diamond_11_host"
+                                        android:fontFamily="@font/font_regular"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="20dp"
+                                        android:text="0"
+                                        android:layout_weight="1"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:textAlignment="textStart"
+                                        android:textColor="@color/colorYellow"
+                                        android:textSize="@dimen/text_small" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:id="@+id/linear_seat_host_bottom_diamond">
+
+                                    <TextView
+                                        android:id="@+id/tv_name_11"
+                                        android:fontFamily="@font/font_regular"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="20dp"
+                                        android:text="Sivashankari"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:textAlignment="textStart"
+                                        android:textColor="@color/white"
+                                        android:textSize="@dimen/text_small" />
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal">
+
+
+                                        <ImageView
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:padding="1dp"
+                                            android:src="@drawable/diamond"/>
+
+                                        <TextView
+                                            android:id="@+id/tv_diamond_11"
+                                            android:fontFamily="@font/font_regular"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="20dp"
+                                            android:text="0"
+                                            android:layout_weight="1"
+                                            android:layout_gravity="center"
+                                            android:gravity="center"
+                                            android:textAlignment="textStart"
+                                            android:textColor="@color/colorYellow"
+                                            android:textSize="@dimen/text_small" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                            <com.cashgate.chobi.addon.livestream.external.heartlayout.HeartLayout
+                                android:id="@+id/heartLay"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight="1"
+                        android:id="@+id/linear_ll21"
+                        android:visibility="gone"
+                        android:layout_margin="2dp">
+
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <TextureView
+                                android:id="@+id/texture_view_ll21"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="25dp"
+                                android:orientation="horizontal"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginRight="5dp">
+
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"/>
+
+                                <ToggleButton
+                                    android:id="@+id/idSwitch_21"
+                                    android:layout_width="23dp"
+                                    android:padding="1dp"
+                                    android:checked="false"
+                                    android:layout_gravity="center"
+                                    android:visibility="gone"
+                                    android:layout_height="23dp"
+                                    android:layout_marginTop="1dp"
+                                    android:layout_marginRight="2dp"
+                                    android:textOn="" android:textOff=""
+                                    android:background="@drawable/mls_stuffle"/>
+
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_mic_on"
+                                    android:id="@+id/img_21_mic_on"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_img_mic_off"
+                                    android:id="@+id/img_21_mic_off"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_video_on"
+                                    android:id="@+id/img_21_video_on"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_img_video_off"
+                                    android:id="@+id/img_21_video_off"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_switch"
+                                    android:id="@+id/img_21_camera_front"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_switch"
+                                    android:id="@+id/img_21_camera_back"
+                                    android:visibility="gone"/>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_gravity="bottom"
+                                android:layout_alignParentBottom="true"
+                                android:id="@+id/lay_21">
+
+                                <TextView
+                                    android:id="@+id/tv_username_21"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="20dp"
+                                    android:text="Sivashankari"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:textSize="@dimen/text_small" />
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:padding="1dp"
+                                        android:src="@drawable/diamond"/>
+
+                                    <TextView
+                                        android:id="@+id/tv_diamond_21"
+                                        android:fontFamily="@font/font_regular"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="20dp"
+                                        android:text="0"
+                                        android:layout_weight="1"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:textAlignment="textStart"
+                                        android:textColor="@color/colorYellow"
+                                        android:textSize="@dimen/text_small" />
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:id="@+id/linear_ll2_"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight="1"
+                        android:id="@+id/linear_ll12"
+                        android:layout_margin="2dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <TextureView
+                                android:id="@+id/texture_view_ll12"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="25dp"
+                                android:orientation="horizontal"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginRight="5dp">
+
+
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"/>
+
+                                <ToggleButton
+                                    android:id="@+id/idSwitch_12"
+                                    android:layout_width="23dp"
+                                    android:padding="1dp"
+                                    android:checked="false"
+                                    android:layout_gravity="center"
+                                    android:visibility="gone"
+                                    android:layout_height="23dp"
+                                    android:layout_marginTop="1dp"
+                                    android:layout_marginRight="2dp"
+                                    android:textOn="" android:textOff=""
+                                    android:background="@drawable/mls_stuffle"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_mic_on"
+                                    android:id="@+id/img_12_mic_on"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_img_mic_off"
+                                    android:id="@+id/img_12_mic_off"
+                                    android:visibility="gone"
+                                    />
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_video_on"
+                                    android:id="@+id/img_12_video_on"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_img_video_off"
+                                    android:id="@+id/img_12_video_off"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_switch"
+                                    android:id="@+id/img_12_camera_front"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_switch"
+                                    android:id="@+id/img_12_camera_back"
+                                    android:visibility="gone"/>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/lay_12"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_gravity="bottom"
+                                android:layout_alignParentBottom="true">
+
+                                <TextView
+                                    android:id="@+id/tv_name_12"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="20dp"
+                                    android:text="Sivashankari"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:textSize="@dimen/text_small" />
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:padding="1dp"
+                                        android:src="@drawable/diamond"/>
+
+                                    <TextView
+                                        android:id="@+id/tv_diamond_12"
+                                        android:fontFamily="@font/font_regular"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="20dp"
+                                        android:text="0"
+                                        android:layout_weight="1"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:textAlignment="textStart"
+                                        android:textColor="@color/colorYellow"
+                                        android:textSize="@dimen/text_small" />
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </RelativeLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight="1"
+                        android:id="@+id/linear_ll22"
+                        android:visibility="gone"
+                        android:layout_margin="2dp">
+
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <TextureView
+                                android:id="@+id/texture_view_ll22"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="25dp"
+                                android:orientation="horizontal"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginRight="5dp">
+
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"/>
+
+                                <ToggleButton
+                                    android:id="@+id/idSwitch_22"
+                                    android:layout_width="23dp"
+                                    android:padding="1dp"
+                                    android:checked="false"
+                                    android:layout_gravity="center"
+                                    android:visibility="gone"
+                                    android:layout_height="23dp"
+                                    android:layout_marginTop="1dp"
+                                    android:layout_marginRight="2dp"
+                                    android:textOn="" android:textOff=""
+                                    android:background="@drawable/mls_stuffle"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_mic_on"
+                                    android:id="@+id/img_22_mic_on"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_img_mic_off"
+                                    android:id="@+id/img_22_mic_off"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_video_on"
+                                    android:id="@+id/img_22_video_on"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_img_video_off"
+                                    android:id="@+id/img_22_video_off"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_switch"
+                                    android:id="@+id/img_22_camera_front"
+                                    android:visibility="gone"/>
+
+                                <ImageView
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:layout_gravity="end"
+                                    android:padding="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:src="@drawable/mls_switch"
+                                    android:id="@+id/img_22_camera_back"
+                                    android:visibility="gone"/>
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/lay_22"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_gravity="bottom"
+                                android:layout_alignParentBottom="true">
+
+                                <TextView
+                                    android:id="@+id/tv_name_22"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="20dp"
+                                    android:text="Sivashankari"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/white"
+                                    android:textSize="@dimen/text_small" />
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:padding="1dp"
+                                        android:src="@drawable/diamond"/>
+
+                                    <TextView
+                                        android:id="@+id/tv_diamond_22"
+                                        android:fontFamily="@font/font_regular"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="20dp"
+                                        android:text="0"
+                                        android:layout_weight="1"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:textAlignment="textStart"
+                                        android:textColor="@color/colorYellow"
+                                        android:textSize="@dimen/text_small" />
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </RelativeLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:layout_weight="2"
+                android:id="@+id/linear_two"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:layout_weight="1"
+                    android:id="@+id/linear_ll13"
+                    android:layout_margin="2dp">
+
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <TextureView
+                            android:id="@+id/texture_view_ll13"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="25dp"
+                            android:orientation="horizontal"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp">
+
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"/>
+
+
+                            <ToggleButton
+                                android:id="@+id/idSwitch_13"
+                                android:layout_width="23dp"
+                                android:padding="1dp"
+                                android:checked="false"
+                                android:layout_gravity="center"
+                                android:visibility="gone"
+                                android:layout_height="23dp"
+                                android:layout_marginTop="1dp"
+                                android:layout_marginRight="2dp"
+                                android:textOn="" android:textOff=""
+                                android:background="@drawable/mls_stuffle"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_mic_on"
+                                android:id="@+id/img_13_mic_on"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_img_mic_off"
+                                android:id="@+id/img_13_mic_off"
+                                android:visibility="gone"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_video_on"
+                                android:id="@+id/img_13_video_on"
+                                android:visibility="gone"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_img_video_off"
+                                android:id="@+id/img_13_video_off"
+                                android:visibility="gone"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_switch"
+                                android:id="@+id/img_13_camera_front"
+                                android:visibility="gone"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_switch"
+                                android:id="@+id/img_13_camera_back"
+                                android:visibility="gone"/>
+
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_gravity="bottom"
+                            android:layout_alignParentBottom="true"
+                            android:id="@+id/lay_13">
+
+                            <TextView
+                                android:id="@+id/tv_name_13"
+                                android:fontFamily="@font/font_regular"
+                                android:layout_width="match_parent"
+                                android:layout_height="20dp"
+                                android:text="Sivashankari"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textAlignment="textStart"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/text_small" />
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="1dp"
+                                    android:src="@drawable/diamond"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond_13"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="20dp"
+                                    android:text="0"
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/colorYellow"
+                                    android:textSize="@dimen/text_small" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:layout_weight="1"
+                    android:id="@+id/linear_ll23"
+                    android:layout_margin="2dp">
+
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <TextureView
+                            android:id="@+id/texture_view_ll23"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="25dp"
+                            android:orientation="horizontal"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp">
+
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"/>
+
+                            <ToggleButton
+                                android:id="@+id/idSwitch_23"
+                                android:layout_width="23dp"
+                                android:padding="1dp"
+                                android:checked="false"
+                                android:layout_gravity="center"
+                                android:visibility="gone"
+                                android:layout_height="23dp"
+                                android:layout_marginTop="1dp"
+                                android:layout_marginRight="2dp"
+                                android:textOn="" android:textOff=""
+                                android:background="@drawable/mls_stuffle"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_mic_on"
+                                android:id="@+id/img_23_mic_on"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_img_mic_off"
+                                android:id="@+id/img_23_mic_off"
+                                android:visibility="gone"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_video_on"
+                                android:id="@+id/img_23_video_on"
+                                android:visibility="gone"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_img_video_off"
+                                android:id="@+id/img_23_video_off"
+                                android:visibility="gone"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_switch"
+                                android:id="@+id/img_23_camera_front"
+                                android:visibility="gone"/>
+
+                            <ImageView
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_gravity="end"
+                                android:padding="1dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/mls_switch"
+                                android:id="@+id/img_23_camera_back"
+                                android:visibility="gone"/>
+
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_gravity="bottom"
+                            android:layout_alignParentBottom="true"
+                            android:id="@+id/lay_23">
+
+                            <TextView
+                                android:id="@+id/tv_name_23"
+                                android:fontFamily="@font/font_regular"
+                                android:layout_width="match_parent"
+                                android:layout_height="20dp"
+                                android:text="Sivashankari"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textAlignment="textStart"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/text_small" />
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:padding="1dp"
+                                    android:src="@drawable/diamond"/>
+
+                                <TextView
+                                    android:id="@+id/tv_diamond_23"
+                                    android:fontFamily="@font/font_regular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="20dp"
+                                    android:text="0"
+                                    android:layout_weight="1"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:textAlignment="textStart"
+                                    android:textColor="@color/colorYellow"
+                                    android:textSize="@dimen/text_small" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:layout_weight="2"
+            android:id="@+id/linear_three"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:layout_weight="1"
+                android:id="@+id/linear_ll31"
+                android:layout_margin="2dp">
+
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextureView
+                        android:id="@+id/texture_view_ll31"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="25dp"
+                        android:orientation="horizontal"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginRight="5dp">
+
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"/>
+
+                        <ToggleButton
+                            android:id="@+id/idSwitch_31"
+                            android:layout_width="23dp"
+                            android:padding="1dp"
+                            android:checked="false"
+                            android:layout_gravity="center"
+                            android:visibility="gone"
+                            android:layout_height="23dp"
+                            android:layout_marginTop="1dp"
+                            android:layout_marginRight="2dp"
+                            android:textOn="" android:textOff=""
+                            android:background="@drawable/mls_stuffle"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_mic_on"
+                            android:id="@+id/img_31_mic_on"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_img_mic_off"
+                            android:id="@+id/img_31_mic_off"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_video_on"
+                            android:id="@+id/img_31_video_on"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_img_video_off"
+                            android:id="@+id/img_31_video_off"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_switch"
+                            android:id="@+id/img_31_camera_front"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_switch"
+                            android:id="@+id/img_31_camera_back"
+                            android:visibility="gone"/>
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_gravity="bottom"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/lay_31">
+
+                        <TextView
+                            android:id="@+id/tv_name_31"
+                            android:fontFamily="@font/font_regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="20dp"
+                            android:text="Sivashankari"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_small" />
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:padding="1dp"
+                                android:src="@drawable/diamond"/>
+
+                            <TextView
+                                android:id="@+id/tv_diamond_31"
+                                android:fontFamily="@font/font_regular"
+                                android:layout_width="wrap_content"
+                                android:layout_height="20dp"
+                                android:text="0"
+                                android:layout_weight="1"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textAlignment="textStart"
+                                android:textColor="@color/colorYellow"
+                                android:textSize="@dimen/text_small" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:layout_weight="1"
+                android:id="@+id/linear_ll32"
+                android:layout_margin="2dp">
+
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextureView
+                        android:id="@+id/texture_view_ll32"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="25dp"
+                        android:orientation="horizontal"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginRight="5dp">
+
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"/>
+
+                        <ToggleButton
+                            android:id="@+id/idSwitch_32"
+                            android:layout_width="23dp"
+                            android:padding="1dp"
+                            android:checked="false"
+                            android:layout_gravity="center"
+                            android:visibility="gone"
+                            android:layout_height="23dp"
+                            android:layout_marginTop="1dp"
+                            android:layout_marginRight="2dp"
+                            android:textOn="" android:textOff=""
+                            android:background="@drawable/mls_stuffle"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_mic_on"
+                            android:id="@+id/img_32_mic_on"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_img_mic_off"
+                            android:id="@+id/img_32_mic_off"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_video_on"
+                            android:id="@+id/img_32_video_on"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_img_video_off"
+                            android:id="@+id/img_32_video_off"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_switch"
+                            android:id="@+id/img_32_camera_front"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_switch"
+                            android:id="@+id/img_32_camera_back"
+                            android:visibility="gone"/>
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_gravity="bottom"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/lay_32">
+
+                        <TextView
+                            android:id="@+id/tv_name_32"
+                            android:fontFamily="@font/font_regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="20dp"
+                            android:text="Sivashankari"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_small" />
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:padding="1dp"
+                                android:src="@drawable/diamond"/>
+
+                            <TextView
+                                android:id="@+id/tv_diamond_32"
+                                android:fontFamily="@font/font_regular"
+                                android:layout_width="wrap_content"
+                                android:layout_height="20dp"
+                                android:text="0"
+                                android:layout_weight="1"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textAlignment="textStart"
+                                android:textColor="@color/colorYellow"
+                                android:textSize="@dimen/text_small" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:layout_weight="1"
+                android:id="@+id/linear_ll33"
+                android:layout_margin="2dp">
+
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextureView
+                        android:id="@+id/texture_view_ll33"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="25dp"
+                        android:orientation="horizontal"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginRight="5dp">
+
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"/>
+
+                        <ToggleButton
+                            android:id="@+id/idSwitch_33"
+                            android:layout_width="23dp"
+                            android:padding="1dp"
+                            android:checked="false"
+                            android:layout_gravity="center"
+                            android:visibility="gone"
+                            android:layout_height="23dp"
+                            android:layout_marginTop="1dp"
+                            android:layout_marginRight="2dp"
+                            android:textOn="" android:textOff=""
+                            android:background="@drawable/mls_stuffle"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_mic_on"
+                            android:id="@+id/img_33_mic_on"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_img_mic_off"
+                            android:id="@+id/img_33_mic_off"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_video_on"
+                            android:id="@+id/img_33_video_on"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_img_video_off"
+                            android:id="@+id/img_33_video_off"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_switch"
+                            android:id="@+id/img_33_camera_front"
+                            android:visibility="gone"/>
+
+                        <ImageView
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="end"
+                            android:padding="1dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/mls_switch"
+                            android:id="@+id/img_33_camera_back"
+                            android:visibility="gone"/>
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_gravity="bottom"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/lay_33">
+
+                        <TextView
+                            android:id="@+id/tv_name_33"
+                            android:fontFamily="@font/font_regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="20dp"
+                            android:text="Sivashankari"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_small" />
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:padding="1dp"
+                                android:src="@drawable/diamond"/>
+
+                            <TextView
+                                android:id="@+id/tv_diamond_33"
+                                android:fontFamily="@font/font_regular"
+                                android:layout_width="wrap_content"
+                                android:layout_height="20dp"
+                                android:text="0"
+                                android:layout_weight="1"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textAlignment="textStart"
+                                android:textColor="@color/colorYellow"
+                                android:textSize="@dimen/text_small" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

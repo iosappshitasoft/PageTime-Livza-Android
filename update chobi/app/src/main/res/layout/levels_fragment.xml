@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <include
+        android:id="@+id/lavelCV"
+        layout="@layout/cardview_level"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lavelCV"
+        android:id="@+id/watchLive"
+        android:text="@string/txt_watchlive_content"
+        style="@style/TextWhiteBold"
+        android:drawableStart="@drawable/level_watch_live"
+        android:drawableEnd="@drawable/arrow_right"
+        android:gravity="center"
+        android:padding="5dp"
+        android:textSize="@dimen/text_normal"
+        android:background="?selectableItemBackground"
+        android:drawablePadding="5dp"
+        android:layoutDirection="locale"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/watchLive"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="10dp"
+        tools:listitem="@layout/content_levels_rv"
+        android:id="@+id/levelsRV"
+        android:paddingBottom="20dp"/>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_color"
+    tools:context=".chobi.profile.LevelMainActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="?actionBarSize"
+        app:layout_constraintStart_toStartOf="parent"
+        android:id="@+id/toolbar"
+        android:layoutDirection="locale"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:layout_width="?actionBarSize"
+                android:layout_height="match_parent"
+                android:layout_alignParentStart="true"
+                android:src="@drawable/back_curved"
+                android:background="?selectableItemBackgroundBorderless"
+                android:tint="@color/colorWhite"
+                android:layout_gravity="start"
+                android:id="@+id/back"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rewards"
+                style="@style/TextWhiteBold"
+                android:layout_centerInParent="true"/>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_alignParentEnd="true"
+                android:layout_gravity="end">
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:background="@drawable/bg_secondary_curved"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="10dp"
+                    android:paddingStart="10dp"
+                    android:paddingBottom="5dp"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:layout_centerInParent="true"
+                        android:id="@+id/myLevel"
+                        android:layout_marginStart="5dp"
+                        android:textSize="@dimen/text_small"
+                        android:layout_toEndOf="@id/myLevelDiamond"
+                        android:textColor="@color/colorWhite"
+                        style="@style/TextWhiteBold"/>
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_centerVertical="true"
+                        android:layout_height="18dp"
+                        android:src="@drawable/level_tb"
+                        android:id="@+id/myLevelDiamond"/>
+
+                </RelativeLayout>
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:layout_width="?actionBarSize"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/filter_sample_image"
+                    app:riv_oval="true"
+                    android:scaleType="centerCrop"
+                    android:padding="8dp"
+                    android:id="@+id/profilePic"/>
+
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+    </androidx.appcompat.widget.Toolbar>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        android:gravity="center"
+        android:id="@+id/stepperLay"
+        android:weightSum="11"
+        android:layoutDirection="locale"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/level1"
+                android:id="@+id/lvl1indicator" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/level_stepper"/>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/level2"
+                android:id="@+id/lvl2indicator"
+                android:scaleType="centerCrop"/>
+
+            <ImageView
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:src="@drawable/curved_accent"
+
+                android:tint="#FF0000"
+                app:tint="#FF0000"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/level_stepper"/>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/level3"
+                android:id="@+id/lvl3indicator"
+                android:scaleType="centerCrop"/>
+
+            <ImageView
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:src="@drawable/curved_accent"
+                android:tint="#FF0000"
+                android:visibility="gone"
+                app:tint="#FF0000" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/level_stepper"/>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:id="@+id/lvl4indicator"
+                android:src="@drawable/level4"
+                android:scaleType="centerCrop"/>
+
+            <ImageView
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:src="@drawable/curved_accent"
+                android:tint="#FF0000"
+                android:visibility="gone"
+                app:tint="#FF0000" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:src="@drawable/level_stepper"/>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:id="@+id/lvl5indicator"
+                android:src="@drawable/level5"
+                android:scaleType="centerCrop"/>
+
+            <ImageView
+                android:layout_width="8dp"
+                android:visibility="gone"
+                android:layout_height="8dp"
+                android:src="@drawable/curved_accent"
+                android:tint="#FF0000"
+                app:tint="#FF0000" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/level_stepper"/>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:id="@+id/lvl6indicator"
+                android:src="@drawable/level6"
+                android:scaleType="centerCrop"/>
+
+            <ImageView
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:src="@drawable/curved_accent"
+                android:visibility="gone"
+                android:tint="#FF0000"
+                app:tint="#FF0000" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/stepperLay"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:id="@+id/viewPager"/>
+
+    <ProgressBar
+        android:layout_width="?actionBarSize"
+        android:layout_height="?actionBarSize"
+        android:id="@+id/progressBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:indeterminateTint="@color/colorPrimary"
+        android:visibility="gone"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

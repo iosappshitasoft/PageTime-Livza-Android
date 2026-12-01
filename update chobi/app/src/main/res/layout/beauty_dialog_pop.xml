@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content">
+
+  <com.cashgate.chobi.Zego.pkbattle.internal.sdk.components.effect.SeekBarWithNumber
+      android:id="@+id/seekBarWithNumber"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="43dp"
+      android:layout_marginEnd="43dp"
+      android:max="100"
+      android:maxHeight="3dp"
+      android:progressDrawable="@drawable/beauty_seek_bar"
+      android:thumb="@drawable/beauty_seek_thumb"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:textBackground="@drawable/seekbar_bg"
+      app:textColor="#ff1b1a1c"
+      app:textSize="15sp" />
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="21dp"
+    android:background="@drawable/beauty_bg_dialog"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/seekBarWithNumber">
+
+    <View
+      android:id="@+id/line"
+      android:layout_width="40dp"
+      android:layout_height="5dp"
+      android:layout_marginTop="7dp"
+      android:background="@drawable/beauty_shape_line"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+      android:id="@+id/cl_select"
+      android:layout_width="match_parent"
+      android:layout_height="43dp"
+      app:layout_constraintTop_toBottomOf="@+id/line">
+
+      <com.google.android.material.tabs.TabLayout
+        android:id="@+id/beauty_tab_layout"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+          app:layout_constraintEnd_toStartOf="@id/reset"
+        android:background="@android:color/transparent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tabMode="scrollable" />
+
+      <ImageButton
+          android:layout_width="32dp"
+          android:layout_height="32dp"
+        android:src="@drawable/ic_refresh"
+          android:scaleType="centerCrop"
+          android:tint="@color/grey"
+        android:background="?selectableItemBackgroundBorderless"
+          android:padding="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginEnd="8dp"
+        android:id="@+id/reset"/>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+      android:id="@+id/recyclerview_items"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="22dp"
+      android:paddingBottom="37dp"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@+id/cl_select" />
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

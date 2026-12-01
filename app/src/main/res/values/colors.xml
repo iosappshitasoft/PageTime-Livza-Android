@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="colorPrimary">#0E22E7</color>
+    <color name="colorPrimaryDark">#000000</color>
+    <color name="colorAccent">#A723F3</color>
+
+    <color name="btn_subscribe_text">#252525</color>
+    <color name="btn_rounded_tick">#000000</color>
+
+    <color name="smartReplyBg">#f6f6f6</color>
+    <color name="colorMain">#000000</color>
+    <color name="colorMainView">#FFFFFF</color>
+    <color name="colorBg">#FFFFFF</color>
+    <color name="colorWhiteText">#FFFFFF</color>
+    <color name="colorBgBlack">#000000</color>
+    <color name="colorPrimaryTexts">#252525</color>
+    <color name="colorTabcolor">#000000</color>
+    <color name="colorSecondaryTexts">#6E6E6E</color>
+    <color name="colorPopup">#FFFFFF</color>
+    <color name="colorAccents">#180F0E</color>
+    <color name="colorGemBgcolor">#FFFFFF</color>
+    <color name="colorGifBg">#272727</color>
+    <color name="colorCountry">#b71c1c</color>
+    <color name="colorChatReceived">#FFFFFF</color>
+    <color name="colorCardBg">#FFFFFF</color>
+    <!--pop color - #222222-->
+
+    <color name="colorGrey">#6E6E6E</color>
+    <color name="colorPrimaryText">#252525</color>
+    <color name="colorSecondaryText">#6E6E6E</color>
+    <color name="colorWhite">#FFFFFF</color>
+    <color name="colorWhitehash">#FFFFFF</color>
+    <color name="colorBlack">#000000</color>
+    <!-- Always black so splash never inverts in night theme. -->
+    <color name="splashBackground">#000000</color>
+    <color name="colorHeader">#000000</color>
+    <color name="colorTransparentWhite">#59FFFFFF</color>
+    <color name="colorDivider">#D5D5D5</color>
+    <color name="colorTransparent">#99000000</color>
+    <color name="colorVideoOpacity">#CC000000</color>
+    <color name="colorBottomNavigation">#4A000000</color>
+    <color name="colorYellow">#FFEB3B</color>
+    <color name="shimmerBackgroundColor">#b1b1b1</color>
+    <color name="colorTransparentOutline">#2A2A2A</color>
+    <color name="colorWhiteTransparent">#E6FFFFFF</color>
+    <color name="colorCommentsBg">#57000000</color>
+    <color name="colorPlaceHolder">#E6E6E6</color>
+    <color name="colorChatSent">#9D00FF</color>
+    <color name="colorChatReceive">#49B6FF</color>
+    <color name="chatScreenBg">#050A1A</color>
+    <color name="chatHeaderBg">#050A1A</color>
+    <color name="chatInputBg">#1A2235</color>
+    <color name="chatInputStroke">#22283C</color>
+    <color name="chatBubbleIncoming">#33B5FF</color>
+    <color name="chatBubbleIncomingStart">#33B5FF</color>
+    <color name="chatBubbleIncomingCenter">#33B5FF</color>
+    <color name="chatBubbleIncomingEnd">#33B5FF</color>
+    <color name="chatBubbleSentStart">#9B00E8</color>
+    <color name="chatBubbleSentCenter">#2E31FF</color>
+    <color name="chatBubbleSentEnd">#00D4FF</color>
+    <color name="chatTick">#7EFFFF</color>
+    <color name="chatHint">#8A93A8</color>
+    <color name="chatOnline">#9AA3B5</color>
+    <color name="chatOnlineDot">#34C759</color>
+    <color name="chatIncomingText">#000000</color>
+    <color name="colorSecondary">#ffffff</color>
+    <color name="colorRed">#ffcc0000</color>
+    <color name="colorHashTag">#E8E8E8</color>
+    <color name="textPrimary">#1E1E1E</color>
+
+    <color name="viewfinder_mask">#60000000</color>
+    <color name="viewfinder_laser">#ffcc0000</color>
+    <color name="viewfinder_border">#ffafed44</color>
+    <color name="qr_code_white">#FFFFFFFF</color>
+    <color name="qr_code_flashlight_bg">#66000000</color>
+    <color name="qr_code_finder_mask">#80000000</color>
+    <color name="qr_code_flash_light_text_color">#66FFFFFF</color>
+    <color name="qr_code_finder_frame">#FFFFFFFF</color>
+    <color name="qr_code_finder_laser">#25f705</color>
+
+    <color name="lightGrey">#313143</color>
+    <color name="liveStatus">#DA2047</color>
+    <color name="transparentGrey">#50ffffff</color>
+    <color name="transparentBlack">#c9000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="viewColor">#31ffffff</color>
+
+    <color name="controlButtonPressed">#FF1C30CB</color>
+    <color name="white">#ffffff</color>
+    <color name="grey_decor">#a1a1a1</color>
+    <color name="color1">#ffffff</color>
+
+    <color name="livza_card_border_start">#A723F3</color>
+    <color name="livza_card_border_mid_1">#6A0FF5</color>
+    <color name="livza_card_border_center">#0E22E7</color>
+    <color name="livza_card_border_mid_2">#22BAF9</color>
+    <color name="livza_card_border_end">#14E1E4</color>
+    <color name="livza_date_bar">#E53935</color>
+    <color name="livza_vs_bar">#1E88FF</color>
+    <color name="livza_vip_bg">#7B1FA2</color>
+    <color name="livza_star_bg">#FF9100</color>
+    <color name="livza_viewer_bg">#99000000</color>
+    <color name="livza_lets_go">#0BD8DB</color>
+    <color name="livza_lets_go_text">#000000</color>
+    <color name="colorBottomNavSelected">#08D9DB</color>
+    <color name="colorBottomNavBackground">#FFFFFF</color>
+    <color name="colorBottomNavUnselected">#6E6E6E</color>
+    <color name="colorMainNew">#FFFFFF</color>
+    <color name="colorMainBg">#FFFFFF</color>
+
+    <color name="ready_live_bg">#0D0D12</color>
+    <color name="ready_live_card_bg">#1A1C23</color>
+    <color name="ready_live_icon_circle">#2A2D36</color>
+    <color name="ready_live_close_bg">#2A2D36</color>
+    <color name="ready_live_divider">#2E313A</color>
+    <color name="ready_live_subtitle">#BDBDBD</color>
+    <color name="ready_live_desc">#BDBDBD</color>
+    <color name="ready_live_go_live">#34B3F1</color>
+    <color name="ready_live_checkbox_unchecked_stroke">#5A6070</color>
+
+    <color name="go_live_overlay">#99000000</color>
+    <color name="go_live_panel">#28FFFFFF</color>
+    <color name="go_live_warning_accent">#E53935</color>
+    <color name="go_live_hint">#BDBDBD</color>
+
+    <color name="short_home_bg">#000000</color>
+    <color name="short_text">#FFFFFF</color>
+    <color name="short_text_secondary">#A3A3A3</color>
+    <color name="short_live">#FF2D55</color>
+    <color name="short_hashtag">#4DA3FF</color>
+    <color name="short_icon_circle">#1C1C1E</color>
+    <color name="short_media_bg">#141414</color>
+
+</resources>

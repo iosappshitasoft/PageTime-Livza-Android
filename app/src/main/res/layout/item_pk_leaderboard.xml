@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="5dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="53dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <!-- Rank: cup OR number -->
+        <FrameLayout
+            android:layout_width="21dp"
+            android:layout_height="21dp">
+
+            <ImageView
+                android:id="@+id/imgRankCup"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                tools:ignore="ContentDescription"
+                tools:src="@drawable/ic_pk_leaderboard_cup_gold"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/txtRankNumber"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_pk_leaderboard_rank_num"
+                android:fontFamily="@font/font_regular"
+                android:gravity="center"
+                android:textColor="#FF14E1E4"
+                android:textSize="10sp"
+                android:visibility="gone"
+                tools:text="4"
+                tools:visibility="visible" />
+        </FrameLayout>
+
+        <!-- Avatar + live badge -->
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="8dp">
+
+            <com.app.pagetime.external.LivzaGradientBorderView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="top|center_horizontal"
+                app:livzaBorderOval="true"
+                app:livzaBorderStrokeWidth="1.5dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/imgAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/ic_launcher"
+                    app:riv_oval="true"
+                    tools:ignore="ContentDescription" />
+            </com.app.pagetime.external.LivzaGradientBorderView>
+
+            <LinearLayout
+                android:id="@+id/layoutLiveBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="12dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:background="@drawable/bg_pk_leaderboard_live"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="5dp"
+                android:paddingEnd="6dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:src="@drawable/ic_pk_leaderboard_play"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:fontFamily="@font/font_regular"
+                    android:text="@string/pk_leaderboard_live"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Name / location / points -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/font_regular"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                tools:text="Linda•Linds-" />
+
+            <TextView
+                android:id="@+id/txtLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/font_regular"
+                android:maxLines="1"
+                android:textColor="#818181"
+                android:textSize="8sp"
+                tools:text="Manhattan, NY" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="12dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_pk_leaderboard_points"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="10dp">
+
+                <ImageView
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:src="@drawable/ic_pk_leaderboard_diamond"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/txtPoints"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/font_regular"
+                    android:textColor="@color/white"
+                    android:textSize="8sp"
+                    tools:text="187,898" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Star -->
+        <FrameLayout
+            android:id="@+id/btnStar"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_marginStart="8dp">
+
+            <ImageView
+                android:id="@+id/imgStar"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_pk_leaderboard_star"
+                tools:ignore="ContentDescription" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <View
+        android:id="@+id/viewLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="10dp"
+        android:background="#1AFFFFFF" />
+</LinearLayout>

@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBlack"
+    android:fitsSystemWindows="true"
+    tools:context=".chobi.ChatActivity">
+
+<RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_color">
+
+    <include layout="@layout/activity_toolbar_chat" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/bottomLay"
+        android:layout_below="@+id/toolbar">
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingTop="10dp"
+            android:fadingEdge="vertical"
+            android:fadingEdgeLength="24dp"
+            android:requiresFadingEdge="vertical"
+            android:paddingBottom="40dp"
+            app:reverseLayout="true"
+            android:paddingHorizontal="16dp"
+            app:stackFromEnd="true" />
+
+    </FrameLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_centerInParent="true"
+        android:visibility="gone"
+        android:theme="@style/CircularProgress" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/smartRepliesRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/bottomLay"
+        android:paddingBottom="16dp"
+        android:paddingTop="6dp"
+        android:fadingEdgeLength="24dp"
+        android:fadingEdge="horizontal"
+        android:requiresFadingEdge="horizontal"
+        android:orientation="horizontal"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/smart_reply_chip" />
+
+    <RelativeLayout
+        android:id="@+id/bottomLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:paddingBottom="24dp"
+        android:layoutDirection="locale"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnContactUs"
+            style="@style/TextPrimaryRegular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorWhite"
+            android:elevation="5dp"
+            android:shadowRadius="5"
+            android:text="@string/contact_us"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:visibility="gone"
+            android:background="#2A334D" />
+
+        <RelativeLayout
+            android:id="@+id/edtLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/attachLay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/btnGallery"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="5dp"
+                    android:src="@drawable/gallery"
+                    android:tint="@color/white"
+                    android:translationY="4dp" />
+
+                <ImageView
+                    android:id="@+id/btnCamera"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="5dp"
+                    android:tint="@color/white"
+                    android:src="@drawable/camera"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraint_check"
+                android:layout_marginHorizontal="12dp"
+                android:background="@drawable/bg_primary_curved"
+                android:backgroundTint="#1F222A"
+                android:layout_toStartOf="@id/btnRecord"
+                android:paddingHorizontal="12dp"
+                android:layout_width="match_parent"
+                android:layout_height="?actionBarSize">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:gravity="center">
+                    <ImageView
+                        android:id="@+id/btnAdd"
+                        style="@style/Widget.AppCompat.Button.Borderless"
+                        android:layout_width="30dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="5dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="5dp"
+                        android:tint="#9E9E9E"
+                        android:src="@drawable/chat_attachment"
+                        />
+                    <ImageView
+                        android:id="@+id/btnGif"
+                        style="@style/Widget.AppCompat.Button.Borderless"
+                        android:layout_width="30dp"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        android:src="@drawable/new_gif"
+                        android:background="?attr/selectableItemBackgroundBorderless" />
+
+                    <EditText
+                        android:id="@+id/edtMessage"
+                        style="@style/TextPrimaryLight"
+                        android:layout_weight="1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginStart="12dp"
+                        android:background="@null"
+                        android:gravity="start|center_vertical"
+                        android:hint="@string/message"
+                        android:textColorHint="@color/white"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:isScrollContainer="true"
+                        android:lines="3"
+                        android:overScrollMode="always"
+                        android:textDirection="locale"
+                        android:scrollbarStyle="insideInset"
+                        android:scrollbars="vertical"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_medium"
+                        android:visibility="visible" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnSend"
+                    style="@style/TextPrimaryRegular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:padding="10dp"
+                    android:text="@string/send"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="@dimen/text_medium"
+                    android:visibility="invisible"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!--AddOn Voice Chat-->
+                <!--AddOn Voice Chat-->
+            <!--    <com.devlomi.record_view.RecordButton
+                    android:id="@+id/btnRecord"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_alignParentRight="true"
+                    android:background="@drawable/rounded_solid_primary"
+                    android:scaleType="centerInside"
+                    android:backgroundTint="@color/colorPrimary"
+                    android:tint="@color/white"
+                    android:visibility="visible"
+                    android:elevation="5dp"
+                    android:padding="10dp"
+                    android:layoutDirection="locale"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:mic_icon="@drawable/recv_ic_mic_white" />
+
+                <com.devlomi.record_view.RecordView
+                    android:id="@+id/recordView"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:visibility="visible"
+                    android:layoutDirection="locale"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/btnRecord"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:slide_to_cancel_arrow="@drawable/recv_ic_arrow"
+                    app:slide_to_cancel_arrow_color="#000000"
+                    app:slide_to_cancel_text="Slide To Cancel"
+                    app:layout_constraintStart_toEndOf="@id/edtMessage"/>-->
+
+
+                <!--    app:layout_constraintWidth_percent=".85"-->
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+            <com.devlomi.record_view.RecordView
+                android:id="@+id/recordView"
+                android:layout_width="wrap_content"
+                android:layout_height="?actionBarSize"
+                android:visibility="visible"
+                android:layoutDirection="ltr"
+                android:layout_toEndOf="@id/constraint_check"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:slide_to_cancel_arrow="@drawable/recv_ic_arrow"
+                app:slide_to_cancel_arrow_color="@color/white"
+                app:counter_time_color="@color/white"
+                app:cancel_text_color="@color/white"
+                app:slide_to_cancel_text="Slide To Cancel"
+                android:layout_alignStart="@id/constraint_check"/>
+
+            <com.devlomi.record_view.RecordButton
+                android:id="@+id/btnRecord"
+                android:layout_width="?actionBarSize"
+                android:layout_height="?actionBarSize"
+                android:layout_marginEnd="12dp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true"
+                android:background="@drawable/rounded_solid_primary_gradient"
+                android:scaleType="centerInside"
+                android:tint="@color/white"
+                android:visibility="visible"
+                android:elevation="5dp"
+                android:padding="10dp"
+                android:layoutDirection="ltr"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:mic_icon="@drawable/recv_ic_mic_white" />
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

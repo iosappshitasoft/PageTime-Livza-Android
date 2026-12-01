@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp">
+
+    <FrameLayout
+        android:id="@+id/avatarContainer"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentStart="true">
+
+        <!-- SVGA animation (background / glow / crown) -->
+        <com.opensource.svgaplayer.SVGAImageView
+            android:id="@+id/svgaImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <!-- Profile image (foreground) -->
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/profileImage"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:padding="2dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/loginscreen_bg"
+            app:riv_oval="true"
+            app:riv_mutate_background="true" />
+
+    </FrameLayout>
+
+
+    <ImageView
+        android:id="@+id/deleteIcon"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerInParent="true"
+        android:padding="8dp"
+        android:src="@drawable/comment_delete" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="5dp"
+        android:id="@+id/userNameLay"
+        android:layout_toStartOf="@+id/deleteIcon"
+        android:layout_toEndOf="@+id/avatarContainer">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/userName"
+            style="@style/TextBlackBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textDirection="locale"
+            android:layout_gravity="center_vertical"
+            android:text="Mknow"
+            android:textSize="@dimen/text_small" />
+
+        <ImageView
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:src="@drawable/ic_verified"
+            android:id="@+id/verified"
+            android:visibility="gone"
+            />
+
+
+    </LinearLayout>
+
+
+    <com.cashgate.chobi.view.CustomSpannableTextView
+        android:id="@+id/userComment"
+        style="@style/TextSecondaryRegular"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/userNameLay"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="5dp"
+        android:layout_toStartOf="@+id/deleteIcon"
+        android:layout_toEndOf="@+id/avatarContainer"
+        android:lineSpacingExtra="2dp"
+        android:textDirection="locale"
+        android:maxEms="10"
+        android:minEms="2"
+        android:textColor="@color/white"
+        android:textColorLink="@color/colorPrimary"
+        android:text="@string/camera2_texture_only_error"
+        android:textSize="@dimen/text_small" />
+</RelativeLayout>

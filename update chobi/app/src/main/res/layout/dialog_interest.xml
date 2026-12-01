@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/surface_color"
+    android:paddingTop="8dp"
+    android:paddingHorizontal="16dp"
+    android:orientation="vertical">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_marginTop="30dp"
+        android:layout_height="?attr/actionBarSize">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/btnBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/rounded_back_white"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_skip"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tv_skip" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvChoose"
+            style="@style/TextBlackBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="16dp"
+            android:text="@string/choose_your"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/text_medium"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_skip"
+            app:layout_constraintStart_toEndOf="@+id/btnBack"
+            app:layout_constraintTop_toTopOf="@+id/tv_skip" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/interest"
+            style="@style/TextBlackBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+
+            android:text="@string/interests"
+            android:textSize="@dimen/text_medium"
+            android:textColor="@color/colorPrimary"
+            app:layout_constraintBottom_toBottomOf="@+id/tvChoose"
+            app:layout_constraintStart_toEndOf="@+id/tvChoose"
+            app:layout_constraintTop_toTopOf="@+id/tvChoose" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_skip"
+            style="@style/TextAshRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_gravity="end"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="15dp"
+            android:textColor="@color/colorWhite"
+            android:layout_marginBottom="15dp"
+            android:gravity="end"
+            android:text="@string/all" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:paddingTop="24dp"
+        android:layout_height="match_parent">
+
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/get_personalized"
+            android:id="@+id/tv"
+            android:textColor="@color/colorWhite"
+            android:layout_alignParentTop="true" />
+
+<!--        tools:listitem="@layout/item_category_choose"-->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/interest_rec"
+            android:layout_below="@id/tv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="20dp" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="@style/CircularProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            app:indicatorColor="@color/colorPrimary" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="16dp"
+            android:backgroundTint="@color/colorPrimary"
+            android:contentDescription="@string/fab_content"
+            android:elevation="2dp"
+            android:src="@drawable/fab_tick"
+            app:backgroundTint="@color/colorPrimary"
+            app:elevation="2dp"
+            app:fabSize="normal"
+            app:tint="@color/colorWhite" />
+
+    </RelativeLayout>
+</LinearLayout>

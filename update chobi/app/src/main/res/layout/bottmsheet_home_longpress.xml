@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="10dp"
+    android:background="@color/surface_color"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:id="@+id/shareLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingVertical="8dp"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/share"
+            android:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/txtShare"
+            style="@style/TextBlackLight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="20dp"
+            android:maxLines="1"
+            android:text="@string/share"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_normal" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/favLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingVertical="8dp"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="10dp"
+            android:tint="@color/white"
+            android:src="@drawable/add_to_favourites" />
+
+        <TextView
+            android:id="@+id/txtFav"
+            style="@style/TextBlackLight"
+            android:textColor="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="20dp"
+            android:maxLines="1"
+            android:text="@string/addafav"
+            android:textSize="@dimen/text_normal" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/reportLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingVertical="8dp"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:tint="@color/white"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/report" />
+
+        <TextView
+            android:id="@+id/txtReport"
+            style="@style/TextBlackLight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textColor="@color/white"
+            android:layout_marginStart="20dp"
+            android:maxLines="1"
+            android:text="@string/report_user"
+            android:textSize="@dimen/text_normal" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/blockLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingVertical="8dp"
+        android:visibility="gone"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:tint="@color/white"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/report_black" />
+
+        <TextView
+            android:id="@+id/txtBlock"
+            style="@style/TextBlackLight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textColor="@color/white"
+            android:layout_marginStart="20dp"
+            android:maxLines="1"
+            android:text="@string/block"
+            android:textSize="@dimen/text_normal" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/downloadLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingVertical="8dp"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:tint="@color/white"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/save" />
+
+        <TextView
+            android:id="@+id/txtDownload"
+            style="@style/TextBlackLight"
+            android:layout_width="match_parent"
+            android:textColor="@color/white"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:gravity="center_vertical"
+            android:layout_marginStart="20dp"
+            android:maxLines="1"
+            android:text="@string/save"
+            android:textSize="@dimen/text_normal" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/editLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingVertical="8dp"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:tint="@color/white"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/edit_grey" />
+
+        <TextView
+            android:id="@+id/txtEdit"
+            style="@style/TextBlackLight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:layout_gravity="center_vertical"
+            android:gravity="center_vertical"
+            android:layout_marginStart="20dp"
+            android:maxLines="1"
+            android:text="@string/edit"
+            android:textSize="@dimen/text_normal" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/deleteLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingVertical="8dp"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="10dp"
+            android:tint="@color/white"
+            android:src="@drawable/delete_grey" />
+
+        <TextView
+            android:id="@+id/txtDelete"
+            style="@style/TextBlackLight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:gravity="center_vertical"
+            android:layout_marginStart="20dp"
+            android:textColor="@color/white"
+            android:maxLines="1"
+            android:text="@string/delete"
+            android:textSize="@dimen/text_normal" />
+
+    </LinearLayout>
+
+</LinearLayout>
