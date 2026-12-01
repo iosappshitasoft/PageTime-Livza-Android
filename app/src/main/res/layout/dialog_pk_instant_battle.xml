@@ -13,7 +13,7 @@
         android:layout_marginTop="28dp"
         android:background="@drawable/bg_pk_instant_battle_dialog"
         android:orientation="vertical"
-        android:paddingBottom="28dp">
+        android:paddingBottom="24dp">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -40,14 +40,14 @@
             android:background="@drawable/bg_pk_instant_badge"
             android:fontFamily="@font/font_regular"
             android:layout_marginTop="-10dp"
-            android:paddingStart="14dp"
+            android:paddingStart="16dp"
             android:paddingTop="8dp"
-            android:paddingEnd="14dp"
+            android:paddingEnd="16dp"
             android:paddingBottom="8dp"
-            android:text="@string/pk_instant_battle_badge"
+            android:text="INSTANT BATTLE"
             android:textAllCaps="true"
             android:textColor="@color/white"
-            android:textSize="10sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <TextView
@@ -57,7 +57,7 @@
             android:layout_marginTop="20dp"
             android:fontFamily="@font/font_regular"
             android:gravity="center"
-            android:text="@string/pk_instant_choose_tag"
+            android:text="Instant Battle"
             android:textColor="@color/white"
             android:textSize="24sp"
             android:textStyle="bold" />
@@ -72,97 +72,43 @@
             android:fontFamily="@font/font_regular"
             android:gravity="center"
             android:lineSpacingExtra="2dp"
-            android:text="@string/pk_instant_choose_tag_hint"
+            android:text="Select an active streamer to challenge"
             android:textColor="#99FFFFFF"
             android:textSize="14sp" />
 
-        <HorizontalScrollView
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:clipToPadding="false"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:scrollbars="none">
+            android:layout_height="340dp"
+            android:layout_marginTop="16dp">
 
-            <LinearLayout
-                android:id="@+id/layoutInstantTags"
+            <ProgressBar
+                android:id="@+id/progressInstantStreamers"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/white" />
+
+            <TextView
+                android:id="@+id/txtEmptyStreamers"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_gravity="center"
+                android:fontFamily="@font/font_regular"
+                android:text="No active single streamers found"
+                android:textColor="#99FFFFFF"
+                android:textSize="14sp"
+                android:visibility="gone" />
 
-                <TextView
-                    android:id="@+id/tagRandom"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:background="@drawable/bg_pk_instant_tag_selected"
-                    android:fontFamily="@font/font_regular"
-                    android:gravity="center"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/pk_instant_tag_random"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerInstantStreamers"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:visibility="gone" />
+        </FrameLayout>
 
-                <TextView
-                    android:id="@+id/tagComedy"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:layout_marginStart="10dp"
-                    android:background="@drawable/bg_pk_instant_tag_unselected"
-                    android:fontFamily="@font/font_regular"
-                    android:gravity="center"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/pk_instant_tag_comedy"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/tagMusic"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:layout_marginStart="10dp"
-                    android:background="@drawable/bg_pk_instant_tag_unselected"
-                    android:fontFamily="@font/font_regular"
-                    android:gravity="center"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/pk_instant_tag_music"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/tagDance"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:layout_marginStart="10dp"
-                    android:background="@drawable/bg_pk_instant_tag_unselected"
-                    android:fontFamily="@font/font_regular"
-                    android:gravity="center"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="@string/pk_instant_tag_dance"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </HorizontalScrollView>
-
-        <TextView
-            android:id="@+id/btnFindOpponent"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="28dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/btn_bg_primary"
-            android:fontFamily="@font/font_regular"
-            android:gravity="center"
-            android:text="@string/pk_instant_find_opponent"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold" />
     </LinearLayout>
 
     <ImageView

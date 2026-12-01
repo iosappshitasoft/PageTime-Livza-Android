@@ -842,5 +842,6 @@
     <string name="pk_remove_guest_confirmation">Are you sure you want to remove %1$s from the live stream?</string>
     <string name="pk_guests_remove_withname">Remove %1$s ?</string>
     <string name= "close">close</string>
+    <string name="request_sent_successfully">Request Sent Successfully</string>
 
 </resources>

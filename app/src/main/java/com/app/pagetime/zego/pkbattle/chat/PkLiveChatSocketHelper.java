@@ -1252,4 +1252,72 @@ public class PkLiveChatSocketHelper {
     private static String safe(@Nullable String value) {
         return value != null ? value : "";
     }
+
+    public void startBattle(@Nullable String opponentChannelName) {
+        if (mSocket == null) {
+            return;
+        }
+        try {
+            ensureJoined();
+            JSONObject json = new JSONObject();
+            json.put("hostId", safe(GetSet.getUserId()));
+            json.put("opponent_channel_name", safe(opponentChannelName));
+            if (mSocket.connected()) {
+                Log.e(TAG, "_startBattle: " + json);
+                mSocket.emit(StreamConstants.TAG_START_BATTLE, json);
+            } else {
+                mSocket.connect();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "startBattle: " + e.getMessage());
+        }
+    }
+
+    public void sendBattleInvite(@Nullable String toStreamName, @Nullable String toUserId) {
+        if (mSocket == null) {
+            return;
+        }
+        try {
+            ensureJoined();
+            JSONObject json = new JSONObject();
+            json.put(Constants.TAG_TYPE, "battle");
+            if (!TextUtils.isEmpty(toStreamName)) {
+                json.put("channel_name", "private-" + toStreamName);
+            }
+            json.put(Constants.TAG_USER_ID, safe(GetSet.getUserId()));
+            json.put(Constants.TAG_USER_NAME, safe(GetSet.getUserName()));
+            json.put(Constants.TAG_USER_IMAGE, safe(GetSet.getUserImage()));
+            json.put(StreamConstants.TAG_STREAM_NAME, safe(streamName));
+            if (mSocket.connected()) {
+                Log.e(TAG, "_sendMsg battle invite: " + json);
+                mSocket.emit(StreamConstants.TAG_SEND_MESSAGE, json);
+            } else {
+                mSocket.connect();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "sendBattleInvite: " + e.getMessage());
+        }
+    }
+
+    public void endBattle(@Nullable String battleId, @Nullable String hostAStreamName, @Nullable String hostBUserId) {
+        if (mSocket == null) {
+            return;
+        }
+        try {
+            ensureJoined();
+            JSONObject json = new JSONObject();
+            json.put("battle_id", safe(battleId));
+            json.put("channel_name", safe(hostAStreamName));
+            json.put("requested_stream_id", safe(hostBUserId));
+            json.put("opponent_channel_name", safe(hostBUserId));
+            if (mSocket.connected()) {
+                Log.e(TAG, "_endBattle: " + json);
+                mSocket.emit(StreamConstants.TAG_END_BATTLE, json);
+            } else {
+                mSocket.connect();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "endBattle: " + e.getMessage());
+        }
+    }
 }

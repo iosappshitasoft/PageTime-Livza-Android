@@ -1740,10 +1740,11 @@ public class ViewerPkLiveStreamingActivity extends AppCompatActivity {
                             continue;
                         }
                         String streamId = user.getMainStreamID();
-                        if (!TextUtils.isEmpty(streamId) && streamId.endsWith("_cohost")) {
+                        boolean isOtherHostOrCohost = !TextUtils.equals(user.userID, GetSet.getUserId())
+                                && !TextUtils.equals(user.userID, hostId);
+                        if (!TextUtils.isEmpty(streamId) && (streamId.endsWith("_cohost") || isOtherHostOrCohost)) {
                             sawCohost = true;
-                            if (multiLiveGridHelper != null
-                                    && !TextUtils.equals(user.userID, GetSet.getUserId())) {
+                            if (multiLiveGridHelper != null) {
                                 // Leave single hostView play when multi starts (audience or local cohost).
                                 if (playingHostStream && hostView != null) {
                                     try {
