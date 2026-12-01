@@ -219,6 +219,17 @@
             android:screenOrientation="portrait"
             android:theme="@style/StoryViewerTheme" />
         <activity
+            android:name=".pagetime.home.CreateStoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/StoryViewerTheme" />
+        <activity
+            android:name=".pagetime.home.CreatePostActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/StoryViewerTheme"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".pagetime.UserVideoActivity"
             android:exported="false"
             android:theme="@style/SliderThemeBlack"

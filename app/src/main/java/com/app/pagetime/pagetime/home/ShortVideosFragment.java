@@ -3,16 +3,20 @@ package com.app.pagetime.pagetime.home;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Shader;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
+import android.widget.PopupWindow;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -58,6 +62,14 @@ public class ShortVideosFragment extends Fragment {
             }
         });
 
+        final ImageView add = view.findViewById(R.id.shortAdd);
+        add.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showCreateMenu(add);
+            }
+        });
+
         RecyclerView feed = view.findViewById(R.id.shortFeed);
         final LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
         feed.setLayoutManager(layoutManager);
@@ -66,16 +78,12 @@ public class ShortVideosFragment extends Fragment {
         adapter.setOnStoryClickListener(new ShortHomeAdapter.OnStoryClickListener() {
             @Override
             public void onYourStoryClick(View sharedView, String transitionName) {
-                Intent intent = new Intent(getContext(), StoryViewerActivity.class);
-                intent.putExtra(StoryViewerActivity.EXTRA_IS_OWN, true);
-                openStoryViewer(sharedView, transitionName, intent);
+                openCreateStory();
             }
 
             @Override
             public void onAddStoryClick() {
-                if (getContext() != null) {
-                    Toast.makeText(getContext(), "Add to Story", Toast.LENGTH_SHORT).show();
-                }
+                openCreateStory();
             }
 
             @Override
@@ -106,6 +114,52 @@ public class ShortVideosFragment extends Fragment {
                 }
             }
         });
+    }
+
+    private void showCreateMenu(View anchor) {
+        if (getContext() == null) {
+            return;
+        }
+        View content = LayoutInflater.from(getContext())
+                .inflate(R.layout.popup_short_create_menu, null, false);
+        final PopupWindow popup = new PopupWindow(
+                content,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                true);
+        popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        popup.setOutsideTouchable(true);
+        popup.setElevation(dp(12));
+
+        content.findViewById(R.id.menuAddNewPost).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                popup.dismiss();
+                if (getContext() != null) {
+                    startActivity(new Intent(getContext(), CreatePostActivity.class));
+                }
+            }
+        });
+        content.findViewById(R.id.menuAddNewStory).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                popup.dismiss();
+                openCreateStory();
+            }
+        });
+
+        popup.showAsDropDown(anchor, 0, dp(6), Gravity.START);
+    }
+
+    private void openCreateStory() {
+        if (getContext() != null) {
+            startActivity(new Intent(getContext(), CreateStoryActivity.class));
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value, getResources().getDisplayMetrics()));
     }
 
     /**

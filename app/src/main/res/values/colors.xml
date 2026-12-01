@@ -140,5 +140,15 @@
     <color name="short_menu_block">#E53935</color>
     <color name="short_menu_save_icon">#00C2D8</color>
     <color name="short_menu_account_icon">#A855F7</color>
+    <color name="short_create_accent">#00C2D8</color>
+    <color name="short_create_purple">#A855F7</color>
+    <color name="short_create_green">#22C55E</color>
+    <color name="short_create_orange">#F59E0B</color>
+    <color name="short_create_screen_bg">#000000</color>
+    <color name="short_create_card">#1C1C1E</color>
+    <color name="short_create_card_elevated">#252528</color>
+    <color name="short_create_divider">#2A2A2E</color>
+    <color name="short_create_chip_border">#00C2D8</color>
+    <color name="short_create_popup_stroke">#1A000000</color>
 
 </resources>
