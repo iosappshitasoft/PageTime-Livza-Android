@@ -106,6 +106,18 @@ public class PkMultiLiveGridHelper {
         return seats.size();
     }
 
+    @Nullable
+    public ZEGOSDKUser getOpponentUser() {
+        for (Seat seat : seats.values()) {
+            if (seat != null && seat.user != null && !TextUtils.isEmpty(seat.user.userID)) {
+                if (!TextUtils.equals(seat.user.userID, localPreviewUserId)) {
+                    return seat.user;
+                }
+            }
+        }
+        return null;
+    }
+
     @NonNull
     public List<String> getConnectedCohostUserIds() {
         List<String> list = new ArrayList<>();
@@ -782,12 +794,21 @@ public class PkMultiLiveGridHelper {
             return;
         }
         String roomId = ZEGOSDKManager.getInstance().expressService.getCurrentRoomID();
-        String streamId = seat.user.getMainStreamID();
-        if (TextUtils.isEmpty(streamId) && !TextUtils.isEmpty(roomId)) {
-            streamId = ZEGOLiveStreamingManager.getInstance()
-                    .generateUserStreamID(seat.user.userID, roomId);
+        String mainStreamId = seat.user.getMainStreamID();
+
+        String streamId;
+        if (!TextUtils.isEmpty(mainStreamId) && mainStreamId.contains("_main_")) {
+            streamId = mainStreamId;
+        } else {
+            String baseRoom = !TextUtils.isEmpty(mainStreamId) ? mainStreamId : roomId;
+            if (TextUtils.isEmpty(baseRoom)) {
+                baseRoom = seat.user.userID;
+            }
+            boolean isRoomMainHost = isHostSeat(seat.user.userID);
+            streamId = baseRoom + "_" + seat.user.userID + (isRoomMainHost ? "_main_host" : "_main_cohost");
             seat.user.setStreamID(streamId);
         }
+
         seat.videoView.setUserID(seat.user.userID);
         seat.videoView.setStreamID(streamId);
 
@@ -832,6 +853,10 @@ public class PkMultiLiveGridHelper {
         }
         multiActive = true;
         if (singleHostView != null) {
+            try {
+                singleHostView.stopPlayRemoteAudioVideo();
+            } catch (Exception ignored) {
+            }
             singleHostView.setVisibility(View.GONE);
         }
         container.setVisibility(View.VISIBLE);
@@ -844,6 +869,17 @@ public class PkMultiLiveGridHelper {
     private void exitMultiToSingle() {
         boolean wasMulti = multiActive;
         multiActive = false;
+
+        for (Seat seat : seats.values()) {
+            if (seat != null && !TextUtils.equals(seat.user.userID, localPreviewUserId) && seat.playingRemote && seat.videoView != null) {
+                try {
+                    seat.videoView.stopPlayRemoteAudioVideo();
+                } catch (Exception ignored) {
+                }
+                seat.playingRemote = false;
+            }
+        }
+
         container.removeAllViews();
         container.setVisibility(View.GONE);
         if (singleHostView != null) {
@@ -935,7 +971,12 @@ public class PkMultiLiveGridHelper {
         ConstraintLayout.LayoutParams msgLp =
                 (ConstraintLayout.LayoutParams) messages.getLayoutParams();
         msgLp.height = 0;
-        msgLp.topToBottom = R.id.multiLiveContainer;
+        View pkVideo = ((ConstraintLayout) container.getParent()).findViewById(R.id.pk_video_layout);
+        if (pkVideo != null && pkVideo.getVisibility() == View.VISIBLE) {
+            msgLp.topToBottom = R.id.pk_video_layout;
+        } else {
+            msgLp.topToBottom = R.id.multiLiveContainer;
+        }
         msgLp.bottomToTop = R.id.layoutBottomActions;
         msgLp.bottomMargin = dp(MESSAGE_BOTTOM_MARGIN_DP);
         messages.setLayoutParams(msgLp);

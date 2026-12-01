@@ -8,15 +8,22 @@
     android:background="@color/colorBgBlack"
     tools:context=".zego.pkbattle.activity.PkLiveStreamingActivity">
 
-    <!-- Full-screen Zego host video (hostView) — single live -->
-    <com.app.pagetime.zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
-        android:id="@+id/hostView"
+    <!-- Single live main host video container -->
+    <FrameLayout
+        android:id="@+id/main_host_video_layout"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:background="@color/colorBgBlack"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.app.pagetime.zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+            android:id="@+id/hostView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
 
     <!-- Multi-live grid: between header and comments — never overlaps layoutMessages. -->
     <FrameLayout
@@ -33,6 +40,141 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/layoutHeader" />
 
+    <!-- 1 vs 1 PK Video Layout -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/pk_video_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:visibility="gone"
+        app:layout_constraintDimensionRatio="18:16"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
+
+        <!-- Left Video Tile (Host A / Self) -->
+        <FrameLayout
+            android:id="@+id/pk_self_video_layout"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/colorBgBlack"
+            app:layout_constraintEnd_toStartOf="@+id/pk_other_video_layout"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <com.app.pagetime.zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                android:id="@+id/pk_self_video"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_pk_more_menu_stroke"
+                android:clickable="false"
+                android:focusable="false" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|bottom"
+                android:layout_margin="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgSelfMic"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_pk_battle_info_circle"
+                    android:padding="3dp"
+                    android:src="@drawable/ic_pk_multi_live_mic"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/txtSelfName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_pk_live_host_pill"
+                    android:fontFamily="@font/font_regular"
+                    android:paddingStart="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="2dp"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="Host A" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Right Video Tile (Host B / Other) -->
+        <FrameLayout
+            android:id="@+id/pk_other_video_layout"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/colorBgBlack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/pk_self_video_layout">
+
+            <com.app.pagetime.zego.pkbattle.internal.sdk.components.express.ZEGOVideoView
+                android:id="@+id/pk_other_video"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_pk_more_menu_stroke"
+                android:clickable="false"
+                android:focusable="false" />
+
+            <ImageView
+                android:id="@+id/btnRemoveOtherHost"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="8dp"
+                android:padding="6dp"
+                android:src="@drawable/ic_ready_live_close"
+                tools:ignore="ContentDescription" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|bottom"
+                android:layout_margin="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgOtherMic"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_pk_battle_info_circle"
+                    android:padding="3dp"
+                    android:src="@drawable/ic_pk_multi_live_mic"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/txtOtherName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_pk_live_host_pill"
+                    android:fontFamily="@font/font_regular"
+                    android:paddingStart="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="2dp"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="Host B" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
     <!-- Covers TextureView until NO_MIRROR preview is ready (alpha alone does not hide Surface). -->
     <View
         android:id="@+id/viewHostPreviewCover"
@@ -43,10 +185,10 @@
         android:focusable="false"
         android:elevation="1dp"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/hostView"
-        app:layout_constraintEnd_toEndOf="@id/hostView"
-        app:layout_constraintStart_toStartOf="@id/hostView"
-        app:layout_constraintTop_toTopOf="@id/hostView" />
+        app:layout_constraintBottom_toBottomOf="@id/main_host_video_layout"
+        app:layout_constraintEnd_toEndOf="@id/main_host_video_layout"
+        app:layout_constraintStart_toStartOf="@id/main_host_video_layout"
+        app:layout_constraintTop_toTopOf="@id/main_host_video_layout" />
 
     <!-- Visible color wash for selected effect (above video, below UI) -->
     <View
@@ -57,10 +199,10 @@
         android:clickable="false"
         android:focusable="false"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/hostView"
-        app:layout_constraintEnd_toEndOf="@id/hostView"
-        app:layout_constraintStart_toStartOf="@id/hostView"
-        app:layout_constraintTop_toTopOf="@id/hostView" />
+        app:layout_constraintBottom_toBottomOf="@id/main_host_video_layout"
+        app:layout_constraintEnd_toEndOf="@id/main_host_video_layout"
+        app:layout_constraintStart_toStartOf="@id/main_host_video_layout"
+        app:layout_constraintTop_toTopOf="@id/main_host_video_layout" />
 
     <!-- Transparent gift overlay — stream stays visible under alpha MP4. -->
     <FrameLayout
@@ -336,7 +478,7 @@
                 android:background="@drawable/bg_pk_live_action_circle">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="16dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:fontFamily="@font/font_regular"
@@ -462,8 +604,8 @@
         android:orientation="vertical"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/layoutBottomActions"
-        app:layout_constraintEnd_toEndOf="@id/btnGuests"
-        app:layout_constraintStart_toStartOf="@id/btnGuests"
+        app:layout_constraintEnd_toEndOf="@id/layoutBottomActions"
+        app:layout_constraintStart_toStartOf="@id/layoutBottomActions"
         android:paddingStart="20dp"
         tools:visibility="gone">
 
@@ -488,7 +630,7 @@
             android:layout_height="8dp"
             android:layout_marginTop="-1dp"
             android:src="@drawable/bg_pk_guest_join_tip_arrow"
-            android:tint="#08D9DB"
+            app:tint="#08D9DB"
             tools:ignore="ContentDescription" />
     </LinearLayout>
 
@@ -496,7 +638,7 @@
     <com.app.pagetime.zego.pkbattle.messages.PkFadingMessagesRecyclerView
         android:id="@+id/layoutMessages"
         android:layout_width="0dp"
-        android:layout_height="230dp"
+        android:layout_height="220dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"

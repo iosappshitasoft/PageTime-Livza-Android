@@ -26,6 +26,8 @@ import com.app.pagetime.model.ProfileRequest;
 import com.app.pagetime.model.ProfileResponse;
 import com.app.pagetime.model.RecentHistoryResponse;
 import com.app.pagetime.model.ReferFriendResponse;
+import com.app.pagetime.model.RemoveAllCohostRequestsRequest;
+import com.app.pagetime.model.RemoveCohostRequest;
 import com.app.pagetime.model.RenewalRequest;
 import com.app.pagetime.model.ReportRequest;
 import com.app.pagetime.model.ReportResponse;
@@ -33,16 +35,14 @@ import com.app.pagetime.model.SearchUserResponse;
 import com.app.pagetime.model.SignInRequest;
 import com.app.pagetime.model.SignInResponse;
 import com.app.pagetime.model.StartStreamResponse;
-import com.app.pagetime.pagetime.ZegoLivestream.model.StreamEndSummaryResponse;
 import com.app.pagetime.model.StreamDetails;
 import com.app.pagetime.model.SubscriptionRequest;
 import com.app.pagetime.model.SubscriptionResponse;
 import com.app.pagetime.model.TermsResponse;
 import com.app.pagetime.model.TrendingStreamResponse;
-import com.app.pagetime.model.RemoveAllCohostRequestsRequest;
-import com.app.pagetime.model.RemoveCohostRequest;
 import com.app.pagetime.model.UpdateStreamRequest;
 import com.app.pagetime.model.UserList;
+import com.app.pagetime.pagetime.ZegoLivestream.model.StreamEndSummaryResponse;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -214,6 +214,30 @@ public interface ApiInterface {
     @FormUrlEncoded
     @POST("livestreams/startstream")
     Call<StartStreamResponse> startStream(@FieldMap Map<String, String> params);
+
+    @POST("livestreams/publishersinglelivelist")
+    Call<com.app.pagetime.model.StreamersListResponse> getPublisherSingleLiveList(@Body com.app.pagetime.model.PublisherSingleLiveRequest request);
+
+    @POST("pusher/sendMsg")
+    Call<CommonResponse> sendPusherMsg(@Body Map<String, Object> body);
+
+    @POST("pusher/declinematch")
+    Call<CommonResponse> declinematchPusher(@Body Map<String, Object> body);
+
+    @POST("api/livestreams/updatestreamdynamic")
+    Call<CommonResponse> updateStreamDynamic(@Body Map<String, Object> body);
+
+    @POST("livestreams/sendTwoxgem")
+    Call<CommonResponse> sendTwoxgem(@Body Map<String, Object> body);
+
+    @POST("livestreams/sendThreexgem")
+    Call<CommonResponse> sendThreexgem(@Body Map<String, Object> body);
+
+    @POST("livestreams/sendBlastlike")
+    Call<CommonResponse> sendBlastlike(@Body Map<String, Object> body);
+
+    @POST("livestreams/streamleft")
+    Call<CommonResponse> streamleft(@Body Map<String, Object> body);
 
     /**
      * Multi-live: mark stream as multiple / register cohost.

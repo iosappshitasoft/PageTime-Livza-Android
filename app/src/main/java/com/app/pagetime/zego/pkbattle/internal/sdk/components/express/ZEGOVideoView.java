@@ -61,6 +61,31 @@ public class ZEGOVideoView extends TextureView {
      * Chobi: ZEGOSDKManager.getInstance().expressService.startPreview(this, ASPECT_FILL)
      */
     public void startPreviewOnly() {
+        if (isAvailable()) {
+            executeStartPreview();
+        } else {
+            setSurfaceTextureListener(new SurfaceTextureListener() {
+                @Override
+                public void onSurfaceTextureAvailable(@NonNull android.graphics.SurfaceTexture surface, int width, int height) {
+                    executeStartPreview();
+                }
+
+                @Override
+                public void onSurfaceTextureSizeChanged(@NonNull android.graphics.SurfaceTexture surface, int width, int height) {}
+
+                @Override
+                public boolean onSurfaceTextureDestroyed(@NonNull android.graphics.SurfaceTexture surface) {
+                    stopPreviewOnly();
+                    return true;
+                }
+
+                @Override
+                public void onSurfaceTextureUpdated(@NonNull android.graphics.SurfaceTexture surface) {}
+            });
+        }
+    }
+
+    private void executeStartPreview() {
         try {
             ZEGOSDKManager.getInstance().expressService.startPreview(this, ZegoViewMode.ASPECT_FILL);
         } catch (Exception e) {
@@ -111,18 +136,84 @@ public class ZEGOVideoView extends TextureView {
         if (TextUtils.isEmpty(streamID)) {
             return;
         }
+        if (isAvailable()) {
+            executeStartPlayingStream();
+        } else {
+            setSurfaceTextureListener(new SurfaceTextureListener() {
+                @Override
+                public void onSurfaceTextureAvailable(@NonNull android.graphics.SurfaceTexture surface, int width, int height) {
+                    executeStartPlayingStream();
+                }
+
+                @Override
+                public void onSurfaceTextureSizeChanged(@NonNull android.graphics.SurfaceTexture surface, int width, int height) {}
+
+                @Override
+                public boolean onSurfaceTextureDestroyed(@NonNull android.graphics.SurfaceTexture surface) {
+                    stopPlayRemoteAudioVideo();
+                    return true;
+                }
+
+                @Override
+                public void onSurfaceTextureUpdated(@NonNull android.graphics.SurfaceTexture surface) {}
+            });
+        }
+    }
+
+    private void executeStartPlayingStream() {
+        if (TextUtils.isEmpty(streamID)) {
+            return;
+        }
         ZegoExpressEngine engine = ZegoExpressEngine.getEngine();
         if (engine == null) {
             return;
         }
         ZegoCanvas canvas = new ZegoCanvas(this);
         canvas.viewMode = ZegoViewMode.ASPECT_FILL;
-        engine.startPlayingStream(streamID, canvas);
+
+        String currentRoomId = ZEGOSDKManager.getInstance().expressService.getCurrentRoomID();
+        String parsedRoomId = extractRoomIdFromStreamId(streamID, userID);
+        if (TextUtils.isEmpty(parsedRoomId)) {
+            parsedRoomId = currentRoomId;
+        }
+
+        if (!TextUtils.isEmpty(parsedRoomId)) {
+            im.zego.zegoexpress.entity.ZegoPlayerConfig config = new im.zego.zegoexpress.entity.ZegoPlayerConfig();
+            config.roomID = parsedRoomId;
+            Log.e(TAG, "executeStartPlayingStream with roomID=" + parsedRoomId + " streamID=" + streamID);
+            engine.startPlayingStream(streamID, canvas, config);
+        } else {
+            Log.e(TAG, "executeStartPlayingStream fallback streamID=" + streamID);
+            engine.startPlayingStream(streamID, canvas);
+        }
+
         try {
             engine.mutePlayStreamAudio(streamID, false);
             engine.setAudioRouteToSpeaker(true);
         } catch (Exception ignored) {
         }
+    }
+
+    public static String extractRoomIdFromStreamId(String streamID, String userID) {
+        if (TextUtils.isEmpty(streamID)) {
+            return "";
+        }
+        if (!TextUtils.isEmpty(userID) && streamID.contains("_" + userID + "_")) {
+            int index = streamID.indexOf("_" + userID + "_");
+            if (index > 0) {
+                return streamID.substring(0, index);
+            }
+        }
+        if (streamID.contains("_main_")) {
+            int index = streamID.indexOf("_main_");
+            String prefix = streamID.substring(0, index);
+            int lastUnderscore = prefix.lastIndexOf("_");
+            if (lastUnderscore > 0) {
+                return prefix.substring(0, lastUnderscore);
+            }
+            return prefix;
+        }
+        return "";
     }
 
     public void stopPlayRemoteAudioVideo() {

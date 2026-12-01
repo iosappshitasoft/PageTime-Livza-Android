@@ -89,4 +89,15 @@ public class StreamConstants {
     public static final String TYPE_COHOST_REMOVE = "cohost_remove";
     public static final String TYPE_COHOST_REJECTED = "cohost_rejected";
     public static final String TYPE_COHOST_DECLINED = "cohost_declined";
+
+    public static final String TAG_START_BATTLE = "_startBattle";
+    public static final String TAG_START_BATTLE_LISTENER = "_startBattleListener";
+    public static final String TAG_ACCEPT_BATTLE = "_acceptBattle";
+    public static final String TAG_ACCEPT_BATTLE_LISTENER = "acceptListener";
+    public static final String TAG_DECLINEMATCH = "_declinematch";
+    public static final String TAG_DECLINEMATCH_LISTENER = "declinematchlistener";
+    public static final String TAG_END_BATTLE = "_endBattle";
+    public static final String TAG_END_BATTLE_LISTENER = "endBattleListener";
+    public static final String TAG_GET_PK_STREAM_INFO = "_getpkstreamInfo";
+    public static final String TAG_PK_STREAM_INFO = "pkstreamInfo";
 }
