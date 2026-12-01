@@ -23,7 +23,7 @@
             android:contentDescription="@string/short_add"
             android:foreground="?attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
-            app:tint="@color/colorWhiteText"
+            app:tint="@color/short_text"
             android:src="@drawable/ic_short_plus" />
 
         <ImageView

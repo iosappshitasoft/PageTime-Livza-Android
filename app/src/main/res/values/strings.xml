@@ -401,6 +401,9 @@
     <string name="short_your_story">Your Story</string>
     <string name="short_follow">Follow</string>
     <string name="short_following">Following</string>
+    <string name="short_save_post">Save Post</string>
+    <string name="short_go_to_account">Go to Account</string>
+    <string name="short_post_saved">Post saved</string>
     <string name="short_gift">Gift</string>
     <string name="short_live">LIVE</string>
     <string name="short_likes_count">%1$s likes</string>

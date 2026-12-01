@@ -2,11 +2,15 @@ package com.app.pagetime.pagetime.home;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.GestureDetector;
+import android.view.Gravity;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
+import android.widget.PopupWindow;
 import androidx.recyclerview.widget.GridLayoutManager;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -82,9 +86,9 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
 
     public interface OnStoryClickListener {
-        void onYourStoryClick();
+        void onYourStoryClick(View sharedView, String transitionName);
         void onAddStoryClick();
-        void onStoryClick(int position, String name, String avatarUrl, boolean isLive);
+        void onStoryClick(View sharedView, String transitionName, int position, String name, String avatarUrl, boolean isLive);
     }
 
     private OnStoryClickListener onStoryClickListener;
@@ -140,8 +144,9 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 2401,
                 "2 hours ago",
                 images("1015", "1036", "106", "164", "180")));
-        List<Media> mixed = images("106", "164", "180");
-        mixed.add(0, video("1074"));
+
+        List<Media> mixed1 = images("106", "164", "180");
+        mixed1.add(0, video("1074"));
         posts.add(new Post(
                 "idiot__brothers",
                 portrait("men", 32),
@@ -154,7 +159,8 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 3104,
                 118000,
                 "2 hours ago",
-                mixed));
+                mixed1));
+
         posts.add(new Post(
                 "alex_design",
                 portrait("men", 22),
@@ -168,6 +174,111 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 88,
                 "4 days ago",
                 images("160")));
+
+        posts.add(new Post(
+                "mia_rose",
+                portrait("women", 21),
+                true,
+                "Bali, Indonesia",
+                false,
+                "Golden hour hits different here \u2600\uFE0F #bali #sunset #travel",
+                18450,
+                210,
+                1204,
+                3320,
+                "5 hours ago",
+                images("1011", "1025", "1043")));
+
+        List<Media> mixed2 = images("1015", "1036");
+        mixed2.add(0, video("1018"));
+        posts.add(new Post(
+                "kenji",
+                portrait("men", 51),
+                true,
+                "kenji \u00B7 Original audio",
+                true,
+                "Night ride vibes \uD83C\uDFB5 #ride #citylights",
+                56200,
+                890,
+                2100,
+                15400,
+                "8 hours ago",
+                mixed2));
+
+        posts.add(new Post(
+                "sarah.v",
+                portrait("women", 65),
+                false,
+                "Cafe Corner",
+                false,
+                "Slow mornings and good coffee \u2615 #cafe #mood",
+                3210,
+                64,
+                180,
+                512,
+                "1 day ago",
+                images("1035", "106", "160")));
+
+        List<Media> mixed3 = new ArrayList<>();
+        mixed3.add(video("1050"));
+        mixed3.addAll(images("164", "180"));
+        posts.add(new Post(
+                "david_k",
+                portrait("men", 22),
+                true,
+                "david_k \u00B7 Original audio",
+                true,
+                "Behind the scenes drop \uD83C\uDFAC #bts #creator",
+                9800,
+                142,
+                640,
+                2200,
+                "1 day ago",
+                mixed3));
+
+        posts.add(new Post(
+                "alex_neo",
+                portrait("men", 32),
+                false,
+                "Downtown",
+                false,
+                "Street style edit #fashion #pagetime",
+                7450,
+                98,
+                410,
+                1320,
+                "2 days ago",
+                images("1062", "1069", "1074")));
+
+        List<Media> mixed4 = images("1011", "1025");
+        mixed4.add(1, video("1036"));
+        posts.add(new Post(
+                "nova.pix",
+                portrait("women", 44),
+                true,
+                "nova.pix \u00B7 Original audio",
+                true,
+                "Weekend reel dump \uD83D\uDCF8 #reels #weekend",
+                22100,
+                360,
+                1500,
+                6800,
+                "3 days ago",
+                mixed4));
+
+        posts.add(new Post(
+                "luna.wave",
+                portrait("women", 21),
+                false,
+                "Home Studio",
+                false,
+                "Soft light, soft music \uD83C\uDFB6 #studio #aesthetic",
+                4120,
+                55,
+                220,
+                890,
+                "4 days ago",
+                images("1043", "1050", "160", "1018")));
     }
 
     public void onListScrolled(LinearLayoutManager manager) {
@@ -517,9 +628,51 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             follow.setBackgroundResource(R.drawable.bg_short_follow_active);
         } else {
             follow.setText(R.string.short_follow);
-            follow.setTextColor(0xFF000000);
+            follow.setTextColor(ContextCompat.getColor(follow.getContext(), R.color.short_follow_text));
             follow.setBackgroundResource(R.drawable.bg_short_follow);
         }
+    }
+
+    private void showPostMenu(View anchor, final Post post) {
+        View content = LayoutInflater.from(anchor.getContext())
+                .inflate(R.layout.popup_short_post_menu, null, false);
+        final PopupWindow popup = new PopupWindow(
+                content,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                true);
+        popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        popup.setOutsideTouchable(true);
+        popup.setElevation(dp(anchor, 10));
+
+        content.findViewById(R.id.menuSavePost).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                popup.dismiss();
+                Toast.makeText(v.getContext(), R.string.short_post_saved, Toast.LENGTH_SHORT).show();
+            }
+        });
+        content.findViewById(R.id.menuGoToAccount).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                popup.dismiss();
+                Toast.makeText(v.getContext(), post.name, Toast.LENGTH_SHORT).show();
+            }
+        });
+        content.findViewById(R.id.menuBlock).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                popup.dismiss();
+                Toast.makeText(v.getContext(), R.string.user_blocked_successfully, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        content.measure(
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        int popupWidth = content.getMeasuredWidth();
+        int xOff = anchor.getWidth() - popupWidth;
+        popup.showAsDropDown(anchor, xOff, dp(anchor, 4), Gravity.START);
     }
 
     private void bindCounts(PostHolder holder, Post post) {
@@ -745,6 +898,7 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     }
 
     private class PostHolder extends RecyclerView.ViewHolder {
+        final View avatarRing;
         final RoundedImageView avatar;
         final TextView name;
         final ImageView verified;
@@ -752,6 +906,7 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         final ImageView audioIcon;
         final TextView subtitle;
         final TextView follow;
+        final ImageView more;
         final ViewPager2 imagePager;
         final ImageView playIcon;
         final ImageView mute;
@@ -775,6 +930,7 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         PostHolder(@NonNull View itemView) {
             super(itemView);
+            avatarRing = itemView.findViewById(R.id.shortAvatarRing);
             avatar = itemView.findViewById(R.id.shortAvatar);
             name = itemView.findViewById(R.id.shortName);
             verified = itemView.findViewById(R.id.shortVerified);
@@ -782,6 +938,7 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             audioIcon = itemView.findViewById(R.id.shortAudioIcon);
             subtitle = itemView.findViewById(R.id.shortSubtitle);
             follow = itemView.findViewById(R.id.shortFollow);
+            more = itemView.findViewById(R.id.shortMore);
             imagePager = itemView.findViewById(R.id.shortImagePager);
             playIcon = itemView.findViewById(R.id.shortPlay);
             mute = itemView.findViewById(R.id.shortMute);
@@ -804,6 +961,7 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         void bind(final Post post) {
             boundPosition = getBindingAdapterPosition();
+            avatarRing.setBackground(AppUtils.createStoryGradientRing(itemView.getContext(), 12f));
             Glide.with(avatar)
                     .load(post.avatarUrl)
                     .apply(new RequestOptions()
@@ -826,6 +984,12 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 public void onClick(View v) {
                     post.following = !post.following;
                     bindFollow(follow, post);
+                }
+            });
+            more.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    showPostMenu(v, post);
                 }
             });
             caption.setText(buildCaption(itemView.getContext(), post.name, post.caption));
@@ -1048,21 +1212,26 @@ public class ShortHomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             holder.name.setText(story.own
                     ? holder.itemView.getContext().getString(R.string.short_your_story)
                     : story.name);
-            holder.name.setTextColor(0xFFFFFFFF);
+            holder.name.setTextColor(ContextCompat.getColor(
+                    holder.itemView.getContext(), R.color.short_text));
+
+            final String transitionName = StoryViewerActivity.TRANSITION_NAME + "_" + pos;
+            holder.ring.setTransitionName(transitionName);
 
             // Separate on click function for Your Story and plus button
             holder.itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    View shared = holder.ring != null ? holder.ring : v;
                     if (story.own) {
                         if (listener != null) {
-                            listener.onYourStoryClick();
+                            listener.onYourStoryClick(shared, transitionName);
                         } else {
                             Toast.makeText(v.getContext(), "Your Story clicked", Toast.LENGTH_SHORT).show();
                         }
                     } else {
                         if (listener != null) {
-                            listener.onStoryClick(pos, story.name, story.avatarUrl, story.live);
+                            listener.onStoryClick(shared, transitionName, pos, story.name, story.avatarUrl, story.live);
                         } else {
                             Toast.makeText(v.getContext(), story.name + (story.live ? " (Live)" : ""), Toast.LENGTH_SHORT).show();
                         }

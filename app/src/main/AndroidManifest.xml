@@ -217,7 +217,7 @@
             android:name=".pagetime.home.StoryViewerActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomeTheme" />
+            android:theme="@style/StoryViewerTheme" />
         <activity
             android:name=".pagetime.UserVideoActivity"
             android:exported="false"

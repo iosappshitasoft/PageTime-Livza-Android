@@ -20,10 +20,10 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <FrameLayout
+            android:id="@+id/shortAvatarRing"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:background="@drawable/bg_story_ring_own"
-            android:padding="1.5dp">
+            android:padding="1dp">
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/shortAvatar"
@@ -110,7 +110,7 @@
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:text="@string/short_follow"
-            android:textColor="#000000"
+            android:textColor="@color/short_follow_text"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -121,7 +121,8 @@
             android:layout_marginStart="4dp"
             android:contentDescription="@string/settings"
             android:padding="6dp"
-            android:src="@drawable/ic_short_more" />
+            android:src="@drawable/ic_short_more"
+            app:tint="@color/short_text" />
     </LinearLayout>
 
     <FrameLayout
@@ -164,8 +165,8 @@
             android:id="@+id/shortMute"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:layout_gravity="bottom|start"
-            android:layout_marginStart="10dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="10dp"
             android:layout_marginBottom="28dp"
             android:background="@drawable/bg_short_play_circle"
             android:contentDescription="@string/video"

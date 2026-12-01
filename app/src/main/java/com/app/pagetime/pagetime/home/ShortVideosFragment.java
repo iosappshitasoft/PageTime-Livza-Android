@@ -1,6 +1,8 @@
 package com.app.pagetime.pagetime.home;
 
+import android.app.Activity;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.LinearGradient;
 import android.graphics.Shader;
 import android.os.Bundle;
@@ -14,11 +16,17 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.ActivityOptionsCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.app.pagetime.R;
+import com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback;
 
 /**
  * Home tab feed for short videos and image posts.
@@ -57,12 +65,10 @@ public class ShortVideosFragment extends Fragment {
         adapter = new ShortHomeAdapter();
         adapter.setOnStoryClickListener(new ShortHomeAdapter.OnStoryClickListener() {
             @Override
-            public void onYourStoryClick() {
-                if (getContext() != null) {
-                    Intent intent = new Intent(getContext(), StoryViewerActivity.class);
-                    intent.putExtra(StoryViewerActivity.EXTRA_IS_OWN, true);
-                    startActivity(intent);
-                }
+            public void onYourStoryClick(View sharedView, String transitionName) {
+                Intent intent = new Intent(getContext(), StoryViewerActivity.class);
+                intent.putExtra(StoryViewerActivity.EXTRA_IS_OWN, true);
+                openStoryViewer(sharedView, transitionName, intent);
             }
 
             @Override
@@ -73,15 +79,14 @@ public class ShortVideosFragment extends Fragment {
             }
 
             @Override
-            public void onStoryClick(int position, String name, String avatarUrl, boolean isLive) {
-                if (getContext() != null) {
-                    Intent intent = new Intent(getContext(), StoryViewerActivity.class);
-                    intent.putExtra(StoryViewerActivity.EXTRA_NAME, name);
-                    intent.putExtra(StoryViewerActivity.EXTRA_AVATAR, avatarUrl);
-                    intent.putExtra(StoryViewerActivity.EXTRA_IS_LIVE, isLive);
-                    intent.putExtra(StoryViewerActivity.EXTRA_IS_OWN, false);
-                    startActivity(intent);
-                }
+            public void onStoryClick(View sharedView, String transitionName, int position, String name,
+                                    String avatarUrl, boolean isLive) {
+                Intent intent = new Intent(getContext(), StoryViewerActivity.class);
+                intent.putExtra(StoryViewerActivity.EXTRA_NAME, name);
+                intent.putExtra(StoryViewerActivity.EXTRA_AVATAR, avatarUrl);
+                intent.putExtra(StoryViewerActivity.EXTRA_IS_LIVE, isLive);
+                intent.putExtra(StoryViewerActivity.EXTRA_IS_OWN, false);
+                openStoryViewer(sharedView, transitionName, intent);
             }
         });
         feed.setAdapter(adapter);
@@ -101,6 +106,27 @@ public class ShortVideosFragment extends Fragment {
                 }
             }
         });
+    }
+
+    /**
+     * Opens story with Material Container Transform (same pattern as Flutter animations OpenContainer).
+     */
+    private void openStoryViewer(View sharedView, String transitionName, Intent intent) {
+        Activity activity = getActivity();
+        if (activity == null || getContext() == null) {
+            return;
+        }
+        if (sharedView != null && transitionName != null) {
+            intent.putExtra(StoryViewerActivity.EXTRA_TRANSITION_NAME, transitionName);
+            sharedView.setTransitionName(transitionName);
+            activity.setExitSharedElementCallback(new MaterialContainerTransformSharedElementCallback());
+            activity.getWindow().setSharedElementsUseOverlay(false);
+            ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(
+                    activity, sharedView, transitionName);
+            ActivityCompat.startActivity(activity, intent, options.toBundle());
+        } else {
+            startActivity(intent);
+        }
     }
 
     private void applyLogoGradient(final TextView logo) {
@@ -125,6 +151,9 @@ public class ShortVideosFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        if (isHomeTabVisible()) {
+            applyShortHomeChrome();
+        }
         if (adapter != null) {
             adapter.setPlaybackAllowed(true);
         }
@@ -135,6 +164,31 @@ public class ShortVideosFragment extends Fragment {
         super.onPause();
         if (adapter != null) {
             adapter.setPlaybackAllowed(false);
+        }
+    }
+
+    private boolean isHomeTabVisible() {
+        Activity activity = getActivity();
+        if (activity instanceof com.app.pagetime.pagetime.MainActivity) {
+            return ((com.app.pagetime.pagetime.MainActivity) activity).isShortHomeTabSelected();
+        }
+        return getUserVisibleHint();
+    }
+
+    /** Dark: black status/action bar. Light: white full-screen chrome. */
+    private void applyShortHomeChrome() {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        int bg = ContextCompat.getColor(activity, R.color.short_home_bg);
+        activity.getWindow().setStatusBarColor(bg);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(
+                activity.getWindow(), activity.getWindow().getDecorView());
+        if (controller != null) {
+            boolean lightTheme = (getResources().getConfiguration().uiMode
+                    & Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_YES;
+            controller.setAppearanceLightStatusBars(lightTheme);
         }
     }
 

@@ -1082,7 +1082,11 @@ public class AppUtils {
     }
 
     public static GradientDrawable createStoryGradientRing(Context context) {
+        return createStoryGradientRing(context, 16f);
+    }
 
+    /** Gradient story/post ring; {@code cornerRadiusDp} should match the avatar corner + border. */
+    public static GradientDrawable createStoryGradientRing(Context context, float cornerRadiusDp) {
         int[] colors = {
                 Color.parseColor("#A723F3"),
                 Color.parseColor("#6A0FF5"),
@@ -1101,7 +1105,7 @@ public class AppUtils {
         gradient.setCornerRadius(
                 TypedValue.applyDimension(
                         TypedValue.COMPLEX_UNIT_DIP,
-                        16,
+                        cornerRadiusDp,
                         context.getResources().getDisplayMetrics()
                 )
         );

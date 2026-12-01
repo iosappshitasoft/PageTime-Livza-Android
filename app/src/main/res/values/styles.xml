@@ -127,6 +127,16 @@
         <item name="android:screenOrientation">portrait</item>
         <item name="android:statusBarColor">@color/colorBgBlack</item>
         <item name="android:navigationBarColor">@color/colorBgBlack</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowContentTransitions">true</item>
+    </style>
+
+    <!-- Material container-transform theme for story open/close (Flutter animations equivalent). -->
+    <style name="StoryViewerTheme" parent="HomeTheme">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowSharedElementsUseOverlay">false</item>
     </style>
 
 

@@ -1,26 +1,38 @@
 package com.app.pagetime.pagetime.home;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.Window;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 
 import com.app.pagetime.R;
 import com.bumptech.glide.Glide;
+import com.google.android.material.transition.platform.MaterialArcMotion;
+import com.google.android.material.transition.platform.MaterialContainerTransform;
+import com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback;
 import com.makeramen.roundedimageview.RoundedImageView;
 
+/**
+ * Full-screen story viewer. Uses Material Container Transform on enter/return —
+ * same motion pattern as Flutter's {@code animations} OpenContainer / container transform.
+ */
 public class StoryViewerActivity extends AppCompatActivity {
 
     public static final String EXTRA_NAME = "extra_name";
     public static final String EXTRA_AVATAR = "extra_avatar";
     public static final String EXTRA_IS_LIVE = "extra_is_live";
     public static final String EXTRA_IS_OWN = "extra_is_own";
+    public static final String EXTRA_TRANSITION_NAME = "extra_transition_name";
+    public static final String TRANSITION_NAME = "story_container_transform";
 
     private ProgressBar storyProgress;
     private TextView storyDurationSec;
@@ -31,8 +43,20 @@ public class StoryViewerActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        getWindow().requestFeature(Window.FEATURE_ACTIVITY_TRANSITIONS);
+        setEnterSharedElementCallback(new MaterialContainerTransformSharedElementCallback());
+        getWindow().setSharedElementEnterTransition(buildContainerTransform(true));
+        getWindow().setSharedElementReturnTransition(buildContainerTransform(false));
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_story_viewer);
+
+        View storyRoot = findViewById(R.id.storyRoot);
+        String transitionName = getIntent().getStringExtra(EXTRA_TRANSITION_NAME);
+        if (transitionName == null || transitionName.isEmpty()) {
+            transitionName = TRANSITION_NAME;
+        }
+        storyRoot.setTransitionName(transitionName);
 
         String username = getIntent().getStringExtra(EXTRA_NAME);
         String avatarUrl = getIntent().getStringExtra(EXTRA_AVATAR);
@@ -49,7 +73,7 @@ public class StoryViewerActivity extends AppCompatActivity {
         ImageView storyClose = findViewById(R.id.storyClose);
         View storyTouchZone = findViewById(R.id.storyTouchZone);
 
-        storyClose.setOnClickListener(v -> finish());
+        storyClose.setOnClickListener(v -> finishAfterTransition());
 
         if (isOwn) {
             storyUsername.setText("Your Story");
@@ -66,7 +90,6 @@ public class StoryViewerActivity extends AppCompatActivity {
                 Glide.with(this).load(avatarUrl).circleCrop().into(storyAvatar);
             }
             storyLiveBadge.setVisibility(isLive ? View.VISIBLE : View.GONE);
-            // Load scenic story photo
             Glide.with(this)
                     .load("https://picsum.photos/id/1035/1080/1920")
                     .centerCrop()
@@ -75,7 +98,6 @@ public class StoryViewerActivity extends AppCompatActivity {
 
         startTimer(totalDuration);
 
-        // Pause on touch and hold, resume on release, tap to finish
         storyTouchZone.setOnTouchListener((v, event) -> {
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:
@@ -87,6 +109,19 @@ public class StoryViewerActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    private MaterialContainerTransform buildContainerTransform(boolean entering) {
+        MaterialContainerTransform transform = new MaterialContainerTransform();
+        transform.addTarget(R.id.storyRoot);
+        transform.setAllContainerColors(Color.BLACK);
+        transform.setScrimColor(Color.BLACK);
+        transform.setDuration(entering ? 380L : 300L);
+        transform.setPathMotion(new MaterialArcMotion());
+        transform.setInterpolator(new FastOutSlowInInterpolator());
+        transform.setFadeMode(MaterialContainerTransform.FADE_MODE_IN);
+        transform.setFitMode(MaterialContainerTransform.FIT_MODE_AUTO);
+        return transform;
     }
 
     private void startTimer(long duration) {
@@ -108,7 +143,7 @@ public class StoryViewerActivity extends AppCompatActivity {
             public void onFinish() {
                 storyProgress.setProgress(1000);
                 storyDurationSec.setText("0s");
-                finish();
+                finishAfterTransition();
             }
         }.start();
     }
@@ -125,6 +160,11 @@ public class StoryViewerActivity extends AppCompatActivity {
             isPaused = false;
             startTimer(remainingTime);
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+        finishAfterTransition();
     }
 
     @Override

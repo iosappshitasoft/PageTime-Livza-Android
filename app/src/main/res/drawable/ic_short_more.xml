@@ -6,9 +6,9 @@
     android:viewportHeight="24">
     <!-- Two unequal horizontal lines (top longer), matching screenshot menu -->
     <path
-        android:fillColor="@android:color/white"
+        android:fillColor="@color/short_text"
         android:pathData="M4,8h16v2H4z" />
     <path
-        android:fillColor="@android:color/white"
+        android:fillColor="@color/short_text"
         android:pathData="M4,14h10v2H4z" />
 </vector>

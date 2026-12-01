@@ -707,6 +707,27 @@ public class MainActivity extends BaseFragmentActivity implements PurchasesUpdat
 
     private void setLivzaNavigation(int position) {
         bottomNavigation.setBackgroundColor(ContextCompat.getColor(this, R.color.colorMainNew));
+        applyHomeSystemBars(position == 0);
+    }
+
+    public boolean isShortHomeTabSelected() {
+        return viewPager != null && viewPager.getCurrentItem() == 0;
+    }
+
+    /** Home/short feed: black chrome in dark theme, white chrome in light theme. */
+    private void applyHomeSystemBars(boolean shortHomeTab) {
+        int statusColor = ContextCompat.getColor(this,
+                shortHomeTab ? R.color.short_home_bg : R.color.colorBgBlack);
+        getWindow().setStatusBarColor(statusColor);
+        androidx.core.view.WindowInsetsControllerCompat controller =
+                androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (controller != null) {
+            boolean lightTheme = (getResources().getConfiguration().uiMode
+                    & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                    != android.content.res.Configuration.UI_MODE_NIGHT_YES;
+            // Dark icons only on white short-home chrome in light theme.
+            controller.setAppearanceLightStatusBars(shortHomeTab && lightTheme);
+        }
     }
 
     public void checkFingerPrintEnabled() {
