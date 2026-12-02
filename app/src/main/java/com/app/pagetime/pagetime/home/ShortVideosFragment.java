@@ -122,7 +122,7 @@ public class ShortVideosFragment extends Fragment {
         }
         View content = LayoutInflater.from(getContext())
                 .inflate(R.layout.popup_short_create_menu, null, false);
-        // Root layout_width is ignored when inflated with a null parent; set width explicitly.
+        // Roo3t layout_width is ignored when inflated with a null parent; set width explicitly.
         int popupWidth = dp(200);
         final PopupWindow popup = new PopupWindow(
                 content,
