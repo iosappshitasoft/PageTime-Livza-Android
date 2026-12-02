@@ -9,6 +9,7 @@ import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
@@ -24,6 +25,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -57,6 +59,7 @@ import im.zego.zim.entity.ZIMCallAcceptConfig;
 import im.zego.zim.entity.ZIMCallInvitationReceivedInfo;
 import im.zego.zim.entity.ZIMCallRejectConfig;
 import org.json.JSONObject;
+import java.util.Locale;
 import com.app.pagetime.pagetime.ZegoLivestream.StreamEndedActivty;
 import com.app.pagetime.pagetime.antmedia.config.StreamConstants;
 import com.app.pagetime.utils.ApiClient;
@@ -223,7 +226,44 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
     private ZEGOVideoView pkOtherVideo;
     private TextView txtSelfName;
     private TextView txtOtherName;
+    private ImageView imgSelfMic;
+    private ImageView imgOtherMic;
     private ImageView btnRemoveOtherHost;
+    private String oppHostId = "";
+    private String oppHostStreamId = "";
+    private String currentPkId = "";
+    private String currentBattleId = "";
+
+    private FrameLayout layoutPkBattleOverlay;
+    private TextView txtSelfPkScore;
+    private TextView txtOtherPkScore;
+    private TextView txtPkTimer;
+    private TextView txtPkHashtag;
+    private ProgressBar pkProgressBar;
+    private ImageView imgPkVsLogo;
+    private CountDownTimer pkCountDownTimer;
+    private long selfPkScore = 0;
+    private long otherPkScore = 0;
+
+    private TextView txtSelfTopName;
+    private TextView txtSelfTopWins;
+    private TextView txtSelfTopGems;
+    private ImageView imgSelfTopAvatar;
+    private TextView txtOtherTopName;
+    private TextView txtOtherTopWins;
+    private TextView txtOtherTopGems;
+    private ImageView imgOtherTopAvatar;
+
+    private LinearLayout layoutPkResultBanner;
+    private LottieAnimationView lottiePkResult;
+    private TextView txtPkResultTitle;
+    private TextView txtPkResultSubtitle;
+
+    private ImageView imgSelfWinnerBadge;
+    private ImageView imgOtherWinnerBadge;
+    private ImageView imgSelfGiftBox;
+    private ImageView imgOtherGiftBox;
+    private TextView txtPkCoolDown;
 
     private final IZIMEventHandler zimEventHandler = new IZIMEventHandler() {
         @Override
@@ -396,10 +436,12 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
                             multiLiveGridHelper.incrementGiftCount(GetSet.getUserId(), 1);
                         }
                     }
-                    // Sender already plays + chat locally; skip duplicate for self.
+                    // Sender already plays + updates score locally; skip duplicate for self.
                     if (TextUtils.equals(fromUserId, GetSet.getUserId())) {
                         return;
                     }
+                    long gemsVal = (gift != null && gift.getGiftGems() > 0) ? gift.getGiftGems() : 1L;
+                    updatePkBattleScoreAndBar(fromUserId, gemsVal);
                     if (gift == null) {
                         return;
                     }
@@ -417,6 +459,102 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
                     Log.e(TAG, "cohost_request from=" + username + " id=" + userId
                             + " msg=" + message);
                     showGuestJoinRequestUi(userId, username, userImage);
+                });
+            }
+
+            @Override
+            public void onBattleInviteReceived(String fromUserId, String senderName, String senderImage, String fromStreamName) {
+                runOnUiThread(() -> {
+                    if (TextUtils.equals(fromUserId, GetSet.getUserId())) {
+                        return;
+                    }
+                    Log.e(TAG, "onBattleInviteReceived from=" + senderName + " id=" + fromUserId + " stream=" + fromStreamName);
+                    showMatchInviteDialog(fromUserId, senderName, senderImage, fromStreamName);
+                });
+            }
+
+            @Override
+            public void onStartBattleReceived(JSONObject data) {
+                runOnUiThread(() -> {
+                    if (data == null) return;
+                    Log.e(TAG, "onStartBattleReceived: " + data);
+
+                    String fromUserId = data.optString("hostId");
+                    if (TextUtils.isEmpty(fromUserId)) {
+                        fromUserId = data.optString(Constants.TAG_USER_ID);
+                    }
+                    if (TextUtils.equals(fromUserId, GetSet.getUserId())) {
+                        return;
+                    }
+
+                    String senderName = data.optString("user_name");
+                    if (TextUtils.isEmpty(senderName)) {
+                        senderName = data.optString("sender_name");
+                    }
+                    if (TextUtils.isEmpty(senderName)) {
+                        senderName = data.optString(Constants.TAG_USER_NAME);
+                    }
+                    if (TextUtils.isEmpty(senderName)) {
+                        senderName = !TextUtils.isEmpty(txtOtherName != null ? txtOtherName.getText().toString() : "") ? txtOtherName.getText().toString() : "Opponent";
+                    }
+
+                    String senderImage = data.optString("user_image");
+                    if (TextUtils.isEmpty(senderImage)) {
+                        senderImage = data.optString(Constants.TAG_USER_IMAGE);
+                    }
+
+                    String fromStreamName = data.optString("stream_name");
+                    if (TextUtils.isEmpty(fromStreamName)) {
+                        fromStreamName = data.optString(StreamConstants.TAG_STREAM_NAME);
+                    }
+
+                    if (!TextUtils.isEmpty(data.optString("battle_id"))) {
+                        currentBattleId = data.optString("battle_id");
+                    }
+                    if (!TextUtils.isEmpty(data.optString("pk_id"))) {
+                        currentPkId = data.optString("pk_id");
+                    }
+
+                    showMatchInviteDialog(fromUserId, senderName, senderImage, fromStreamName);
+                });
+            }
+
+            @Override
+            public void onAcceptBattleReceived(JSONObject data) {
+                runOnUiThread(() -> {
+                    if (data == null) return;
+                    Log.e(TAG, "onAcceptBattleReceived: " + data);
+
+                    if (pkStartBattleDialog != null && pkStartBattleDialog.isShowing()) {
+                        pkStartBattleDialog.dismiss();
+                    }
+                    if (matchInviteDialog != null && matchInviteDialog.isShowing()) {
+                        matchInviteDialog.dismiss();
+                    }
+
+                    if (!TextUtils.isEmpty(data.optString("battle_id"))) {
+                        currentBattleId = data.optString("battle_id");
+                    }
+                    if (!TextUtils.isEmpty(data.optString("pk_id"))) {
+                        currentPkId = data.optString("pk_id");
+                    }
+
+                    long duration = data.optLong("battle_choosed_duration", 60L);
+                    startPkBattleTimerAndUi(duration);
+                });
+            }
+
+            @Override
+            public void onDeclineBattleReceived(JSONObject data) {
+                runOnUiThread(() -> {
+                    Log.e(TAG, "onDeclineBattleReceived: " + (data != null ? data : "null"));
+                    if (pkStartBattleDialog != null && pkStartBattleDialog.isShowing()) {
+                        pkStartBattleDialog.dismiss();
+                    }
+                    if (matchInviteDialog != null && matchInviteDialog.isShowing()) {
+                        matchInviteDialog.dismiss();
+                    }
+                    Toast.makeText(PkLiveStreamingActivity.this, "Match Declined", Toast.LENGTH_SHORT).show();
                 });
             }
 
@@ -445,6 +583,7 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
                     if (multiLiveGridHelper != null) {
                         multiLiveGridHelper.setMicStatus(userId, open);
                     }
+                    update1v1MicStatus(userId, open);
                     for (int i = 0; i < currentGuests.size(); i++) {
                         PkGuestUserModel guest = currentGuests.get(i);
                         if (guest != null && TextUtils.equals(guest.getUserId(), userId)) {
@@ -714,6 +853,39 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         pkOtherVideo = findViewById(R.id.pk_other_video);
         txtSelfName = findViewById(R.id.txtSelfName);
         txtOtherName = findViewById(R.id.txtOtherName);
+        imgSelfMic = findViewById(R.id.imgSelfMic);
+        imgOtherMic = findViewById(R.id.imgOtherMic);
+        if (imgSelfMic != null) {
+            imgSelfMic.setOnClickListener(v -> toggleMute());
+        }
+        layoutPkBattleOverlay = findViewById(R.id.layoutPkBattleOverlay);
+        txtSelfPkScore = findViewById(R.id.txtSelfPkScore);
+        txtOtherPkScore = findViewById(R.id.txtOtherPkScore);
+        txtPkTimer = findViewById(R.id.txtPkTimer);
+        txtPkHashtag = findViewById(R.id.txtPkHashtag);
+        pkProgressBar = findViewById(R.id.pkProgressBar);
+        imgPkVsLogo = findViewById(R.id.imgPkVsLogo);
+
+        txtSelfTopName = findViewById(R.id.txtSelfTopName);
+        txtSelfTopWins = findViewById(R.id.txtSelfTopWins);
+        txtSelfTopGems = findViewById(R.id.txtSelfTopGems);
+        imgSelfTopAvatar = findViewById(R.id.imgSelfTopAvatar);
+
+        txtOtherTopName = findViewById(R.id.txtOtherTopName);
+        txtOtherTopWins = findViewById(R.id.txtOtherTopWins);
+        txtOtherTopGems = findViewById(R.id.txtOtherTopGems);
+        imgOtherTopAvatar = findViewById(R.id.imgOtherTopAvatar);
+
+        layoutPkResultBanner = findViewById(R.id.layoutPkResultBanner);
+        lottiePkResult = findViewById(R.id.lottiePkResult);
+        txtPkResultTitle = findViewById(R.id.txtPkResultTitle);
+        txtPkResultSubtitle = findViewById(R.id.txtPkResultSubtitle);
+
+        imgSelfWinnerBadge = findViewById(R.id.imgSelfWinnerBadge);
+        imgOtherWinnerBadge = findViewById(R.id.imgOtherWinnerBadge);
+        imgSelfGiftBox = findViewById(R.id.imgSelfGiftBox);
+        imgOtherGiftBox = findViewById(R.id.imgOtherGiftBox);
+        txtPkCoolDown = findViewById(R.id.txtPkCoolDown);
         btnRemoveOtherHost = findViewById(R.id.btnRemoveOtherHost);
         if (multiLiveContainer != null) {
             multiLiveGridHelper = new PkMultiLiveGridHelper(this, multiLiveContainer, hostView);
@@ -902,9 +1074,9 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
     }
 
     private void bindHostHeader() {
-        String displayName = GetSet.getUserName();
+        String displayName = GetSet.getName();
         if (TextUtils.isEmpty(displayName)) {
-            displayName = GetSet.getName();
+            displayName = GetSet.getUserName();
         }
         txtHostName.setText(TextUtils.isEmpty(displayName) ? "Host" : displayName);
         txtViewerCount.setText("0");
@@ -1071,7 +1243,11 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         findViewById(R.id.btnStream).setOnClickListener(v -> {
             setMoreMenuOpen(false);
             setEffectsPopupOpen(false);
-            if (multiLiveGridHelper != null && multiLiveGridHelper.getSeatCount() > 1) {
+            boolean is1v1Active = (pkVideoLayout != null && pkVideoLayout.getVisibility() == View.VISIBLE)
+                    || (!TextUtils.isEmpty(oppHostId));
+            boolean isMultiLiveActive = (multiLiveGridHelper != null && multiLiveGridHelper.getSeatCount() > 1);
+
+            if (is1v1Active || isMultiLiveActive) {
                 showPkStartBattleDialog();
             } else {
                 showPkBattleDialog();
@@ -1358,6 +1534,21 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         }
     }
 
+    private void update1v1MicStatus(String userId, boolean open) {
+        runOnUiThread(() -> {
+            if (TextUtils.isEmpty(userId)) return;
+            if (userId.equals(GetSet.getUserId())) {
+                if (imgSelfMic != null) {
+                    imgSelfMic.setImageResource(open ? R.drawable.ic_pk_multi_live_mic : R.drawable.ic_pk_guest_mic_off);
+                }
+            } else {
+                if (imgOtherMic != null) {
+                    imgOtherMic.setImageResource(open ? R.drawable.ic_pk_multi_live_mic : R.drawable.ic_pk_guest_mic_off);
+                }
+            }
+        });
+    }
+
     private void toggleMute() {
         enableMic = !enableMic;
         try {
@@ -1368,6 +1559,7 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         if (multiLiveGridHelper != null) {
             multiLiveGridHelper.setMicStatus(GetSet.getUserId(), enableMic);
         }
+        update1v1MicStatus(GetSet.getUserId(), enableMic);
         initLiveChatSocket();
         if (chatSocketHelper != null) {
             chatSocketHelper.sendMicStatus(enableMic);
@@ -1627,7 +1819,7 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
             TextView btnStartPk = sheet.findViewById(R.id.btnStartPk);
             TextView btnCancelPk = sheet.findViewById(R.id.btnCancelPk);
 
-            String myName = !TextUtils.isEmpty(GetSet.getUserName()) ? GetSet.getUserName() : GetSet.getName();
+            String myName = !TextUtils.isEmpty(GetSet.getName()) ? GetSet.getName() : GetSet.getUserName();
             if (txtHost1Name != null) {
                 txtHost1Name.setText(!TextUtils.isEmpty(myName) ? myName : "Host");
             }
@@ -1644,8 +1836,8 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
             }
 
             ZEGOSDKUser oppUser = multiLiveGridHelper != null ? multiLiveGridHelper.getOpponentUser() : null;
-            String oppName = oppUser != null && !TextUtils.isEmpty(oppUser.userName) ? oppUser.userName : "Opponent";
-            String oppId = oppUser != null ? oppUser.userID : "";
+            String oppName = oppUser != null && !TextUtils.isEmpty(oppUser.userName) ? oppUser.userName : (!TextUtils.isEmpty(txtOtherName != null ? txtOtherName.getText().toString() : "") ? txtOtherName.getText().toString() : "Opponent");
+            String oppId = oppUser != null ? oppUser.userID : (!TextUtils.isEmpty(oppHostId) ? oppHostId : "");
             if (txtHost2Name != null) {
                 txtHost2Name.setText(oppName);
             }
@@ -1668,52 +1860,63 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
                     }
 
                     String myStream = !TextUtils.isEmpty(streamName) ? streamName : liveID;
-                    if (chatSocketHelper != null) {
-                        chatSocketHelper.startBattle(oppId);
-                        chatSocketHelper.sendBattleInvite(oppId, oppId);
-                    }
+                    String targetId = !TextUtils.isEmpty(oppId) ? oppId : oppHostId;
+                    String targetStream = !TextUtils.isEmpty(oppHostStreamId) ? oppHostStreamId : (!TextUtils.isEmpty(oppId) ? oppId : targetId);
 
-                    if (apiInterface != null) {
-                        Map<String, Object> body = new HashMap<>();
-                        body.put("hostId", GetSet.getUserId());
-                        body.put("main_stream_name", myStream);
-                        body.put("current_stream_name", myStream);
-                        body.put("opponent_channel_name", "private-" + oppId);
-                        body.put("type", "battle");
-                        body.put("socket_id", "12345");
-                        body.put("user_id", GetSet.getUserId());
-                        body.put("stream_name", myStream);
+                    if (apiInterface != null && !TextUtils.isEmpty(targetId)) {
+                        Map<String, String> params = new HashMap<>();
+                        params.put("current_stream_id", myStream);
+                        params.put("current_user_id", GetSet.getUserId());
+                        params.put("selected_battle_user_id", targetId);
+                        params.put("selected_stream_id", targetStream);
+                        params.put("type", "1on1");
+                        params.put("zone", "line");
+                        params.put("zone_duration", "60");
+                        if (!TextUtils.isEmpty(currentPkId)) {
+                            params.put("pk_id", currentPkId);
+                        }
 
-                        apiInterface.sendPusherMsg(body).enqueue(new Callback<CommonResponse>() {
+                        apiInterface.initiateBattle(params).enqueue(new Callback<com.app.pagetime.model.InitiateBattleResponse>() {
                             @Override
-                            public void onResponse(Call<CommonResponse> call, Response<CommonResponse> response) {
-                                Log.e(TAG, "sendPusherMsg startBattle onResponse: " + (response.body() != null ? response.body().getStatus() : "null"));
+                            public void onResponse(@NonNull Call<com.app.pagetime.model.InitiateBattleResponse> call,
+                                                   @NonNull Response<com.app.pagetime.model.InitiateBattleResponse> response) {
+                                if (response.isSuccessful() && response.body() != null) {
+                                    com.app.pagetime.model.InitiateBattleResponse res = response.body();
+
+                                    if (res.isSuccessful()) {
+                                        Log.e(TAG, "initiatebattle response pk_id=" + res.getPkId() + " battle_id=" + res.getBattleId());
+                                        if (!TextUtils.isEmpty(res.getPkId())) {
+                                            currentPkId = res.getPkId();
+                                        }
+                                        if (!TextUtils.isEmpty(res.getBattleId())) {
+                                            currentBattleId = res.getBattleId();
+                                        }
+                                        if (chatSocketHelper != null && !TextUtils.isEmpty(targetId)) {
+                                            chatSocketHelper.startBattle(targetId, targetStream, currentBattleId, currentPkId);
+                                        }
+                                    } else {
+                                        String msg = !TextUtils.isEmpty(res.getMessage()) ? res.getMessage() : "Failed to initiate battle";
+                                        Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_SHORT).show();
+                                        if (pkStartBattleDialog != null && pkStartBattleDialog.isShowing()) {
+                                            pkStartBattleDialog.dismiss();
+                                        }
+                                    }
+                                } else {
+                                    if (pkStartBattleDialog != null && pkStartBattleDialog.isShowing()) {
+                                        pkStartBattleDialog.dismiss();
+                                    }
+                                }
                             }
 
                             @Override
-                            public void onFailure(Call<CommonResponse> call, Throwable t) {
-                                Log.e(TAG, "sendPusherMsg startBattle onFailure", t);
+                            public void onFailure(@NonNull Call<com.app.pagetime.model.InitiateBattleResponse> call, @NonNull Throwable t) {
+                                Log.e(TAG, "initiatebattle failure", t);
+                                if (pkStartBattleDialog != null && pkStartBattleDialog.isShowing()) {
+                                    pkStartBattleDialog.dismiss();
+                                }
                             }
                         });
                     }
-
-                    im.zego.zim.entity.ZIMCallInviteConfig config = new im.zego.zim.entity.ZIMCallInviteConfig();
-                    config.timeout = 30;
-                    JSONObject extendedJson = new JSONObject();
-                    try {
-                        extendedJson.put("from_user_id", GetSet.getUserId());
-                        extendedJson.put("sender_name", myName);
-                        extendedJson.put("sender_image", GetSet.getUserImage());
-                        extendedJson.put("from_stream_name", myStream);
-                        extendedJson.put("type", "battle");
-                    } catch (Exception ignored) {
-                    }
-                    config.extendedData = extendedJson.toString();
-
-                    List<String> invitees = java.util.Collections.singletonList(oppId);
-                    ZEGOSDKManager.getInstance().zimService.sendUserRequest(invitees, config, (callID, info, errorInfo) -> {
-                        Log.e(TAG, "PK zim start user request sent code: " + (errorInfo != null ? errorInfo.code : "null"));
-                    });
                 });
             }
 
@@ -2292,6 +2495,7 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
                     if (multiLiveGridHelper != null) {
                         multiLiveGridHelper.setMicStatus(userID, open);
                     }
+                    update1v1MicStatus(userID, open);
                 });
             }
 
@@ -2754,7 +2958,7 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         Log.e(TAG, "sendPkInvite: " + new Gson().toJson(streamer));
         String myStream = !TextUtils.isEmpty(streamName) ? streamName : liveID;
         String myUserId = GetSet.getUserId();
-        String myUserName = !TextUtils.isEmpty(GetSet.getUserName()) ? GetSet.getUserName() : GetSet.getName();
+        String myUserName = !TextUtils.isEmpty(GetSet.getName()) ? GetSet.getName() : GetSet.getUserName();
         String myUserImage = GetSet.getUserImage() != null ? GetSet.getUserImage() : "";
 
         Log.e(TAG, "sendPkInvite via ZIM sendUserRequest: targetHostId=" + streamer.getHostId() + ", targetStream=" + streamer.getStreamname() + ", myStream=" + myStream);
@@ -2795,6 +2999,16 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         }
 
         try {
+            if (pkBattleDialog != null && pkBattleDialog.isShowing()) {
+                pkBattleDialog.dismiss();
+            }
+            if (pkInstantBattleDialog != null && pkInstantBattleDialog.isShowing()) {
+                pkInstantBattleDialog.dismiss();
+            }
+            if (pkStartBattleDialog != null && pkStartBattleDialog.isShowing()) {
+                pkStartBattleDialog.dismiss();
+            }
+
             matchInviteDialog = new BottomSheetDialog(this, R.style.Bottom_PkStreamerSettings);
             View sheet = getLayoutInflater().inflate(R.layout.bottomsheet_pk_invite, null);
             matchInviteDialog.setContentView(sheet);
@@ -2890,6 +3104,9 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
     }
 
     private void declineBattleMatch(String fromStreamName) {
+        if (chatSocketHelper != null) {
+            chatSocketHelper.declineBattle(currentBattleId);
+        }
         if (!TextUtils.isEmpty(incomingZegoRequestId)) {
             try {
                 ZIMCallRejectConfig config = new ZIMCallRejectConfig();
@@ -2907,12 +3124,17 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         Log.e(TAG, "acceptBattleMatch: oppHostId=" + oppHostId + ", oppHostName=" + oppHostName + ", oppHostStreamId=" + oppHostStreamId);
         String myStream = !TextUtils.isEmpty(streamName) ? streamName : liveID;
 
+        if (chatSocketHelper != null) {
+            String targetStream = !TextUtils.isEmpty(oppHostStreamId) ? oppHostStreamId : oppHostId;
+            chatSocketHelper.acceptBattle(currentBattleId, currentPkId, targetStream);
+        }
+
         if (!TextUtils.isEmpty(incomingZegoRequestId)) {
             try {
                 ZIMCallAcceptConfig config = new ZIMCallAcceptConfig();
                 JSONObject extendedJson = new JSONObject();
                 extendedJson.put("acceptor_user_id", GetSet.getUserId());
-                extendedJson.put("acceptor_user_name", !TextUtils.isEmpty(GetSet.getUserName()) ? GetSet.getUserName() : GetSet.getName());
+                extendedJson.put("acceptor_user_name", !TextUtils.isEmpty(GetSet.getName()) ? GetSet.getName() : GetSet.getUserName());
                 extendedJson.put("acceptor_user_image", GetSet.getUserImage() != null ? GetSet.getUserImage() : "");
                 extendedJson.put("acceptor_stream_name", myStream);
                 config.extendedData = extendedJson.toString();
@@ -2951,7 +3173,7 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         if (multiLiveGridHelper != null) {
             multiLiveGridHelper.setLocalPreviewUserId(GetSet.getUserId());
 
-            ZEGOSDKUser localUser = new ZEGOSDKUser(GetSet.getUserId(), GetSet.getUserName());
+            ZEGOSDKUser localUser = new ZEGOSDKUser(GetSet.getUserId(), !TextUtils.isEmpty(GetSet.getName()) ? GetSet.getName() : GetSet.getUserName());
             localUser.setStreamID(!TextUtils.isEmpty(myStream) ? myStream : GetSet.getUserId());
 
             String displayName = (!TextUtils.isEmpty(oppHostName) && !oppHostName.equals(oppHostId)) ? oppHostName : "Opponent";
@@ -2967,6 +3189,25 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
 
     private void enter1v1PkMode(String oppHostId, String oppHostName, String oppHostStreamId, String s) {
         Log.e(TAG, "enter1v1PkMode oppHostId=" + s + "@" + oppHostId + " oppHostName=" + oppHostName + " oppHostStreamId=" + oppHostStreamId);
+        this.oppHostId = oppHostId != null ? oppHostId : "";
+        this.oppHostStreamId = oppHostStreamId != null ? oppHostStreamId : "";
+
+        try {
+            if (pkBattleDialog != null && pkBattleDialog.isShowing()) {
+                pkBattleDialog.dismiss();
+            }
+            if (pkInstantBattleDialog != null && pkInstantBattleDialog.isShowing()) {
+                pkInstantBattleDialog.dismiss();
+            }
+            if (matchInviteDialog != null && matchInviteDialog.isShowing()) {
+                matchInviteDialog.dismiss();
+            }
+            if (pkStartBattleDialog != null && pkStartBattleDialog.isShowing()) {
+                pkStartBattleDialog.dismiss();
+            }
+        } catch (Exception ignored) {
+        }
+
         View cover = findViewById(R.id.viewHostPreviewCover);
         if (cover != null) {
             cover.setVisibility(View.GONE);
@@ -3007,13 +3248,38 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
             layoutMessages.setLayoutParams(msgLp);
         }
 
-        String myName = !TextUtils.isEmpty(txtHostName.getText().toString()) ? txtHostName.getText().toString() : GetSet.getName();
+        String myName = !TextUtils.isEmpty(txtHostName.getText().toString()) ? txtHostName.getText().toString() : (!TextUtils.isEmpty(GetSet.getName()) ? GetSet.getName() : GetSet.getUserName());
         if (txtSelfName != null) {
             txtSelfName.setText(!TextUtils.isEmpty(myName) ? myName : "Me");
+        }
+        if (txtSelfTopName != null) {
+            txtSelfTopName.setText(!TextUtils.isEmpty(myName) ? myName : "Me");
         }
         if (txtOtherName != null) {
             txtOtherName.setText(!TextUtils.isEmpty(oppHostName) ? oppHostName : "Opponent");
         }
+        if (txtOtherTopName != null) {
+            txtOtherTopName.setText(!TextUtils.isEmpty(oppHostName) ? oppHostName : "Opponent");
+        }
+        if (imgSelfTopAvatar != null) {
+            String img1 = GetSet.getUserImage() != null ? GetSet.getUserImage() : "";
+            if (!TextUtils.isEmpty(img1) && !img1.startsWith("http")) {
+                img1 = Constants.IMAGE_URL + img1;
+            }
+            Glide.with(this)
+                    .load(!TextUtils.isEmpty(img1) ? img1 : R.drawable.avatar)
+                    .placeholder(R.drawable.avatar)
+                    .error(R.drawable.avatar)
+                    .into(imgSelfTopAvatar);
+        }
+        if (imgOtherTopAvatar != null) {
+            Glide.with(this)
+                    .load(R.drawable.avatar)
+                    .placeholder(R.drawable.avatar)
+                    .error(R.drawable.avatar)
+                    .into(imgOtherTopAvatar);
+        }
+        update1v1MicStatus(GetSet.getUserId(), enableMic);
 
         String myStream = !TextUtils.isEmpty(streamName) ? streamName : liveID;
         String localStreamId = myStream + "_" + GetSet.getUserId() + "_main_host";
@@ -3047,6 +3313,9 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
 
     private void exit1v1PkMode() {
         Log.e(TAG, "exit1v1PkMode");
+        this.oppHostId = "";
+        this.oppHostStreamId = "";
+        stopPkBattleTimerAndUi();
         if (pkOtherVideo != null) {
             try {
                 pkOtherVideo.stopPlayRemoteAudioVideo();
@@ -3089,6 +3358,257 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
                 hostView.startPlayRemoteAudioVideo();
             }
         }
+    }
+
+    private void updatePkBattleScoreAndBar(@Nullable String recipientId, long gemsValue) {
+        runOnUiThread(() -> {
+            if (layoutPkBattleOverlay == null || layoutPkBattleOverlay.getVisibility() != View.VISIBLE) {
+                return;
+            }
+            long pts = gemsValue > 0 ? gemsValue : 1L;
+            if (!TextUtils.isEmpty(recipientId) && TextUtils.equals(recipientId, oppHostId)) {
+                otherPkScore += pts;
+            } else {
+                selfPkScore += pts;
+            }
+
+            if (txtSelfPkScore != null) {
+                txtSelfPkScore.setText(String.valueOf(selfPkScore));
+            }
+            if (txtSelfTopGems != null) {
+                txtSelfTopGems.setText(String.valueOf(selfPkScore));
+            }
+            if (txtOtherPkScore != null) {
+                txtOtherPkScore.setText(String.valueOf(otherPkScore));
+            }
+            if (txtOtherTopGems != null) {
+                txtOtherTopGems.setText(String.valueOf(otherPkScore));
+            }
+
+            long total = selfPkScore + otherPkScore;
+            int progress = 50;
+            if (total > 0) {
+                progress = (int) ((selfPkScore * 100L) / total);
+                progress = Math.max(5, Math.min(95, progress));
+            }
+            if (pkProgressBar != null) {
+                pkProgressBar.setProgress(progress);
+            }
+        });
+    }
+
+    private void startPkBattleTimerAndUi(long durationSeconds) {
+        runOnUiThread(() -> {
+            selfPkScore = 0;
+            otherPkScore = 0;
+            if (layoutPkBattleOverlay != null) {
+                layoutPkBattleOverlay.setVisibility(View.VISIBLE);
+            }
+            if (imgPkVsLogo != null) {
+                imgPkVsLogo.setVisibility(View.VISIBLE);
+            }
+            if (txtSelfPkScore != null) {
+                txtSelfPkScore.setText("0");
+            }
+            if (txtOtherPkScore != null) {
+                txtOtherPkScore.setText("0");
+            }
+            if (pkProgressBar != null) {
+                pkProgressBar.setProgress(50);
+            }
+            if (imgSelfWinnerBadge != null) {
+                imgSelfWinnerBadge.setVisibility(View.GONE);
+            }
+            if (imgOtherWinnerBadge != null) {
+                imgOtherWinnerBadge.setVisibility(View.GONE);
+            }
+            if (imgSelfGiftBox != null) {
+                imgSelfGiftBox.setVisibility(View.GONE);
+            }
+            if (imgOtherGiftBox != null) {
+                imgOtherGiftBox.setVisibility(View.GONE);
+            }
+            if (txtPkCoolDown != null) {
+                txtPkCoolDown.setVisibility(View.GONE);
+            }
+
+            if (pkCountDownTimer != null) {
+                pkCountDownTimer.cancel();
+            }
+
+            long totalMs = (durationSeconds > 0 ? durationSeconds : 60L) * 1000L;
+            pkCountDownTimer = new CountDownTimer(totalMs, 1000L) {
+                @Override
+                public void onTick(long millisUntilFinished) {
+                    long sec = millisUntilFinished / 1000L;
+                    long m = sec / 60L;
+                    long s = sec % 60L;
+                    String formatted = String.format(Locale.US, "%02d:%02d", m, s);
+                    if (txtPkTimer != null) {
+                        txtPkTimer.setText(formatted);
+                    }
+                }
+
+                @Override
+                public void onFinish() {
+                    if (txtPkTimer != null) {
+                        txtPkTimer.setText("00:00");
+                    }
+                    showPkBattleTimeOverCoolDown();
+                }
+            }.start();
+        });
+    }
+
+    private void showPkBattleTimeOverCoolDown() {
+        runOnUiThread(() -> {
+            if (imgPkVsLogo != null) {
+                imgPkVsLogo.setVisibility(View.GONE);
+            }
+            if (txtPkCoolDown != null) {
+                txtPkCoolDown.setVisibility(View.VISIBLE);
+            }
+            if (imgSelfGiftBox != null) {
+                imgSelfGiftBox.setVisibility(View.VISIBLE);
+            }
+            if (imgOtherGiftBox != null) {
+                imgOtherGiftBox.setVisibility(View.VISIBLE);
+            }
+
+            if (selfPkScore > otherPkScore) {
+                if (imgSelfWinnerBadge != null) {
+                    imgSelfWinnerBadge.setVisibility(View.VISIBLE);
+                }
+                if (imgOtherWinnerBadge != null) {
+                    imgOtherWinnerBadge.setVisibility(View.GONE);
+                }
+            } else if (selfPkScore < otherPkScore) {
+                if (imgOtherWinnerBadge != null) {
+                    imgOtherWinnerBadge.setVisibility(View.VISIBLE);
+                }
+                if (imgSelfWinnerBadge != null) {
+                    imgSelfWinnerBadge.setVisibility(View.GONE);
+                }
+            } else {
+                if (imgSelfWinnerBadge != null) {
+                    imgSelfWinnerBadge.setVisibility(View.GONE);
+                }
+                if (imgOtherWinnerBadge != null) {
+                    imgOtherWinnerBadge.setVisibility(View.GONE);
+                }
+            }
+
+            showPkResultBannerAnimation();
+
+            if (pkVideoLayout != null) {
+                pkVideoLayout.postDelayed(this::stopPkBattleTimerAndUi, 6000L);
+            }
+        });
+    }
+
+    private void showPkResultBannerAnimation() {
+        runOnUiThread(() -> {
+            if (layoutPkResultBanner == null) {
+                return;
+            }
+
+            layoutPkResultBanner.setVisibility(View.VISIBLE);
+            layoutPkResultBanner.setAlpha(0f);
+            layoutPkResultBanner.animate().alpha(1f).setDuration(300L).start();
+
+            String scoreText = selfPkScore + " vs " + otherPkScore;
+            if (txtPkResultSubtitle != null) {
+                txtPkResultSubtitle.setText(scoreText);
+            }
+
+            if (selfPkScore > otherPkScore) {
+                if (txtPkResultTitle != null) {
+                    txtPkResultTitle.setText("VICTORY! 🏆");
+                    txtPkResultTitle.setTextColor(Color.parseColor("#FFD700"));
+                }
+                if (lottiePkResult != null) {
+                    try {
+                        lottiePkResult.setImageAssetsFolder("images/");
+                        lottiePkResult.setAnimation("hearts.json");
+                        lottiePkResult.playAnimation();
+                    } catch (Exception e) {
+                        Log.w(TAG, "lottie victory anim error", e);
+                    }
+                }
+            } else if (selfPkScore < otherPkScore) {
+                if (txtPkResultTitle != null) {
+                    txtPkResultTitle.setText("DEFEAT 💔");
+                    txtPkResultTitle.setTextColor(Color.parseColor("#FF4B4B"));
+                }
+                if (lottiePkResult != null) {
+                    try {
+                        lottiePkResult.setImageAssetsFolder("images/lottie/smileys/cry/");
+                        lottiePkResult.setAnimation("cry.json");
+                        lottiePkResult.playAnimation();
+                    } catch (Exception e) {
+                        Log.w(TAG, "lottie defeat anim error", e);
+                    }
+                }
+            } else {
+                if (txtPkResultTitle != null) {
+                    txtPkResultTitle.setText("DRAW 🤝");
+                    txtPkResultTitle.setTextColor(Color.WHITE);
+                }
+                if (lottiePkResult != null) {
+                    try {
+                        lottiePkResult.setImageAssetsFolder("images/");
+                        lottiePkResult.setAnimation("likelottie.json");
+                        lottiePkResult.playAnimation();
+                    } catch (Exception e) {
+                        Log.w(TAG, "lottie draw anim error", e);
+                    }
+                }
+            }
+
+            layoutPkResultBanner.postDelayed(() -> {
+                if (layoutPkResultBanner != null) {
+                    layoutPkResultBanner.animate()
+                            .alpha(0f)
+                            .setDuration(300L)
+                            .withEndAction(() -> {
+                                if (layoutPkResultBanner != null) {
+                                    layoutPkResultBanner.setVisibility(View.GONE);
+                                }
+                            })
+                            .start();
+                }
+            }, 4000L);
+        });
+    }
+
+    private void stopPkBattleTimerAndUi() {
+        runOnUiThread(() -> {
+            if (pkCountDownTimer != null) {
+                pkCountDownTimer.cancel();
+                pkCountDownTimer = null;
+            }
+            if (layoutPkBattleOverlay != null) {
+                layoutPkBattleOverlay.setVisibility(View.GONE);
+            }
+            if (imgPkVsLogo != null) {
+                imgPkVsLogo.setVisibility(View.GONE);
+            }
+            if (imgSelfWinnerBadge != null) {
+                imgSelfWinnerBadge.setVisibility(View.GONE);
+            }
+            if (imgOtherWinnerBadge != null) {
+                imgOtherWinnerBadge.setVisibility(View.GONE);
+            }
+            if (imgSelfGiftBox != null) {
+                imgSelfGiftBox.setVisibility(View.GONE);
+            }
+            if (imgOtherGiftBox != null) {
+                imgOtherGiftBox.setVisibility(View.GONE);
+            }
+            if (txtPkCoolDown != null) {
+                txtPkCoolDown.setVisibility(View.GONE);
+            }
+        });
     }
 
     private void updateStreamDynamic(String oppHostId, String oppHostName, String oppHostStreamId) {
@@ -3531,11 +4051,12 @@ public class PkLiveStreamingActivity extends AppCompatActivity {
         if (chatSocketHelper != null) {
             // gift_to must be publisher id (host) for both host and viewer.
             String to = !TextUtils.isEmpty(publisherId) ? publisherId : GetSet.getUserId();
-            chatSocketHelper.sendGift(gift, to);
+            chatSocketHelper.sendGift(gift, to, currentBattleId, oppHostStreamId);
         }
         int cost = Constants.TAG_TRUE.equals(GetSet.getPremiumMember())
                 ? gift.getGiftGemsPrime()
                 : gift.getGiftGems();
+        updatePkBattleScoreAndBar(GetSet.getUserId(), cost);
         Long gems = GetSet.getGems();
         if (gems != null && gems >= cost) {
             long left = gems - cost;
